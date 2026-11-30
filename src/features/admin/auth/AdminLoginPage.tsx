@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/lib/supabase';
@@ -12,6 +13,7 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 export function AdminLoginPage() {
   useDocumentTitle('تسجيل دخول الإدارة', { noIndex: true });
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const location = useLocation() as { state?: { from?: string } };
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -21,7 +23,10 @@ export function AdminLoginPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { data: signIn, error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
       if (error) {
         toast.error(error.message);
         return;
@@ -33,6 +38,16 @@ export function AdminLoginPage() {
         toast.error('هذا الحساب غير مصرح له بالدخول إلى لوحة الإدارة');
         return;
       }
+
+      // ProtectedRoute reads ['admin','session'] from the cache the moment it
+      // mounts. A plain invalidate would hand it the stale "signed out" entry
+      // while the refetch is still in flight, bouncing the user straight back
+      // here — the reason logging in used to take two attempts. Write the
+      // known-good result in before navigating.
+      queryClient.setQueryData(['admin', 'session'], {
+        session: signIn.session,
+        isAdmin: true,
+      });
 
       navigate(sanitizeAdminRedirect(location.state?.from, '/admin'), { replace: true });
     } finally {

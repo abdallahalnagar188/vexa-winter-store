@@ -19,7 +19,13 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
     );
   }
 
-  if (sessionQuery.isLoading) {
+  // isLoading only covers the very first fetch. After a sign-out/sign-in the
+  // cache already holds a stale entry, so also hold the skeleton while a
+  // refetch is in flight rather than redirecting on out-of-date data.
+  const awaitingAnswer =
+    sessionQuery.isLoading || (sessionQuery.isFetching && !sessionQuery.data?.session);
+
+  if (awaitingAnswer) {
     return (
       <div className="min-h-screen bg-[#FFFFFF] p-6">
         <Skeleton className="h-16 w-full" />
