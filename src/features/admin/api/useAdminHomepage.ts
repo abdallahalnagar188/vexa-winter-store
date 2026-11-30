@@ -6,6 +6,7 @@ import type {
   HomepageHero,
   HomepageMarqueeItem,
   HomepagePromoBanner,
+  HomepageTestimonial,
 } from '@/shared/types/domain';
 
 async function convertToWebp(file: File): Promise<Blob> {
@@ -59,23 +60,26 @@ export function useAdminHomepage() {
   return useQuery({
     queryKey: ['admin', 'homepage'],
     queryFn: async (): Promise<HomepageContentBundle> => {
-      const [heroRes, marqueeRes, bannerRes, catRes] = await Promise.all([
+      const [heroRes, marqueeRes, bannerRes, catRes, testimonialRes] = await Promise.all([
         supabase.from('homepage_hero').select('*').order('display_order', { ascending: true }),
         supabase.from('homepage_marquee_items').select('*').order('display_order', { ascending: true }),
         supabase.from('homepage_promo_banner').select('*').limit(1).maybeSingle(),
         supabase.from('homepage_category_cards').select('*').order('display_order', { ascending: true }),
+        supabase.from('homepage_testimonials').select('*').order('display_order', { ascending: true }),
       ]);
 
       if (heroRes.error) throw heroRes.error;
       if (marqueeRes.error) throw marqueeRes.error;
       if (bannerRes.error) throw bannerRes.error;
       if (catRes.error) throw catRes.error;
+      if (testimonialRes.error) throw testimonialRes.error;
 
       return {
         heroes: (heroRes.data ?? []) as HomepageHero[],
         marqueeItems: (marqueeRes.data ?? []) as HomepageMarqueeItem[],
         promoBanner: (bannerRes.data as HomepagePromoBanner | null) ?? null,
         categoryCards: (catRes.data ?? []) as HomepageCategoryCard[],
+        testimonials: (testimonialRes.data ?? []) as HomepageTestimonial[],
       };
     },
   });
@@ -184,6 +188,34 @@ export function useHomepageMutations() {
     onSuccess: invalidateAll,
   });
 
+  const upsertTestimonial = useMutation({
+    mutationFn: async (
+      item: Partial<HomepageTestimonial> & { customer_name: string; media_url: string },
+    ) => {
+      if (item.id) {
+        const { error } = await supabase
+          .from('homepage_testimonials')
+          .update(item)
+          .eq('id', item.id);
+        if (error) throw error;
+      } else {
+        const { error } = await supabase
+          .from('homepage_testimonials')
+          .insert(item as HomepageTestimonial);
+        if (error) throw error;
+      }
+    },
+    onSuccess: invalidateAll,
+  });
+
+  const deleteTestimonial = useMutation({
+    mutationFn: async (id: string) => {
+      const { error } = await supabase.from('homepage_testimonials').delete().eq('id', id);
+      if (error) throw error;
+    },
+    onSuccess: invalidateAll,
+  });
+
   return {
     upsertHero,
     deleteHero,
@@ -192,5 +224,7 @@ export function useHomepageMutations() {
     upsertBanner,
     upsertCategoryCard,
     deleteCategoryCard,
+    upsertTestimonial,
+    deleteTestimonial,
   };
 }

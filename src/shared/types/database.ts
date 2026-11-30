@@ -643,6 +643,38 @@ export interface Database {
         Update: Partial<Database['public']['Tables']['homepage_category_cards']['Insert']>;
         Relationships: [];
       };
+      homepage_testimonials: {
+        Row: {
+          id: string;
+          customer_name: string;
+          handle: string;
+          media_url: string;
+          media_type: 'image' | 'video';
+          poster_url: string;
+          quote_ar: string;
+          quote_en: string;
+          rating: number;
+          display_order: number;
+          is_active: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          customer_name: string;
+          handle?: string;
+          media_url: string;
+          media_type?: 'image' | 'video';
+          poster_url?: string;
+          quote_ar?: string;
+          quote_en?: string;
+          rating?: number;
+          display_order?: number;
+          is_active?: boolean;
+          created_at?: string;
+        };
+        Update: Partial<Database['public']['Tables']['homepage_testimonials']['Insert']>;
+        Relationships: [];
+      };
     };
     Views: { [_ in never]: never };
     Functions: {

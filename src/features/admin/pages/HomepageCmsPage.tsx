@@ -11,6 +11,7 @@ import {
   Save,
   Sparkles,
   Trash2,
+  MessageSquareQuote,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import {
@@ -19,6 +20,7 @@ import {
   useHomepageMutations,
 } from '@/features/admin/api/useAdminHomepage';
 import { useAdminCategories } from '@/features/admin/api/useAdminProducts';
+import { TestimonialsManager } from '@/features/admin/components/TestimonialsManager';
 import type {
   HomepageCategoryCard,
   HomepageHero,
@@ -32,7 +34,7 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { isSafeUrl } from '@/shared/validation/url';
 import { cn } from '@/shared/components/ui/cn';
 
-type TabKey = 'hero' | 'marquee' | 'banner' | 'categories';
+type TabKey = 'hero' | 'marquee' | 'banner' | 'categories' | 'testimonials';
 
 const BLANK_HERO: Omit<HomepageHero, 'id' | 'updated_at'> = {
   badge_ar: 'مجموعة شتاء 2026 — مصر',
@@ -425,7 +427,8 @@ export function HomepageCmsPage() {
           { id: 'hero' as const, label: 'القسم الرئيسي (Hero)', icon: Sparkles },
           { id: 'marquee' as const, label: 'الشريط المتحرك (Marquee)', icon: Megaphone },
           { id: 'banner' as const, label: 'البانر الترويجي', icon: LayoutTemplate },
-          { id: 'categories' as const, label: 'صور الأقسام (Bento)', icon: ImagePlus },
+          { id: 'categories' as const, label: 'صور الأقسام (عروضنا)', icon: ImagePlus },
+          { id: 'testimonials' as const, label: 'آراء العملاء', icon: MessageSquareQuote },
         ].map((item) => {
           const Icon = item.icon;
           const active = tab === item.id;
@@ -1239,6 +1242,10 @@ export function HomepageCmsPage() {
             })}
           </div>
         </div>
+      )}
+
+      {tab === 'testimonials' && (
+        <TestimonialsManager testimonials={data?.testimonials ?? []} />
       )}
     </div>
   );
