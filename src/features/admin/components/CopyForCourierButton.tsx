@@ -52,7 +52,7 @@ export function CopyForCourierButton({
           void handleCopy();
         }}
         className={cn(
-          'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-400 hover:text-[#0D1526]',
+          'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-400 hover:text-[#1C1C1C]',
           className,
         )}
       >

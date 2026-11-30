@@ -171,15 +171,15 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
         {/* Color picker for new uploads */}
         {colors.length > 0 && (
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-bold text-[#132238]/70 flex items-center gap-1">
-              <Palette className="h-3.5 w-3.5 text-[#FF6B1A]" />
+            <span className="text-xs font-bold text-[#1C1C1C]/70 flex items-center gap-1">
+              <Palette className="h-3.5 w-3.5 text-[#1C1C1C]" />
               لون الصور الجديدة:
             </span>
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-xl border border-[#132238]/20 bg-[#F4F2EC] px-3 py-1.5 text-xs font-bold text-[#132238] hover:border-[#FF6B1A] transition-colors"
+                className="inline-flex items-center gap-2 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 py-1.5 text-xs font-bold text-[#1C1C1C] hover:border-[#1C1C1C] transition-colors"
               >
                 {uploadColor ? (
                   <span
@@ -187,20 +187,20 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                     style={{ backgroundColor: uploadColor.hex }}
                   />
                 ) : (
-                  <span className="h-3.5 w-3.5 rounded-full border border-dashed border-[#132238]/40 bg-transparent shrink-0" />
+                  <span className="h-3.5 w-3.5 rounded-full border border-dashed border-[#1C1C1C]/40 bg-transparent shrink-0" />
                 )}
                 {colorLabel}
                 <ChevronDown className="h-3 w-3 opacity-60" />
               </button>
 
               {dropdownOpen && (
-                <div className="absolute start-0 top-full z-20 mt-1 min-w-44 rounded-xl border border-[#132238]/15 bg-white shadow-xl">
+                <div className="absolute start-0 top-full z-20 mt-1 min-w-44 rounded-none border border-[#1C1C1C]/15 bg-white shadow-xl">
                   <button
                     type="button"
                     onClick={() => { setUploadColor(null); setDropdownOpen(false); }}
-                    className="flex w-full items-center gap-2 px-3 py-2 text-xs font-bold text-[#132238] hover:bg-[#F4F2EC] rounded-t-xl transition-colors"
+                    className="flex w-full items-center gap-2 px-3 py-2 text-xs font-bold text-[#1C1C1C] hover:bg-[#FFFFFF] rounded-t-xl transition-colors"
                   >
-                    <span className="h-3.5 w-3.5 rounded-full border border-dashed border-[#132238]/40 shrink-0" />
+                    <span className="h-3.5 w-3.5 rounded-full border border-dashed border-[#1C1C1C]/40 shrink-0" />
                     كل الألوان (بدون تعيين)
                   </button>
                   {colors.map((c) => (
@@ -209,8 +209,8 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                       type="button"
                       onClick={() => { setUploadColor(c); setDropdownOpen(false); }}
                       className={cn(
-                        'flex w-full items-center gap-2 px-3 py-2 text-xs font-bold text-[#132238] hover:bg-[#F4F2EC] transition-colors',
-                        c.name === uploadColor?.name && 'bg-[#FF6B1A]/10 text-[#FF6B1A]',
+                        'flex w-full items-center gap-2 px-3 py-2 text-xs font-bold text-[#1C1C1C] hover:bg-[#FFFFFF] transition-colors',
+                        c.name === uploadColor?.name && 'bg-[#1C1C1C]/10 text-[#1C1C1C]',
                       )}
                     >
                       <span
@@ -235,16 +235,16 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
           </div>
         )}
 
-        <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-[#132238]/25 bg-[#F4F2EC] p-6 text-center transition-colors hover:border-[#FF6B1A]">
-          <Upload className="h-6 w-6 text-[#FF6B1A]" />
-          <span className="text-sm font-extrabold text-[#132238]">
+        <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-none border-2 border-dashed border-[#1C1C1C]/25 bg-[#FFFFFF] p-6 text-center transition-colors hover:border-[#1C1C1C]">
+          <Upload className="h-6 w-6 text-[#1C1C1C]" />
+          <span className="text-sm font-extrabold text-[#1C1C1C]">
             {uploading
               ? 'جاري ضغط ورفع الصور...'
               : uploadColor
               ? `رفع صور لـ "${uploadColor.name}"`
               : 'اضغط لرفع صور جديدة (WebP تلقائياً)'}
           </span>
-          <span className="text-xs text-[#132238]/65">
+          <span className="text-xs text-[#1C1C1C]/65">
             {uploadColor
               ? `ستُعيَّن تلقائياً للون "${uploadColor.name}"`
               : 'بدون لون محدد = تظهر لكل الألوان'}
@@ -265,11 +265,11 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
         <div className="space-y-5">
           {Array.from(grouped.entries()).map(([colorKey, colorImgs]) => {
             const colorMeta = colors.find((c) => c.name === colorKey);
-            const colorBg = colorMeta?.hex ?? '#132238';
+            const colorBg = colorMeta?.hex ?? '#1C1C1C';
             const colorLabel = colorKey === '__all__' ? 'بدون لون محدد' : colorKey;
 
             return (
-              <div key={colorKey} className="rounded-2xl border border-[#132238]/12 bg-[#F4F2EC]/60 p-3">
+              <div key={colorKey} className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF]/60 p-3">
                 {/* Color group header */}
                 <div className="mb-2.5 flex items-center gap-2">
                   <span
@@ -277,8 +277,8 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                     style={{ backgroundColor: colorKey === '__all__' ? 'transparent' : colorBg,
                              borderStyle: colorKey === '__all__' ? 'dashed' : 'solid' }}
                   />
-                  <span className="text-xs font-extrabold text-[#132238]">{colorLabel}</span>
-                  <span className="rounded-full bg-[#132238]/10 px-2 py-0.5 text-[10px] font-bold text-[#132238]">
+                  <span className="text-xs font-extrabold text-[#1C1C1C]">{colorLabel}</span>
+                  <span className="rounded-full bg-[#1C1C1C]/10 px-2 py-0.5 text-[10px] font-bold text-[#1C1C1C]">
                     {colorImgs.length} صورة
                   </span>
                 </div>
@@ -289,11 +289,11 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                     return (
                       <div
                         key={`${img.url}-${idx}`}
-                        className="group relative overflow-hidden rounded-xl border border-[#132238]/15 bg-[#FFFFFF]"
+                        className="group relative overflow-hidden rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF]"
                       >
                         {/* Primary badge */}
                         {img.is_primary && (
-                          <div className="absolute start-1.5 top-1.5 z-10 rounded-full bg-[#FF6B1A] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
+                          <div className="absolute start-1.5 top-1.5 z-10 rounded-full bg-[#1C1C1C] px-1.5 py-0.5 text-[10px] font-extrabold text-white">
                             رئيسية
                           </div>
                         )}
@@ -301,11 +301,11 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                         <img
                           src={img.url}
                           alt=""
-                          className="aspect-[4/5] w-full object-contain bg-[#ECE9E0] p-1"
+                          className="aspect-[4/5] w-full object-contain bg-[#F5F5F5] p-1"
                         />
 
                         {/* Per-image color selector */}
-                        <div className="border-t border-[#132238]/10 p-1.5">
+                        <div className="border-t border-[#1C1C1C]/10 p-1.5">
                           <select
                             value={img.color_name ?? '__all__'}
                             onChange={(e) => {
@@ -317,7 +317,7 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                                 setImageColor(idx, c ?? null);
                               }
                             }}
-                            className="w-full rounded-lg border border-[#132238]/15 bg-[#F4F2EC] px-1.5 py-1 text-[10px] font-bold text-[#132238] outline-none focus:border-[#FF6B1A]"
+                            className="w-full rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] px-1.5 py-1 text-[10px] font-bold text-[#1C1C1C] outline-none focus:border-[#1C1C1C]"
                           >
                             <option value="__all__">كل الألوان</option>
                             {colors.map((c) => (
@@ -330,10 +330,10 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                               type="button"
                               onClick={() => setPrimary(idx)}
                               title="تعيين كصورة رئيسية"
-                              className={`rounded-lg px-1.5 py-0.5 text-[10px] font-bold ${
+                              className={`rounded-none px-1.5 py-0.5 text-[10px] font-bold ${
                                 img.is_primary
-                                  ? 'bg-[#FF6B1A] text-white'
-                                  : 'bg-[#132238]/10 text-[#132238]'
+                                  ? 'bg-[#1C1C1C] text-white'
+                                  : 'bg-[#1C1C1C]/10 text-[#1C1C1C]'
                               }`}
                             >
                               <Star className="inline h-2.5 w-2.5" />
@@ -342,7 +342,7 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                               <button
                                 type="button"
                                 onClick={() => move(idx, -1)}
-                                className="rounded p-0.5 hover:bg-[#132238]/10"
+                                className="rounded p-0.5 hover:bg-[#1C1C1C]/10"
                                 aria-label="Move back"
                               >
                                 <ArrowRight className="h-3 w-3" />
@@ -350,7 +350,7 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                               <button
                                 type="button"
                                 onClick={() => move(idx, 1)}
-                                className="rounded p-0.5 hover:bg-[#132238]/10"
+                                className="rounded p-0.5 hover:bg-[#1C1C1C]/10"
                                 aria-label="Move forward"
                               >
                                 <ArrowLeft className="h-3 w-3" />

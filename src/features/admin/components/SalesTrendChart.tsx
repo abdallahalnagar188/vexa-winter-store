@@ -18,7 +18,7 @@ export function SalesTrendChart({ series }: SalesTrendChartProps) {
 
   if (series.length === 0) {
     return (
-      <div className="flex h-56 items-center justify-center rounded-[2px] border border-dashed border-[#132238]/15 bg-[#F4F2EC]/50 text-xs font-bold text-[#132238]/60">
+      <div className="flex h-56 items-center justify-center rounded-none border border-dashed border-[#1C1C1C]/15 bg-[#FFFFFF]/50 text-xs font-bold text-[#1C1C1C]/60">
         لا توجد بيانات زمنية متاحة لهذه الفترة
       </div>
     );
@@ -52,26 +52,26 @@ export function SalesTrendChart({ series }: SalesTrendChartProps) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-4 font-bold text-[#132238]">
+        <div className="flex items-center gap-4 font-bold text-[#1C1C1C]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 bg-[#132238]" />
+            <span className="h-2.5 w-2.5 bg-[#1C1C1C]" />
             <span>المبيعات اليومية (ج.م)</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-4 bg-[#FF6B1A]" />
+            <span className="h-0.5 w-4 bg-[#1C1C1C]" />
             <span>عدد الطلبات</span>
           </span>
         </div>
 
         {activePoint ? (
-          <div className="flex flex-wrap items-center gap-3 rounded-[2px] border border-[#132238]/15 bg-[#F4F2EC] px-2.5 py-1 font-display text-[11px] font-bold text-[#132238]">
+          <div className="flex flex-wrap items-center gap-3 rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] px-2.5 py-1 font-display text-[11px] font-bold text-[#1C1C1C]">
             <span>{activePoint.date}</span>
-            <span className="text-[#132238]">{formatEGP(activePoint.total_revenue, 'ar')}</span>
-            <span className="text-[#FF6B1A]">{activePoint.orders_count} طلب</span>
-            <span className="text-[#132238]/70">{activePoint.unique_visits} زيارة</span>
+            <span className="text-[#1C1C1C]">{formatEGP(activePoint.total_revenue, 'ar')}</span>
+            <span className="text-[#1C1C1C]">{activePoint.orders_count} طلب</span>
+            <span className="text-[#1C1C1C]/70">{activePoint.unique_visits} زيارة</span>
           </div>
         ) : (
-          <span className="text-[11px] font-semibold text-[#132238]/55">
+          <span className="text-[11px] font-semibold text-[#1C1C1C]/55">
             مرر المؤشر على الأعمدة لعرض تفاصيل كل يوم
           </span>
         )}
@@ -94,7 +94,7 @@ export function SalesTrendChart({ series }: SalesTrendChartProps) {
                 y1={y}
                 x2={W - padR}
                 y2={y}
-                stroke="#132238"
+                stroke="#1C1C1C"
                 strokeOpacity="0.08"
                 strokeDasharray="3 3"
               />
@@ -107,7 +107,7 @@ export function SalesTrendChart({ series }: SalesTrendChartProps) {
             y1={padT + innerH}
             x2={W - padR}
             y2={padT + innerH}
-            stroke="#132238"
+            stroke="#1C1C1C"
             strokeOpacity="0.18"
           />
 
@@ -135,7 +135,7 @@ export function SalesTrendChart({ series }: SalesTrendChartProps) {
                   width={barW}
                   height={barH}
                   rx="1"
-                  fill={isHovered ? '#FF6B1A' : '#132238'}
+                  fill={isHovered ? '#1C1C1C' : '#1C1C1C'}
                   fillOpacity={isHovered ? 1 : 0.88}
                 />
 
@@ -146,7 +146,7 @@ export function SalesTrendChart({ series }: SalesTrendChartProps) {
                     textAnchor="middle"
                     fontSize="10"
                     fontWeight="700"
-                    fill="#132238"
+                    fill="#1C1C1C"
                     fillOpacity={isHovered ? 1 : 0.6}
                   >
                     {shortDayLabel(d.date)}
@@ -160,7 +160,7 @@ export function SalesTrendChart({ series }: SalesTrendChartProps) {
           {series.length > 1 && (
             <polyline
               fill="none"
-              stroke="#FF6B1A"
+              stroke="#1C1C1C"
               strokeWidth="2.2"
               strokeLinecap="square"
               strokeLinejoin="miter"
@@ -180,8 +180,8 @@ export function SalesTrendChart({ series }: SalesTrendChartProps) {
                 cx={cx}
                 cy={cy}
                 r={isHovered ? 4.5 : 3}
-                fill={cn(isHovered ? '#132238' : '#FFFFFF')}
-                stroke="#FF6B1A"
+                fill={cn(isHovered ? '#1C1C1C' : '#FFFFFF')}
+                stroke="#1C1C1C"
                 strokeWidth="2"
                 className="pointer-events-none"
               />

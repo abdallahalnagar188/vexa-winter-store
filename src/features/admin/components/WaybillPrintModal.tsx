@@ -46,17 +46,17 @@ export function WaybillPrintModal({ order, whatsappNumber, onClose }: WaybillPri
         {`@page { size: ${isA6 ? '100mm 150mm' : 'A4'}; margin: ${isA6 ? '4mm' : '10mm'}; }`}
       </style>
 
-      <div className="flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-sm border border-[#132238]/20 bg-[#F4F2EC] shadow-2xl">
+      <div className="flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] shadow-2xl">
         {/* Toolbar (Hidden on Print via parent rules) */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#132238]/15 bg-[#FFFFFF] px-4 py-3 text-[#132238]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1C1C]/15 bg-[#FFFFFF] px-4 py-3 text-[#1C1C1C]">
           <div className="flex items-center gap-2">
             <span className="text-sm font-black">معاينة البوليصة ({order.order_ref})</span>
-            <div className="flex rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] p-0.5 text-xs font-bold">
+            <div className="flex rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-0.5 text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setFormat('a6')}
-                className={`cursor-pointer rounded-[2px] px-3 py-1 transition-colors ${
-                  isA6 ? 'bg-[#132238] text-white' : 'text-[#132238]'
+                className={`cursor-pointer rounded-none px-3 py-1 transition-colors ${
+                  isA6 ? 'bg-[#1C1C1C] text-white' : 'text-[#1C1C1C]'
                 }`}
               >
                 حراري A6 (100×150)
@@ -64,8 +64,8 @@ export function WaybillPrintModal({ order, whatsappNumber, onClose }: WaybillPri
               <button
                 type="button"
                 onClick={() => setFormat('a4')}
-                className={`cursor-pointer rounded-[2px] px-3 py-1 transition-colors ${
-                  !isA6 ? 'bg-[#132238] text-white' : 'text-[#132238]'
+                className={`cursor-pointer rounded-none px-3 py-1 transition-colors ${
+                  !isA6 ? 'bg-[#1C1C1C] text-white' : 'text-[#1C1C1C]'
                 }`}
               >
                 عادي A4
@@ -82,7 +82,7 @@ export function WaybillPrintModal({ order, whatsappNumber, onClose }: WaybillPri
               type="button"
               onClick={onClose}
               aria-label="Close"
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[2px] hover:bg-[#132238]/10"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-none hover:bg-[#1C1C1C]/10"
             >
               <X className="h-5 w-5" />
             </button>

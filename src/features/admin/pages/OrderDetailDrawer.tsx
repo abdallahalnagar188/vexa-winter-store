@@ -77,17 +77,17 @@ export function OrderDetailDrawer({
 
   return (
     <Drawer open={Boolean(order)} onClose={onClose} ariaLabel={order.order_ref}>
-      <div className="flex items-center justify-between border-b border-[#132238]/12 bg-[#FFFFFF] px-5 py-4">
+      <div className="flex items-center justify-between border-b border-[#1C1C1C]/12 bg-[#FFFFFF] px-5 py-4">
         <div>
           <h2 className="font-display text-lg font-extrabold">{order.order_ref}</h2>
-          <p className="text-xs text-[#132238]/70">{formatDate(order.created_at, 'ar')}</p>
+          <p className="text-xs text-[#1C1C1C]/70">{formatDate(order.created_at, 'ar')}</p>
         </div>
         <div className="flex items-center gap-2">
           <StatusBadge status={order.status} />
           <button
             type="button"
             onClick={onClose}
-            className="flex h-9 w-9 items-center justify-center rounded-[2px] hover:bg-[#132238]/10"
+            className="flex h-9 w-9 items-center justify-center rounded-none hover:bg-[#1C1C1C]/10"
           >
             <X className="h-5 w-5" />
           </button>
@@ -96,7 +96,7 @@ export function OrderDetailDrawer({
 
       <div className="flex-1 space-y-5 overflow-y-auto p-5 text-sm">
         {showRiskWarning && (
-          <div className="flex items-center gap-2 rounded-[2px] border border-amber-400 bg-amber-100 p-3 text-xs font-extrabold text-amber-950">
+          <div className="flex items-center gap-2 rounded-none border border-amber-400 bg-amber-100 p-3 text-xs font-extrabold text-amber-950">
             <AlertTriangle className="h-4 w-4 shrink-0 text-amber-800" />
             <span>
               تنبيه: هذا الرقم لديه {returnedCount} مرتجع / {cancelledCount} ملغي سابقاً (إجمالي{' '}
@@ -105,7 +105,7 @@ export function OrderDetailDrawer({
           </div>
         )}
         {showRepeatTrusted && (
-          <div className="flex items-center gap-2 rounded-[2px] border border-[#1F7A4D]/35 bg-[#1F7A4D]/10 p-3 text-xs font-extrabold text-[#1F7A4D]">
+          <div className="flex items-center gap-2 rounded-none border border-[#1F7A4D]/35 bg-[#1F7A4D]/10 p-3 text-xs font-extrabold text-[#1F7A4D]">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>عميل متكرر موثوق ({deliveredCount} طلبات ناجحة بدون أي مرتجعات)</span>
           </div>
@@ -146,18 +146,18 @@ export function OrderDetailDrawer({
           </div>
         </div>
 
-        <div className="space-y-1.5 rounded-sm border border-[#132238]/10 bg-[#FFFFFF] p-4">
+        <div className="space-y-1.5 rounded-none border border-[#1C1C1C]/10 bg-[#FFFFFF] p-4">
           <p className="font-extrabold">{order.customer_name}</p>
           <p className="font-display text-xs">{order.phone}</p>
           {order.phone_secondary && <p className="font-display text-xs">{order.phone_secondary}</p>}
           <p className="pt-1 text-xs font-bold">
             {order.governorate_name} — {order.city_area}
           </p>
-          <p className="text-xs text-[#132238]/80">{order.address_details}</p>
+          <p className="text-xs text-[#1C1C1C]/80">{order.address_details}</p>
           {order.notes && <p className="text-xs text-amber-900">ملاحظة العميل: {order.notes}</p>}
         </div>
 
-        <div className="space-y-2 rounded-sm border border-[#132238]/10 bg-[#FFFFFF] p-4">
+        <div className="space-y-2 rounded-none border border-[#1C1C1C]/10 bg-[#FFFFFF] p-4">
           <p className="font-extrabold">القطع المطلوبة</p>
           {(order.order_items ?? []).map((item) => (
             <div key={item.id} className="flex justify-between gap-2 text-xs">
@@ -167,13 +167,13 @@ export function OrderDetailDrawer({
               <span className="font-display font-bold">{formatEGP(item.line_total, 'ar')}</span>
             </div>
           ))}
-          <div className="space-y-1 border-t border-[#132238]/12 pt-2 text-xs">
+          <div className="space-y-1 border-t border-[#1C1C1C]/12 pt-2 text-xs">
             <div className="flex justify-between">
               <span>قبل الخصم:</span>
               <span className="font-display">{formatEGP(order.subtotal_original, 'ar')}</span>
             </div>
             {order.discount_total > 0 && (
-              <div className="flex justify-between text-[#FF6B1A]">
+              <div className="flex justify-between text-[#1C1C1C]">
                 <span>خصم الكميات:</span>
                 <span className="font-display">-{formatEGP(order.discount_total, 'ar')}</span>
               </div>
@@ -196,7 +196,7 @@ export function OrderDetailDrawer({
         </div>
 
         {nextStatuses.length > 0 && (
-          <div className="space-y-3 rounded-sm border border-[#132238]/10 bg-[#FFFFFF] p-4">
+          <div className="space-y-3 rounded-none border border-[#1C1C1C]/10 bg-[#FFFFFF] p-4">
             <p className="font-extrabold">تغيير حالة الطلب</p>
             {(nextStatuses.includes('cancelled') || nextStatuses.includes('returned')) && (
               <label className="flex items-center gap-2 text-xs font-bold">
@@ -204,7 +204,7 @@ export function OrderDetailDrawer({
                   type="checkbox"
                   checked={restock}
                   onChange={(e) => setRestock(e.target.checked)}
-                  className="h-4 w-4 accent-[#132238]"
+                  className="h-4 w-4 accent-[#1C1C1C]"
                 />
                 إرجاع القطع إلى المخزون عند الإلغاء أو الاسترجاع
               </label>
@@ -232,7 +232,7 @@ export function OrderDetailDrawer({
             value={internalNotes}
             onChange={(e) => setInternalNotes(e.target.value)}
             onBlur={handleNotesBlur}
-            className="w-full rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] p-2.5 text-xs"
+            className="w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-2.5 text-xs"
           />
         </div>
 
@@ -240,7 +240,7 @@ export function OrderDetailDrawer({
           <div className="space-y-1.5 text-xs">
             <p className="font-extrabold">سجل الحالات</p>
             {order.order_status_history?.map((h) => (
-              <div key={h.id} className="flex justify-between text-[#132238]/75">
+              <div key={h.id} className="flex justify-between text-[#1C1C1C]/75">
                 <span>
                   {h.from_status ? `${h.from_status} → ` : ''}
                   {h.to_status}

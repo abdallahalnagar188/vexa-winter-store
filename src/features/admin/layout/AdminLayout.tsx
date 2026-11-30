@@ -39,7 +39,7 @@ export function AdminLayout() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setMobileMenuOpen(false)}
-            className="flex-1 bg-[#0C1626]/70 backdrop-blur-xs"
+            className="flex-1 bg-[#000000]/70 backdrop-blur-xs"
           />
         </div>
       )}
@@ -47,15 +47,15 @@ export function AdminLayout() {
   );
 
   return (
-    <div dir="rtl" className="flex min-h-screen bg-[#132238] text-[#132238]">
+    <div dir="rtl" className="flex min-h-screen bg-[#1C1C1C] text-white">
       <ScrollToTop />
-      <div className="hidden shrink-0 border-e border-[#F4F2EC]/15 lg:block">
+      <div className="hidden shrink-0 border-e border-[#FFFFFF]/15 lg:block">
         <Sidebar />
       </div>
 
       {typeof document !== 'undefined' && createPortal(mobileAdminDrawer, document.body)}
 
-      <div className="flex min-w-0 flex-1 flex-col bg-[#F4F2EC]">
+      <div className="flex min-w-0 flex-1 flex-col bg-[#FFFFFF]">
         <TopBar onOpenMenu={() => setMobileMenuOpen(true)} />
         <main className="min-w-0 flex-1 overflow-x-clip p-4 sm:p-6">
           <Outlet />
