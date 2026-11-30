@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useDir } from '@/shared/hooks/useDir';
 import { sanitizeSafeUrl } from '@/shared/validation/url';
 import { cn } from '@/shared/components/ui/cn';
@@ -55,9 +54,8 @@ interface HomeBannerProps {
  * One wide image per slide with the headline and CTA laid over it.
  */
 export function HomeBanner({ heroes = [] }: HomeBannerProps) {
-  const { lang, isRtl } = useDir();
+  const { lang } = useDir();
   const isAr = lang === 'ar';
-  const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
   const prefersReducedMotion = Boolean(useReducedMotion());
 
   const slides = heroes.length > 0 ? heroes : [FALLBACK];
@@ -77,7 +75,6 @@ export function HomeBanner({ heroes = [] }: HomeBannerProps) {
 
   const badge = isAr ? hero.badge_ar : hero.badge_en || hero.badge_ar;
   const title = isAr ? hero.title_ar : hero.title_en || hero.title_ar;
-  const subtitle = isAr ? hero.subtitle_ar : hero.subtitle_en || hero.subtitle_ar;
   const cta = isAr ? hero.primary_cta_ar : hero.primary_cta_en || hero.primary_cta_ar;
 
   return (
@@ -86,7 +83,7 @@ export function HomeBanner({ heroes = [] }: HomeBannerProps) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative aspect-4/5 w-full overflow-hidden rounded-[2px] bg-[#0C1626] sm:aspect-16/9 lg:aspect-[2.4/1]">
+      <div className="relative aspect-4/5 w-full overflow-hidden rounded-none bg-[#000000] sm:aspect-16/9 lg:aspect-[2.4/1]">
         <AnimatePresence mode="sync">
           <motion.img
             key={hero.id}
@@ -102,55 +99,32 @@ export function HomeBanner({ heroes = [] }: HomeBannerProps) {
           />
         </AnimatePresence>
 
-        {/* Readability scrim — stronger on the text side */}
-        <div
-          className={cn(
-            'pointer-events-none absolute inset-0',
-            isRtl
-              ? 'bg-linear-to-l from-[#070B12]/85 via-[#070B12]/40 to-transparent'
-              : 'bg-linear-to-r from-[#070B12]/85 via-[#070B12]/40 to-transparent',
-          )}
-        />
-        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#070B12]/70 via-transparent to-transparent" />
+        {/* Just enough shade for the lettering to hold on any photo */}
+        <div className="pointer-events-none absolute inset-0 bg-black/25" />
 
-        <div className="absolute inset-0 flex items-center">
+        <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
             key={`${hero.id}-copy`}
-            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 18 }}
+            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
-            className="max-w-xl px-6 sm:px-10 lg:px-14"
+            className="px-6 text-center sm:px-10"
           >
             {badge && (
-              <div className="mb-3 flex items-center gap-2.5">
-                <span className="h-[2px] w-6 bg-[#FF6B1A]" />
-                <span className="text-[11px] font-bold uppercase tracking-widest text-white/85 sm:text-xs">
-                  {badge}
-                </span>
-              </div>
-            )}
-
-            <h1 className="text-3xl font-black leading-[1.15] text-white sm:text-5xl lg:text-6xl">
-              {title}
-            </h1>
-
-            {subtitle && (
-              <p className="mt-3 max-w-md text-sm leading-relaxed text-white/80 sm:mt-4 sm:text-base">
-                {subtitle}
+              <p className="banner-graffiti mb-1 text-base font-black uppercase italic leading-none sm:mb-2 sm:text-2xl lg:text-3xl">
+                {badge}
               </p>
             )}
 
+            <h1 className="banner-graffiti text-4xl font-black uppercase italic leading-[0.92] sm:text-6xl lg:text-8xl">
+              {title}
+            </h1>
+
             <Link
               to={sanitizeSafeUrl(hero.primary_cta_link, '/shop')}
-              className="group mt-6 inline-flex min-h-12 items-center gap-2.5 rounded-[2px] bg-[#FF6B1A] px-7 text-sm font-extrabold text-white shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#E85A0C] sm:mt-8"
+              className="mt-6 inline-flex min-h-11 items-center bg-white px-8 text-[11px] font-bold uppercase tracking-[0.14em] text-[#1C1C1C] transition-colors hover:bg-[#1C1C1C] hover:text-white sm:mt-8"
             >
-              <span>{cta}</span>
-              <ArrowIcon
-                className={cn(
-                  'h-4 w-4 transition-transform duration-200',
-                  isRtl ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1',
-                )}
-              />
+              {cta}
             </Link>
           </motion.div>
         </div>
@@ -166,7 +140,7 @@ export function HomeBanner({ heroes = [] }: HomeBannerProps) {
                 onClick={() => setIdx(i)}
                 className={cn(
                   'h-1.5 rounded-full transition-all duration-300',
-                  i === safeIdx ? 'w-7 bg-[#FF6B1A]' : 'w-1.5 bg-white/55 hover:bg-white/80',
+                  i === safeIdx ? 'w-7 bg-[#1C1C1C]' : 'w-1.5 bg-white/55 hover:bg-white/80',
                 )}
               />
             ))}

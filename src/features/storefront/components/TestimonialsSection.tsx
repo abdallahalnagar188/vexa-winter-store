@@ -19,13 +19,13 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
   if (testimonials.length === 0) return null;
 
   return (
-    <section className="border-t border-[#132238]/10 bg-[#ECE9E0] py-12 sm:py-16">
+    <section className="border-t border-[#1C1C1C]/10 bg-[#F5F5F5] py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-8 text-center">
-          <h2 className="text-2xl font-black tracking-tight text-[#132238] sm:text-4xl">
+          <h2 className="text-2xl font-black tracking-tight text-[#1C1C1C] sm:text-4xl">
             {isAr ? 'آراء عملائنا عن أثر' : "What Our Customers Say About أثر"}
           </h2>
-          <p className="mx-auto mt-2 max-w-xl text-sm text-[#132238]/70 sm:text-base">
+          <p className="mx-auto mt-2 max-w-xl text-sm text-[#1C1C1C]/70 sm:text-base">
             {isAr
               ? 'آراء حقيقية من عملائنا بعد ما استلموا أوردراتهم 🤍'
               : 'Real feedback from customers after their orders arrived 🤍'}
@@ -42,9 +42,9 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
             return (
               <figure
                 key={item.id}
-                className="flex h-full flex-col overflow-hidden rounded-[2px] border border-[#132238]/12 bg-[#FFFFFF] shadow-xs transition-shadow duration-300 hover:shadow-lg"
+                className="flex h-full flex-col overflow-hidden rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] shadow-xs transition-shadow duration-300 hover:shadow-lg"
               >
-                <div className="relative aspect-4/5 w-full bg-[#132238]/5">
+                <div className="relative aspect-4/5 w-full bg-[#1C1C1C]/5">
                   {item.media_type === 'video' ? (
                     <video
                       src={item.media_url}
@@ -73,24 +73,24 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                         className={cn(
                           'h-3.5 w-3.5',
                           i < item.rating
-                            ? 'fill-[#FF6B1A] text-[#FF6B1A]'
-                            : 'text-[#132238]/20',
+                            ? 'fill-[#1C1C1C] text-[#1C1C1C]'
+                            : 'text-[#1C1C1C]/20',
                         )}
                       />
                     ))}
                   </div>
 
                   {quote && (
-                    <blockquote className="relative flex-1 text-sm leading-relaxed text-[#132238]/85">
-                      <Quote className="mb-1 h-3.5 w-3.5 text-[#FF6B1A]" />
+                    <blockquote className="relative flex-1 text-sm leading-relaxed text-[#1C1C1C]/85">
+                      <Quote className="mb-1 h-3.5 w-3.5 text-[#1C1C1C]" />
                       {quote}
                     </blockquote>
                   )}
 
-                  <div className="mt-1 border-t border-[#132238]/10 pt-2">
-                    <p className="text-sm font-extrabold text-[#132238]">{item.customer_name}</p>
+                  <div className="mt-1 border-t border-[#1C1C1C]/10 pt-2">
+                    <p className="text-sm font-extrabold text-[#1C1C1C]">{item.customer_name}</p>
                     {item.handle && (
-                      <p className="text-xs text-[#132238]/55">{item.handle}</p>
+                      <p className="text-xs text-[#1C1C1C]/55">{item.handle}</p>
                     )}
                   </div>
                 </figcaption>

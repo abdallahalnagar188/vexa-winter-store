@@ -102,7 +102,7 @@ export function CatalogPage() {
     <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
       {sizes.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-extrabold text-[#132238]/75">
+          <span className="text-xs font-extrabold text-[#1C1C1C]/75">
             {t('catalog.sizeFilter')}:
           </span>
           {sizes.map((sz) => {
@@ -113,10 +113,10 @@ export function CatalogPage() {
                 type="button"
                 onClick={() => updateParam('size', active ? null : sz)}
                 className={cn(
-                  'min-h-8 min-w-8 cursor-pointer rounded-[2px] border px-2 font-display text-xs font-bold transition-colors',
+                  'min-h-8 min-w-8 cursor-pointer rounded-none border px-2 font-display text-xs font-bold transition-colors',
                   active
-                    ? 'border-[#132238] bg-[#132238] text-[#F4F2EC]'
-                    : 'border-[#132238]/20 bg-[#FFFFFF] text-[#132238] hover:border-[#132238]',
+                    ? 'border-[#1C1C1C] bg-[#1C1C1C] text-[#FFFFFF]'
+                    : 'border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C] hover:border-[#1C1C1C]',
                 )}
               >
                 {sz}
@@ -128,7 +128,7 @@ export function CatalogPage() {
 
       {colors.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-xs font-extrabold text-[#132238]/75">
+          <span className="text-xs font-extrabold text-[#1C1C1C]/75">
             {t('catalog.colorFilter')}:
           </span>
           {colors.map((col) => {
@@ -139,15 +139,15 @@ export function CatalogPage() {
                 type="button"
                 onClick={() => updateParam('color', active ? null : col.name)}
                 className={cn(
-                  'inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-[2px] border px-2.5 text-xs font-bold transition-colors',
+                  'inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-none border px-2.5 text-xs font-bold transition-colors',
                   active
-                    ? 'border-[#132238] bg-[#132238] text-[#F4F2EC]'
-                    : 'border-[#132238]/20 bg-[#FFFFFF] text-[#132238] hover:border-[#132238]',
+                    ? 'border-[#1C1C1C] bg-[#1C1C1C] text-[#FFFFFF]'
+                    : 'border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C] hover:border-[#1C1C1C]',
                 )}
               >
                 <span
                   className="h-3 w-3 shrink-0 rounded-full border border-black/20"
-                  style={{ backgroundColor: col.hex || '#132238' }}
+                  style={{ backgroundColor: col.hex || '#1C1C1C' }}
                 />
                 <span>{col.name}</span>
               </button>
@@ -156,12 +156,12 @@ export function CatalogPage() {
         </div>
       )}
 
-      <label className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] px-3 py-1.5 text-xs font-extrabold text-[#132238]">
+      <label className="inline-flex cursor-pointer items-center gap-2 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 py-1.5 text-xs font-extrabold text-[#1C1C1C]">
         <input
           type="checkbox"
           checked={inStockOnly}
           onChange={(e) => updateParam('inStock', e.target.checked ? 'true' : null)}
-          className="h-3.5 w-3.5 accent-[#FF6B1A]"
+          className="h-3.5 w-3.5 accent-[#1C1C1C]"
         />
         <span>{t('catalog.inStockOnly')}</span>
       </label>
@@ -170,7 +170,7 @@ export function CatalogPage() {
         <button
           type="button"
           onClick={clearAllFilters}
-          className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-rose-300 bg-rose-50 px-2.5 py-1.5 text-xs font-extrabold text-rose-700 hover:bg-rose-100"
+          className="inline-flex cursor-pointer items-center gap-1 rounded-none border border-rose-300 bg-rose-50 px-2.5 py-1.5 text-xs font-extrabold text-rose-700 hover:bg-rose-100"
         >
           <X className="h-3.5 w-3.5" />
           <span>{t('catalog.clearFilters')}</span>
@@ -183,9 +183,9 @@ export function CatalogPage() {
     <PageTransition className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12">
       <div className="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-black text-[#132238] sm:text-3xl">{t('catalog.title')}</h1>
+          <h1 className="text-2xl font-black text-[#1C1C1C] sm:text-3xl">{t('catalog.title')}</h1>
           {productsQuery.data && (
-            <p className="mt-0.5 text-xs font-bold text-[#132238]/65">
+            <p className="mt-0.5 text-xs font-bold text-[#1C1C1C]/65">
               {t('catalog.resultsCount', { count: productsQuery.data.length })}
             </p>
           )}
@@ -193,14 +193,14 @@ export function CatalogPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative min-w-0 flex-1 sm:w-64 sm:flex-none">
-            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#132238]/50" />
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#1C1C1C]/50" />
             <input
               type="search"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder={t('catalog.searchPlaceholder')}
               aria-label={t('catalog.searchPlaceholder')}
-              className="min-h-11 w-full rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] pe-3 ps-9 text-sm font-semibold text-[#132238] placeholder:text-[#132238]/45 focus:border-[#FF6B1A] focus:outline-none"
+              className="min-h-11 w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] pe-3 ps-9 text-sm font-semibold text-[#1C1C1C] placeholder:text-[#1C1C1C]/45 focus:border-[#1C1C1C] focus:outline-none"
             />
           </div>
 
@@ -208,7 +208,7 @@ export function CatalogPage() {
             aria-label="Sort products"
             value={sort}
             onChange={(e) => setSort(e.target.value as 'newest' | 'price_asc' | 'price_desc')}
-            className="min-h-11 rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] px-3.5 text-sm font-bold text-[#132238] focus:border-[#FF6B1A] focus:outline-none"
+            className="min-h-11 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3.5 text-sm font-bold text-[#1C1C1C] focus:border-[#1C1C1C] focus:outline-none"
           >
             <option value="newest">{t('catalog.sortNewest')}</option>
             <option value="price_asc">{t('catalog.sortPriceAsc')}</option>
@@ -219,10 +219,10 @@ export function CatalogPage() {
             type="button"
             onClick={() => setMobileFiltersOpen((v) => !v)}
             className={cn(
-              'inline-flex min-h-11 items-center gap-1.5 rounded-[2px] border px-3 text-xs font-extrabold md:hidden',
+              'inline-flex min-h-11 items-center gap-1.5 rounded-none border px-3 text-xs font-extrabold md:hidden',
               mobileFiltersOpen || selectedSize || selectedColor || inStockOnly
-                ? 'border-[#132238] bg-[#132238] text-[#F4F2EC]'
-                : 'border-[#132238]/20 bg-[#FFFFFF] text-[#132238]',
+                ? 'border-[#1C1C1C] bg-[#1C1C1C] text-[#FFFFFF]'
+                : 'border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C]',
             )}
           >
             <Filter className="h-3.5 w-3.5" />
@@ -240,13 +240,13 @@ export function CatalogPage() {
       </div>
 
       {/* Desktop Attribute Filter Strip */}
-      <div className="mb-7 hidden rounded-sm border border-[#132238]/12 bg-[#ECE9E0]/60 p-3.5 md:block">
+      <div className="mb-7 hidden rounded-none border border-[#1C1C1C]/12 bg-[#F5F5F5]/60 p-3.5 md:block">
         {filterBarContent}
       </div>
 
       {/* Mobile Collapsible Attribute Filter Panel */}
       {mobileFiltersOpen && (
-        <div className="mb-6 rounded-sm border border-[#132238]/15 bg-[#ECE9E0]/80 p-3.5 md:hidden">
+        <div className="mb-6 rounded-none border border-[#1C1C1C]/15 bg-[#F5F5F5]/80 p-3.5 md:hidden">
           {filterBarContent}
         </div>
       )}
@@ -254,7 +254,7 @@ export function CatalogPage() {
       {productsQuery.isLoading ? (
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <Skeleton key={i} className="aspect-3/4 w-full rounded-[2px]" />
+            <Skeleton key={i} className="aspect-3/4 w-full rounded-none" />
           ))}
         </div>
       ) : productsQuery.isError ? (

@@ -38,16 +38,16 @@ export function CartDrawer() {
 
   return (
     <Drawer open={drawerOpen} onClose={closeDrawer} ariaLabel={t('cart.title')}>
-      <div className="flex items-center justify-between border-b border-[#132238]/15 bg-[#FFFFFF] px-5 py-4">
+      <div className="flex items-center justify-between border-b border-[#1C1C1C]/15 bg-[#FFFFFF] px-5 py-4">
         <div className="flex items-center gap-2">
-          <ShoppingBag className="h-5 w-5 text-[#FF6B1A]" />
-          <h2 className="text-lg font-extrabold text-[#132238]">{t('cart.title')}</h2>
+          <ShoppingBag className="h-5 w-5 text-[#1C1C1C]" />
+          <h2 className="text-lg font-extrabold text-[#1C1C1C]">{t('cart.title')}</h2>
         </div>
         <button
           type="button"
           onClick={closeDrawer}
           aria-label="Close"
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[2px] text-[#132238] hover:bg-[#132238]/10"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-none text-[#1C1C1C] hover:bg-[#1C1C1C]/10"
         >
           <X className="h-5 w-5" />
         </button>
@@ -67,7 +67,7 @@ export function CartDrawer() {
         ) : (
           <>
             {hint && (
-              <div className="flex items-center gap-2 rounded-[2px] bg-[#FF6B1A] px-3.5 py-2.5 text-xs font-extrabold text-white shadow-xs">
+              <div className="flex items-center gap-2 rounded-none bg-[#1C1C1C] px-3.5 py-2.5 text-xs font-extrabold text-white shadow-xs">
                 <Sparkles className="h-4 w-4 shrink-0" />
                 <span>
                   {hint.type === 'percent'
@@ -100,7 +100,7 @@ export function CartDrawer() {
       </div>
 
       {items.length > 0 && (
-        <div className="border-t border-[#132238]/15 bg-[#FFFFFF] p-4">
+        <div className="border-t border-[#1C1C1C]/15 bg-[#FFFFFF] p-4">
           <CouponBox subtotalAfterBundle={priced.subtotalAfterBundle} />
           <PriceSummary priced={priced} freeShippingThreshold={freeShippingThreshold} />
           <div className="mt-4 flex flex-col gap-2">
@@ -113,14 +113,14 @@ export function CartDrawer() {
               <Link
                 to="/shop"
                 onClick={closeDrawer}
-                className="text-[#132238]/75 underline-offset-4 hover:text-[#132238] hover:underline"
+                className="text-[#1C1C1C]/75 underline-offset-4 hover:text-[#1C1C1C] hover:underline"
               >
                 {t('cart.continueShopping')}
               </Link>
               <Link
                 to="/cart"
                 onClick={closeDrawer}
-                className="text-[#132238]/75 underline-offset-4 hover:text-[#FF6B1A] hover:underline"
+                className="text-[#1C1C1C]/75 underline-offset-4 hover:text-[#1C1C1C] hover:underline"
               >
                 {t('cart.viewCart')}
               </Link>

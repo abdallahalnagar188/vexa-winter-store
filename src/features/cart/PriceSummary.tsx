@@ -20,11 +20,11 @@ export function PriceSummary({ priced, freeShippingThreshold, rawShippingFee }: 
       : 0;
 
   return (
-    <div className="flex flex-col gap-2.5 text-sm text-[#132238]">
+    <div className="flex flex-col gap-2.5 text-sm text-[#1C1C1C]">
       {priced.discountTotal > 0 && (
         <div className="flex items-center justify-between">
-          <span className="text-[#132238]/75">{t('cart.originalSubtotal')}</span>
-          <span className="font-display text-[#132238]/55 line-through tabular-nums">
+          <span className="text-[#1C1C1C]/75">{t('cart.originalSubtotal')}</span>
+          <span className="font-display text-[#1C1C1C]/55 line-through tabular-nums">
             {formatEGP(priced.subtotalOriginal, lang)}
           </span>
         </div>
@@ -44,7 +44,7 @@ export function PriceSummary({ priced, freeShippingThreshold, rawShippingFee }: 
           <span className="font-bold text-[#1F7A4D]">
             {t('cart.couponDiscount', { code: priced.appliedCoupon.code })}
           </span>
-          <span className="rounded-[2px] border border-[#1F7A4D]/30 bg-[#1F7A4D]/10 px-2 py-0.5 font-display text-xs font-extrabold text-[#1F7A4D] tabular-nums">
+          <span className="rounded-none border border-[#1F7A4D]/30 bg-[#1F7A4D]/10 px-2 py-0.5 font-display text-xs font-extrabold text-[#1F7A4D] tabular-nums">
             -{formatEGP(priced.couponDiscount, lang)}
           </span>
         </div>
@@ -59,11 +59,11 @@ export function PriceSummary({ priced, freeShippingThreshold, rawShippingFee }: 
 
       {priced.shippingFee !== null ? (
         <div className="flex items-center justify-between">
-          <span className="text-[#132238]/80">{t('checkout.shippingFee')}</span>
+          <span className="text-[#1C1C1C]/80">{t('checkout.shippingFee')}</span>
           {priced.isFreeShipping ? (
             <div className="flex items-center gap-2">
               {rawShippingFee ? (
-                <span className="font-display text-xs text-[#132238]/50 line-through">
+                <span className="font-display text-xs text-[#1C1C1C]/50 line-through">
                   {formatEGP(rawShippingFee, lang)}
                 </span>
               ) : null}
@@ -76,11 +76,11 @@ export function PriceSummary({ priced, freeShippingThreshold, rawShippingFee }: 
           )}
         </div>
       ) : (
-        <p className="text-xs text-[#132238]/70">{t('cart.shippingNote')}</p>
+        <p className="text-xs text-[#1C1C1C]/70">{t('cart.shippingNote')}</p>
       )}
 
       {freeShippingThreshold > 0 && (
-        <div className="rounded-[2px] border border-[#132238]/12 bg-[#132238]/6 px-3 py-2 text-xs font-bold text-[#132238]">
+        <div className="rounded-none border border-[#1C1C1C]/12 bg-[#1C1C1C]/6 px-3 py-2 text-xs font-bold text-[#1C1C1C]">
           {awayFromFree === 0
             ? t('cart.freeShippingUnlocked')
             : t('cart.freeShippingAway', { amount: formatEGP(awayFromFree, lang) })}
@@ -88,9 +88,9 @@ export function PriceSummary({ priced, freeShippingThreshold, rawShippingFee }: 
       )}
 
       {priced.totalCod !== null && (
-        <div className="mt-1 flex items-center justify-between border-t border-[#132238]/15 pt-3 text-base font-extrabold">
+        <div className="mt-1 flex items-center justify-between border-t border-[#1C1C1C]/15 pt-3 text-base font-extrabold">
           <span>{t('checkout.totalCod')}</span>
-          <span className="font-display text-xl text-[#132238] tabular-nums">
+          <span className="font-display text-xl text-[#1C1C1C] tabular-nums">
             {formatEGP(priced.totalCod, lang)}
           </span>
         </div>

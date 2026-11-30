@@ -230,8 +230,8 @@ export function ProductPage() {
   if (productQuery.isLoading) {
     return (
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-2">
-        <Skeleton className="aspect-4/5 w-full rounded-sm" />
-        <Skeleton className="h-96 w-full rounded-sm" />
+        <Skeleton className="aspect-4/5 w-full rounded-none" />
+        <Skeleton className="h-96 w-full rounded-none" />
       </div>
     );
   }
@@ -266,10 +266,10 @@ export function ProductPage() {
           <ProductGallery images={product.product_images} title={title} selectedColor={selectedColor} />
         </div>
 
-        <div className="flex min-w-0 flex-col gap-5 rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-5 text-[#132238] shadow-xl sm:p-7 lg:col-span-6">
+        <div className="flex min-w-0 flex-col gap-5 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 text-[#1C1C1C] shadow-xl sm:p-7 lg:col-span-6">
           <div>
             {product.is_new && (
-              <span className="mb-2 inline-block rounded-[2px] bg-[#132238] px-3 py-0.5 text-xs font-extrabold text-[#F4F2EC]">
+              <span className="mb-2 inline-block rounded-none bg-[#1C1C1C] px-3 py-0.5 text-xs font-extrabold text-[#FFFFFF]">
                 {t('catalog.newTag')}
               </span>
             )}
@@ -314,7 +314,7 @@ export function ProductPage() {
             />
 
             {pickerError && (
-              <p className="rounded-[2px] bg-rose-100 px-3 py-2 text-xs font-bold text-rose-800">
+              <p className="rounded-none bg-rose-100 px-3 py-2 text-xs font-bold text-rose-800">
                 {t('product.pickVariantError')}
               </p>
             )}
@@ -324,19 +324,19 @@ export function ProductPage() {
                 {selectedVariant.stock <= 0 ? (
                   <span className="text-rose-700">{t('product.outOfStock')}</span>
                 ) : selectedVariant.stock <= 3 ? (
-                  <span className="text-[#FF6B1A]">
+                  <span className="text-[#1C1C1C]">
                     {t('product.onlyLeft', { count: selectedVariant.stock })}
                   </span>
                 ) : (
-                  <span className="text-[#132238]">{t('product.inStock')}</span>
+                  <span className="text-[#1C1C1C]">{t('product.inStock')}</span>
                 )}
               </div>
             )}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#132238]/12 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#1C1C1C]/12 pt-4">
             <div>
-              <span className="mb-1.5 block text-xs font-bold text-[#132238]/75">
+              <span className="mb-1.5 block text-xs font-bold text-[#1C1C1C]/75">
                 {t('product.quantity')}
               </span>
               <QuantityStepper value={qty} max={maxOrderQty} onChange={setQty} />
@@ -345,16 +345,16 @@ export function ProductPage() {
             <button
               type="button"
               onClick={() => setSizeGuideOpen(true)}
-              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#132238] underline"
+              className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-bold text-[#1C1C1C] underline"
             >
-              <Ruler className="h-4 w-4 text-[#FF6B1A]" />
+              <Ruler className="h-4 w-4 text-[#1C1C1C]" />
               <span>{t('product.sizeGuide')}</span>
             </button>
           </div>
 
           {localGroup && (
-            <div className="rounded-[2px] border border-[#132238]/12 bg-[#ECE9E0] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#132238]/75">
+            <div className="rounded-none border border-[#1C1C1C]/12 bg-[#F5F5F5] p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#1C1C1C]/75">
                 <span>{t('product.selectedSubtotal')}</span>
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
@@ -382,15 +382,15 @@ export function ProductPage() {
             onClick={handleAdd}
             className="hidden w-full lg:inline-flex"
           >
-            {addedFlash ? <Check className="h-5 w-5 text-[#FF6B1A]" /> : <ShoppingBag className="h-5 w-5" />}
+            {addedFlash ? <Check className="h-5 w-5 text-[#1C1C1C]" /> : <ShoppingBag className="h-5 w-5" />}
             <span>{addedFlash ? t('product.addedBtn') : t('product.addToCart')}</span>
           </Button>
 
           {inCartQty > 0 && inCartGroup && (
-            <div className="space-y-2 rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] p-3.5 text-xs text-[#132238]">
+            <div className="space-y-2 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3.5 text-xs text-[#1C1C1C]">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex min-w-0 items-center gap-2 font-extrabold text-[#132238]">
-                  <Check className="h-4 w-4 shrink-0 text-[#FF6B1A]" />
+                <div className="flex min-w-0 items-center gap-2 font-extrabold text-[#1C1C1C]">
+                  <Check className="h-4 w-4 shrink-0 text-[#1C1C1C]" />
                   <span>
                     {inCartGroup.groupDiscount > 0
                       ? t('product.inCartStatusSaved', {
@@ -416,7 +416,7 @@ export function ProductPage() {
               </div>
 
               {cartNextHint && (
-                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#FF6B1A]">
+                <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#1C1C1C]">
                   <Sparkles className="h-3.5 w-3.5 shrink-0" />
                   <span>
                     {cartNextHint.type === 'percent'
@@ -436,19 +436,19 @@ export function ProductPage() {
           )}
 
           {description && (
-            <div className="border-t border-[#132238]/12 pt-4">
+            <div className="border-t border-[#1C1C1C]/12 pt-4">
               <h2 className="mb-1.5 text-sm font-extrabold">{t('product.description')}</h2>
-              <p className="text-sm leading-relaxed text-[#132238]/80">{description}</p>
+              <p className="text-sm leading-relaxed text-[#1C1C1C]/80">{description}</p>
             </div>
           )}
         </div>
       </div>
 
       {/* Sticky mobile Add to Cart bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#132238]/15 bg-[#FFFFFF]/95 p-3 backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#1C1C1C]/15 bg-[#FFFFFF]/95 p-3 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-[11px] font-bold text-[#132238]/70">{title}</p>
+            <p className="truncate text-[11px] font-bold text-[#1C1C1C]/70">{title}</p>
             <PriceTag
               price={localGroup?.groupTotal ?? product.base_price * qty}
               originalPrice={
@@ -465,7 +465,7 @@ export function ProductPage() {
             onClick={handleAdd}
             className="shrink-0"
           >
-            {addedFlash ? <Check className="h-4 w-4 text-[#FF6B1A]" /> : <ShoppingBag className="h-4 w-4" />}
+            {addedFlash ? <Check className="h-4 w-4 text-[#1C1C1C]" /> : <ShoppingBag className="h-4 w-4" />}
             <span>{addedFlash ? t('product.addedBtn') : t('product.addToCart')}</span>
           </Button>
         </div>
@@ -475,13 +475,13 @@ export function ProductPage() {
         <div className="overflow-x-auto text-sm">
           <table className="w-full border-collapse text-center">
             <thead>
-              <tr className="border-b border-[#132238]/20 font-extrabold">
+              <tr className="border-b border-[#1C1C1C]/20 font-extrabold">
                 <th className="p-2">Size</th>
                 <th className="p-2">Chest (cm)</th>
                 <th className="p-2">Length (cm)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#132238]/10 font-display">
+            <tbody className="divide-y divide-[#1C1C1C]/10 font-display">
               <tr><td className="p-2 font-bold">S</td><td>56</td><td>68</td></tr>
               <tr><td className="p-2 font-bold">M</td><td>59</td><td>71</td></tr>
               <tr><td className="p-2 font-bold">L</td><td>62</td><td>74</td></tr>

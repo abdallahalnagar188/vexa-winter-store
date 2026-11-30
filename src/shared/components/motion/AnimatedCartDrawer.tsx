@@ -49,14 +49,14 @@ export function AnimatedCartDrawer({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0C1626]/70 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#000000]/70 backdrop-blur-xs"
           />
           <motion.aside
             initial={{ x: hiddenX }}
             animate={{ x: 0 }}
             exit={{ x: hiddenX }}
             transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-            className="relative z-10 flex h-dvh w-full max-w-md flex-col bg-[#F4F2EC] text-[#132238] shadow-2xl"
+            className="relative z-10 flex h-dvh w-full max-w-md flex-col bg-[#FFFFFF] text-[#1C1C1C] shadow-2xl"
           >
             {children}
           </motion.aside>

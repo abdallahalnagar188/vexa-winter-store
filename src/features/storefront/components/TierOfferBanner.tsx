@@ -16,12 +16,12 @@ export function TierOfferBanner({ tiers, activeMinQty }: TierOfferBannerProps) {
   if (tiers.length === 0) return null;
 
   return (
-    <div className="rounded-sm border border-[#132238]/15 bg-[#ECE9E0] p-4 text-[#132238]">
+    <div className="rounded-none border border-[#1C1C1C]/15 bg-[#F5F5F5] p-4 text-[#1C1C1C]">
       <div className="flex items-center gap-2 text-sm font-extrabold">
-        <Tag className="h-4 w-4 text-[#FF6B1A]" />
+        <Tag className="h-4 w-4 text-[#1C1C1C]" />
         <span>{t('offers.bannerTitle')}</span>
       </div>
-      <p className="mt-1 text-xs text-[#132238]/75">{t('offers.bannerSub')}</p>
+      <p className="mt-1 text-xs text-[#1C1C1C]/75">{t('offers.bannerSub')}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {tiers.map((tier) => {
           const isActive = activeMinQty === tier.minQty;
@@ -32,7 +32,7 @@ export function TierOfferBanner({ tiers, activeMinQty }: TierOfferBannerProps) {
           ) : (
             <span
               key={tier.minQty}
-              className="inline-flex items-center rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#132238]"
+              className="inline-flex items-center rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 py-1 text-xs font-bold text-[#1C1C1C]"
             >
               {describeTier(tier, lang)}
             </span>

@@ -48,7 +48,7 @@ const CategoriesPage = lazy(() =>
 
 function LazyFallback() {
   return (
-    <div className="min-h-screen bg-[#F4F2EC] p-6">
+    <div className="min-h-screen bg-[#FFFFFF] p-6">
       <Skeleton className="h-32 w-full" />
     </div>
   );

@@ -146,7 +146,7 @@ export function Carousel({
             onClick={() => step(-1)}
             disabled={prevDisabled}
             className={cn(
-              'absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[2px] border border-[#132238]/15 bg-[#FFFFFF]/95 text-[#132238] shadow-md transition-all hover:border-[#FF6B1A] hover:text-[#FF6B1A] disabled:pointer-events-none disabled:opacity-0 sm:flex',
+              'absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF]/95 text-[#1C1C1C] shadow-md transition-all hover:border-[#1C1C1C] hover:text-[#1C1C1C] disabled:pointer-events-none disabled:opacity-0 sm:flex',
               isRtl ? 'right-0 translate-x-1/2' : 'left-0 -translate-x-1/2',
             )}
           >
@@ -158,7 +158,7 @@ export function Carousel({
             onClick={() => step(1)}
             disabled={nextDisabled}
             className={cn(
-              'absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-[2px] border border-[#132238]/15 bg-[#FFFFFF]/95 text-[#132238] shadow-md transition-all hover:border-[#FF6B1A] hover:text-[#FF6B1A] disabled:pointer-events-none disabled:opacity-0 sm:flex',
+              'absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF]/95 text-[#1C1C1C] shadow-md transition-all hover:border-[#1C1C1C] hover:text-[#1C1C1C] disabled:pointer-events-none disabled:opacity-0 sm:flex',
               isRtl ? 'left-0 -translate-x-1/2' : 'right-0 translate-x-1/2',
             )}
           >
@@ -179,8 +179,8 @@ export function Carousel({
               className={cn(
                 'h-1.5 rounded-full transition-all duration-300',
                 idx === activeIdx
-                  ? 'w-6 bg-[#FF6B1A]'
-                  : 'w-1.5 bg-[#132238]/25 hover:bg-[#132238]/45',
+                  ? 'w-6 bg-[#1C1C1C]'
+                  : 'w-1.5 bg-[#1C1C1C]/25 hover:bg-[#1C1C1C]/45',
               )}
             />
           ))}

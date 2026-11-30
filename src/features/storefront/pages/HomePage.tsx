@@ -56,34 +56,20 @@ export function HomePage() {
 
       {/* 3 — Popular products */}
       <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 sm:pb-16">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="mb-1.5 flex items-center gap-2.5">
-              <span className="h-[2px] w-5 bg-[#FF6B1A]" />
-              <span className="text-xs font-bold uppercase tracking-widest text-[#132238]/70">
-                {isAr ? 'الأكثر طلباً هذا الشهر' : 'MOST ORDERED THIS MONTH'}
-              </span>
-            </div>
-            <h2 className="text-2xl font-black tracking-tight text-[#132238] sm:text-4xl">
-              {isAr ? 'الأكثر مبيعاً' : 'Popular Products'}
-            </h2>
-          </div>
-
-          <Link to="/shop">
-            <Button variant="primary" size="sm">
-              {t('home.viewAll')}
-            </Button>
-          </Link>
+        <div className="mb-7 border-t border-[#1C1C1C] pt-7">
+          <h2 className="text-3xl font-black tracking-tight text-[#1C1C1C] sm:text-5xl">
+            {isAr ? 'الأكثر مبيعاً' : 'Popular products'}
+          </h2>
         </div>
 
         {productsQuery.isLoading ? (
           <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
             {Array.from({ length: 8 }).map((_, i) => (
-              <Skeleton key={i} className="aspect-3/4 w-full rounded-[2px]" />
+              <Skeleton key={i} className="aspect-3/4 w-full rounded-none" />
             ))}
           </div>
         ) : productsQuery.isError ? (
-          <div className="rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-6 text-center text-[#132238] shadow-xs">
+          <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-6 text-center text-[#1C1C1C] shadow-xs">
             <p className="font-bold">{t('checkout.errors.generic')}</p>
             <Button variant="secondary" className="mt-3" onClick={() => productsQuery.refetch()}>
               {t('catalog.retry')}
@@ -96,6 +82,13 @@ export function HomePage() {
             ))}
           </StaggerGrid>
         )}
+        <div className="mt-10 flex justify-center">
+          <Link to="/shop">
+            <Button variant="outline" size="lg">
+              {t('home.viewAll')}
+            </Button>
+          </Link>
+        </div>
       </section>
 
       {/* 4 — Customer reviews */}

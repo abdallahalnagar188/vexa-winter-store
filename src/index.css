@@ -7,28 +7,30 @@
 @import "@fontsource/space-grotesk/700.css";
 
 @theme {
-  --color-canvas: #F4F2EC;
-  --color-surface-subtle: #ECE9E0;
+  --color-canvas: #FFFFFF;
+  --color-surface-subtle: #F5F5F5;
   --color-surface-elevated: #FFFFFF;
-  --color-navy: #132238;
-  --color-navy-light: #1C314E;
-  --color-navy-dark: #0C1626;
-  --color-orange: #FF6B1A;
-  --color-orange-hover: #E85A0C;
+  --color-navy: #1C1C1C;
+  --color-navy-light: #2E2E2E;
+  --color-navy-dark: #000000;
+  --color-orange: #1C1C1C;
+  --color-orange-hover: #000000;
 
   --font-sans: "Cairo", "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-display: "Space Grotesk", "Cairo", system-ui, sans-serif;
+  --radius-none: 0px;
 }
 
 :root {
-  --bg-primary: #F4F2EC;
-  --surface-subtle: #ECE9E0;
+  --bg-primary: #FFFFFF;
+  --surface-subtle: #F5F5F5;
   --surface-elevated: #FFFFFF;
-  --text-navy: #132238;
-  --navy-light: #1C314E;
-  --navy-dark: #0C1626;
-  --accent-orange: #FF6B1A;
-  --accent-orange-hover: #E85A0C;
+  --text-navy: #1C1C1C;
+  --navy-light: #2E2E2E;
+  --navy-dark: #000000;
+  --accent-orange: #1C1C1C;
+  --accent-orange-hover: #000000;
+  --hairline: #E5E5E5;
 }
 
 html {
@@ -51,16 +53,15 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #ECE9E0;
+  background: #F5F5F5;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #132238;
-  border-radius: 9999px;
+  background: #1C1C1C;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF6B1A;
+  background: #000000;
 }
 
 @keyframes athar-marquee-ltr {
@@ -138,4 +139,29 @@ body {
 
 .carousel-track::-webkit-scrollbar {
   display: none;
+}
+
+/*
+ * Campaign banner lettering — the hard-offset outline look of a spray-painted
+ * drop graphic, built in CSS so the headline stays live text (selectable,
+ * translatable, and swappable from the CMS) instead of being baked into a JPEG.
+ */
+.banner-graffiti {
+  color: #ffffff;
+  -webkit-text-stroke: 2px #0a0a0a;
+  paint-order: stroke fill;
+  text-shadow:
+    4px 4px 0 #0a0a0a,
+    8px 8px 0 rgba(10, 10, 10, 0.35);
+  transform: skewY(-3deg);
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 640px) {
+  .banner-graffiti {
+    -webkit-text-stroke-width: 1.5px;
+    text-shadow:
+      2px 2px 0 #0a0a0a,
+      5px 5px 0 rgba(10, 10, 10, 0.35);
+  }
 }

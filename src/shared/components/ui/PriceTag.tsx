@@ -18,11 +18,11 @@ export function PriceTag({ price, originalPrice, size = 'md', className }: Price
 
   return (
     <div className={cn('inline-flex flex-wrap items-baseline gap-2', className)}>
-      <span className={cn('font-display font-extrabold tabular-nums text-[#132238]', sizeClass)}>
+      <span className={cn('font-display font-extrabold tabular-nums text-[#1C1C1C]', sizeClass)}>
         {formatEGP(price, lang)}
       </span>
       {hasDiscount && (
-        <span className="font-display text-xs font-medium text-[#132238]/50 line-through tabular-nums sm:text-sm">
+        <span className="font-display text-xs font-medium text-[#1C1C1C]/50 line-through tabular-nums sm:text-sm">
           {formatEGP(originalPrice, lang)}
         </span>
       )}

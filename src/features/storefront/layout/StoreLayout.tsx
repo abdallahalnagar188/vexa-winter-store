@@ -22,10 +22,10 @@ export function StoreLayout() {
   }, [location.pathname, location.search]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F4F2EC] text-[#132238]">
+    <div className="flex min-h-screen flex-col bg-[#FFFFFF] text-[#1C1C1C]">
       <ScrollToTop />
       {!isSupabaseConfigured && (
-        <div className="bg-[#FF6B1A] px-4 py-2 text-center text-xs font-extrabold text-white">
+        <div className="bg-[#1C1C1C] px-4 py-2 text-center text-xs font-extrabold text-white">
           <span className="inline-flex items-center gap-1.5">
             <AlertTriangle className="h-4 w-4" />
             Supabase env vars missing ({envConfigError}). Create `.env` from `.env.example`.

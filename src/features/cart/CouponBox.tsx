@@ -85,12 +85,12 @@ export function CouponBox({ subtotalAfterBundle }: CouponBoxProps) {
     coupon && coupon.minOrderAmount > 0 && subtotalAfterBundle < coupon.minOrderAmount;
 
   return (
-    <div className="mb-3 space-y-2 border-b border-[#132238]/12 pb-3">
+    <div className="mb-3 space-y-2 border-b border-[#1C1C1C]/12 pb-3">
       {coupon ? (
         <div className="space-y-1">
-          <div className="flex items-center justify-between gap-2 rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] px-3 py-2 text-xs">
-            <div className="flex items-center gap-2 font-extrabold text-[#132238]">
-              <Tag className="h-3.5 w-3.5 text-[#FF6B1A]" />
+          <div className="flex items-center justify-between gap-2 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 py-2 text-xs">
+            <div className="flex items-center gap-2 font-extrabold text-[#1C1C1C]">
+              <Tag className="h-3.5 w-3.5 text-[#1C1C1C]" />
               <span className="font-mono tracking-wider" dir="ltr">
                 {coupon.code}
               </span>
@@ -109,7 +109,7 @@ export function CouponBox({ subtotalAfterBundle }: CouponBoxProps) {
                 setErrorMsg(null);
               }}
               aria-label={t('cart.couponRemove')}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] px-1.5 py-0.5 text-[11px] font-bold text-[#B42318] hover:bg-[#B42318]/10"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-none px-1.5 py-0.5 text-[11px] font-bold text-[#B42318] hover:bg-[#B42318]/10"
             >
               <X className="h-3 w-3" />
               <span>{t('cart.couponRemove')}</span>
@@ -135,7 +135,7 @@ export function CouponBox({ subtotalAfterBundle }: CouponBoxProps) {
             placeholder={t('cart.couponPlaceholder')}
             aria-label={t('cart.couponLabel')}
             dir="ltr"
-            className="min-h-10 min-w-0 flex-1 rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] px-3 font-mono text-xs font-bold uppercase text-[#132238] placeholder:font-sans placeholder:normal-case placeholder:text-[#132238]/45 focus:border-[#132238] focus:outline-none"
+            className="min-h-10 min-w-0 flex-1 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 font-mono text-xs font-bold uppercase text-[#1C1C1C] placeholder:font-sans placeholder:normal-case placeholder:text-[#1C1C1C]/45 focus:border-[#1C1C1C] focus:outline-none"
           />
           <Button type="submit" variant="secondary" size="sm" loading={loading} className="min-h-10 px-4">
             {t('cart.couponApply')}

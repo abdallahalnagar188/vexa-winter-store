@@ -23,18 +23,18 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-sm border border-[#132238]/15 bg-[#FFFFFF] px-6 py-12 text-center text-[#132238] shadow-xs',
+        'flex flex-col items-center justify-center rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] px-6 py-12 text-center text-[#1C1C1C] shadow-xs',
         className,
       )}
     >
       <div
         aria-hidden="true"
-        className="mb-3 flex h-14 w-14 items-center justify-center rounded-[2px] bg-[#132238] text-[#FF6B1A]"
+        className="mb-3 flex h-14 w-14 items-center justify-center rounded-none bg-[#1C1C1C] text-white"
       >
         {icon ?? <PackageOpen className="h-7 w-7" />}
       </div>
       <Heading className="text-lg font-extrabold">{title}</Heading>
-      {description && <p className="mt-1 max-w-md text-sm text-[#132238]/75">{description}</p>}
+      {description && <p className="mt-1 max-w-md text-sm text-[#1C1C1C]/75">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );

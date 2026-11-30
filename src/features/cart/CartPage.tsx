@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useCartStore } from './cartStore';
 import { useCartPricing } from './useCartPricing';
 import { CartLine } from './CartLine';
 import { CouponBox } from './CouponBox';
 import { PriceSummary } from './PriceSummary';
+import { CheckoutSteps } from '@/features/checkout/CheckoutSteps';
 import { PageTransition } from '@/shared/components/motion/PageTransition';
 import { EmptyState } from '@/shared/components/ui/EmptyState';
 import { Button } from '@/shared/components/ui/Button';
@@ -16,6 +16,7 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 export function CartPage() {
   const { t } = useTranslation();
   const { lang } = useDir();
+  const isAr = lang === 'ar';
   useDocumentTitle(t('cart.title'), { noIndex: true });
   const setQuantity = useCartStore((s) => s.setQuantity);
   const remove = useCartStore((s) => s.remove);
@@ -26,7 +27,7 @@ export function CartPage() {
 
   return (
     <PageTransition className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="mb-6 text-2xl font-black text-[#132238] sm:text-3xl">{t('cart.title')}</h1>
+      <CheckoutSteps current="cart" />
 
       {items.length === 0 ? (
         <EmptyState
@@ -41,18 +42,17 @@ export function CartPage() {
           }
         />
       ) : (
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="space-y-3 rounded-sm border border-[#132238]/12 bg-[#ECE9E0] p-4 lg:col-span-8">
-            {hint && (
-              <div className="flex items-center gap-2 rounded-[2px] bg-[#FF6B1A] px-3.5 py-2.5 text-xs font-extrabold text-white shadow-xs">
-                <Sparkles className="h-4 w-4 shrink-0" />
-                <span>
-                  {hint.type === 'percent'
-                    ? t('offers.addMorePct', { qty: hint.addQty, val: hint.value })
-                    : t('offers.addMoreFixed', { qty: hint.addQty, val: formatEGP(hint.value, lang) })}
-                </span>
-              </div>
-            )}
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-8">
+            {/* Column headings, like neo's cart table */}
+            <div className="hidden items-center gap-4 border-b-2 border-[#1C1C1C] pb-3 text-[11px] font-bold uppercase tracking-widest text-[#1C1C1C] sm:flex">
+              <span className="w-7 shrink-0" />
+              <span className="w-16 shrink-0" />
+              <span className="flex-1">{isAr ? 'المنتج' : 'Product'}</span>
+              <span className="w-24 shrink-0 text-center">{isAr ? 'السعر' : 'Price'}</span>
+              <span className="w-[108px] shrink-0 text-center">{isAr ? 'الكمية' : 'Quantity'}</span>
+              <span className="w-24 shrink-0 text-end sm:w-28">{isAr ? 'الإجمالي' : 'Subtotal'}</span>
+            </div>
 
             {items.map((item) => {
               const pricedLine = priced.lines.find(
@@ -71,20 +71,37 @@ export function CartPage() {
                 />
               );
             })}
+
+            {hint && (
+              <p className="mt-4 bg-[#F5F5F5] px-4 py-3 text-xs font-bold text-[#1C1C1C]">
+                {hint.type === 'percent'
+                  ? t('offers.addMorePct', { qty: hint.addQty, val: hint.value })
+                  : t('offers.addMoreFixed', {
+                      qty: hint.addQty,
+                      val: formatEGP(hint.value, lang),
+                    })}
+              </p>
+            )}
+
+            <div className="mt-6">
+              <CouponBox subtotalAfterBundle={priced.subtotalAfterBundle} />
+            </div>
           </div>
 
-          <div className="h-fit rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-5 text-[#132238] shadow-lg lg:sticky lg:top-24 lg:col-span-4">
-            <h2 className="mb-4 text-lg font-extrabold">{t('checkout.summary')}</h2>
-            <CouponBox subtotalAfterBundle={priced.subtotalAfterBundle} />
+          {/* Totals box */}
+          <div className="h-fit border border-[#1C1C1C] p-5 text-[#1C1C1C] lg:sticky lg:top-24 lg:col-span-4">
+            <h2 className="mb-4 border-b border-[#E5E5E5] pb-3 text-sm font-bold uppercase tracking-widest">
+              {isAr ? 'إجمالي السلة' : 'Cart Totals'}
+            </h2>
             <PriceSummary priced={priced} freeShippingThreshold={freeShippingThreshold} />
             <Link to="/checkout" className="mt-5 block">
               <Button variant="primary" size="lg" className="w-full">
-                {t('cart.checkout')}
+                {isAr ? 'إتمام الطلب' : 'Proceed to Checkout'}
               </Button>
             </Link>
             <Link
               to="/shop"
-              className="mt-3 block text-center text-xs font-bold text-[#132238]/75 underline-offset-4 hover:text-[#132238] hover:underline"
+              className="mt-3 block text-center text-xs font-bold text-[#1C1C1C]/70 underline-offset-4 hover:text-[#1C1C1C] hover:underline"
             >
               {t('cart.continueShopping')}
             </Link>

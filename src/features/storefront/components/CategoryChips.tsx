@@ -19,10 +19,10 @@ export function CategoryChips({ categories, selectedSlug, onSelect }: CategoryCh
         type="button"
         onClick={() => onSelect('all')}
         className={cn(
-          'min-h-10 cursor-pointer rounded-[2px] border px-4 text-sm font-bold transition-colors',
+          'min-h-10 cursor-pointer rounded-none border px-4 text-sm font-bold transition-colors',
           selectedSlug === 'all'
-            ? 'border-[#FF6B1A] bg-[#FF6B1A] text-white'
-            : 'border-[#132238]/20 bg-[#FFFFFF] text-[#132238] hover:border-[#132238]',
+            ? 'border-[#1C1C1C] bg-[#1C1C1C] text-white'
+            : 'border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C] hover:border-[#1C1C1C]',
         )}
       >
         {t('home.all')}
@@ -35,10 +35,10 @@ export function CategoryChips({ categories, selectedSlug, onSelect }: CategoryCh
             type="button"
             onClick={() => onSelect(cat.slug)}
             className={cn(
-              'min-h-10 cursor-pointer rounded-[2px] border px-4 text-sm font-bold transition-colors',
+              'min-h-10 cursor-pointer rounded-none border px-4 text-sm font-bold transition-colors',
               active
-                ? 'border-[#FF6B1A] bg-[#FF6B1A] text-white'
-                : 'border-[#132238]/20 bg-[#FFFFFF] text-[#132238] hover:border-[#132238]',
+                ? 'border-[#1C1C1C] bg-[#1C1C1C] text-white'
+                : 'border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C] hover:border-[#1C1C1C]',
             )}
           >
             {lang === 'ar' ? cat.name_ar : cat.name_en}

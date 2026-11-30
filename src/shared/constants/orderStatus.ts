@@ -8,12 +8,12 @@ export const ORDER_STATUS_META: Record<
   new: {
     labelAr: 'طلب جديد',
     labelEn: 'New',
-    badgeClass: 'bg-[#FF6B1A] text-white border-[#E85A0C]',
+    badgeClass: 'bg-[#1C1C1C] text-white border-[#000000]',
   },
   confirmed: {
     labelAr: 'تم التأكيد',
     labelEn: 'Confirmed',
-    badgeClass: 'bg-[#132238] text-[#F4F2EC] border-[#0C1626]',
+    badgeClass: 'bg-[#1C1C1C] text-[#FFFFFF] border-[#000000]',
   },
   sent_to_shipping: {
     labelAr: 'مع شركة الشحن',

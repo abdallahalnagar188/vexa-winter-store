@@ -33,13 +33,13 @@ export function GovernorateSelect({
 
   return (
     <div className="relative flex flex-col gap-1.5">
-      <label className="text-sm font-bold text-[#132238]">{t('checkout.governorate')}</label>
+      <label className="text-sm font-bold text-[#1C1C1C]">{t('checkout.governorate')}</label>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          'flex min-h-11 w-full cursor-pointer items-center justify-between rounded-xl border bg-[#FFFFFF] px-3.5 py-2.5 text-sm font-semibold text-[#132238]',
-          error ? 'border-rose-600' : 'border-[#132238]/20',
+          'flex min-h-11 w-full cursor-pointer items-center justify-between rounded-none border bg-[#FFFFFF] px-3.5 py-2.5 text-sm font-semibold text-[#1C1C1C]',
+          error ? 'border-rose-600' : 'border-[#1C1C1C]/20',
         )}
       >
         <span>
@@ -51,13 +51,13 @@ export function GovernorateSelect({
       </button>
 
       {open && (
-        <div className="absolute top-full z-30 mt-1 w-full rounded-2xl border border-[#132238]/20 bg-[#FFFFFF] p-2 shadow-xl">
+        <div className="absolute top-full z-30 mt-1 w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-2 shadow-xl">
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={lang === 'ar' ? 'ابحث عن المحافظة...' : 'Search governorate...'}
-            className="mb-2 min-h-10 w-full rounded-xl border border-[#132238]/20 bg-[#F4F2EC] px-3 text-sm text-[#132238] focus:outline-none"
+            className="mb-2 min-h-10 w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-sm text-[#1C1C1C] focus:outline-none"
           />
           <div className="max-h-60 overflow-y-auto">
             {filtered.map((gov) => (
@@ -70,8 +70,8 @@ export function GovernorateSelect({
                   setSearch('');
                 }}
                 className={cn(
-                  'flex w-full cursor-pointer items-center justify-between rounded-xl px-3 py-2 text-sm font-semibold transition-colors hover:bg-[#132238] hover:text-[#F4F2EC]',
-                  gov.id === value && 'bg-[#FF6B1A] font-extrabold text-white',
+                  'flex w-full cursor-pointer items-center justify-between rounded-none px-3 py-2 text-sm font-semibold transition-colors hover:bg-[#1C1C1C] hover:text-[#FFFFFF]',
+                  gov.id === value && 'bg-[#1C1C1C] font-extrabold text-white',
                 )}
               >
                 <span>{lang === 'ar' ? gov.name_ar : gov.name_en}</span>

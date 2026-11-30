@@ -23,9 +23,9 @@ export function OrderSummary({
   const { lang } = useDir();
 
   return (
-    <div className="rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-5 text-[#132238] shadow-lg">
+    <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 text-[#1C1C1C] shadow-lg">
       <h2 className="mb-4 text-lg font-extrabold">{t('checkout.summary')}</h2>
-      <div className="mb-4 space-y-3 border-b border-[#132238]/12 pb-4">
+      <div className="mb-4 space-y-3 border-b border-[#1C1C1C]/12 pb-4">
         {items.map((item) => {
           const line = priced.lines.find(
             (l) => l.lineKey === item.cartItemKey || l.variantId === item.variantId,
@@ -39,19 +39,19 @@ export function OrderSummary({
                   <img
                     src={item.snapshot.imageUrl}
                     alt={`${title} - ${item.snapshot.colorName}`}
-                    className="h-12 w-10 shrink-0 rounded-[2px] bg-[#ECE9E0] object-contain p-0.5"
+                    className="h-12 w-10 shrink-0 rounded-none bg-[#F5F5F5] object-contain p-0.5"
                   />
                 ) : (
                   <div
                     aria-label={title}
-                    className="flex h-12 w-10 shrink-0 items-center justify-center rounded-[2px] bg-[#ECE9E0] font-display text-[10px] font-bold text-[#132238]/45"
+                    className="flex h-12 w-10 shrink-0 items-center justify-center rounded-none bg-[#F5F5F5] font-display text-[10px] font-bold text-[#1C1C1C]/45"
                   >
                     أثر
                   </div>
                 )}
                 <div className="min-w-0">
                   <p className="truncate font-bold">{title}</p>
-                  <p className="text-xs text-[#132238]/70">
+                  <p className="text-xs text-[#1C1C1C]/70">
                     {item.quantity} × {item.snapshot.size} / {item.snapshot.colorName}
                   </p>
                 </div>
@@ -62,7 +62,7 @@ export function OrderSummary({
                     {formatEGP(line.lineTotal, lang)}
                   </p>
                   {line.lineDiscount > 0 && (
-                    <p className="font-display text-xs text-[#132238]/50 line-through">
+                    <p className="font-display text-xs text-[#1C1C1C]/50 line-through">
                       {formatEGP(line.lineOriginal, lang)}
                     </p>
                   )}
