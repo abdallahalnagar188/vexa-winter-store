@@ -231,11 +231,27 @@ export interface HomepageCategoryCard {
   created_at: string;
 }
 
+export interface HomepageTestimonial {
+  id: string;
+  customer_name: string;
+  handle: string;
+  media_url: string;
+  media_type: 'image' | 'video';
+  poster_url: string;
+  quote_ar: string;
+  quote_en: string;
+  rating: number;
+  display_order: number;
+  is_active: boolean;
+  created_at: string;
+}
+
 export interface HomepageContentBundle {
   heroes: HomepageHero[];
   marqueeItems: HomepageMarqueeItem[];
   promoBanner: HomepagePromoBanner | null;
   categoryCards: HomepageCategoryCard[];
+  testimonials: HomepageTestimonial[];
 }
 
 export interface CartItem {

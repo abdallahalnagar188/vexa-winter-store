@@ -16,7 +16,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t('footer.whatsapp')}
-      className="fixed bottom-20 end-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#FF6B1A] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#E85A0C] md:bottom-6"
+      className="fixed bottom-20 end-4 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-[#1C1C1C] text-white shadow-lg transition-transform hover:scale-105 hover:bg-[#000000] md:bottom-6"
     >
       <MessageCircle className="h-6 w-6 fill-current" />
     </a>

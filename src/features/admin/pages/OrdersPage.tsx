@@ -88,7 +88,7 @@ function CustomerRiskBadge({ stat }: { stat?: CustomerRiskStat }) {
   if (!stat) return null;
   if (stat.returned_count >= 1 || stat.cancelled_count >= 2) {
     return (
-      <span className="mt-1 inline-flex items-center gap-1 rounded-[2px] border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
+      <span className="mt-1 inline-flex items-center gap-1 rounded-none border border-amber-300 bg-amber-50 px-1.5 py-0.5 text-[10px] font-bold text-amber-900">
         <AlertTriangle className="h-3 w-3 shrink-0 text-amber-700" />
         <span>
           تنبيه: {stat.returned_count} مرتجع / {stat.cancelled_count} ملغي
@@ -98,7 +98,7 @@ function CustomerRiskBadge({ stat }: { stat?: CustomerRiskStat }) {
   }
   if (stat.delivered_count >= 2 && stat.returned_count === 0) {
     return (
-      <span className="mt-1 inline-flex items-center gap-1 rounded-[2px] border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+      <span className="mt-1 inline-flex items-center gap-1 rounded-none border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
         <CheckCircle2 className="h-3 w-3 shrink-0" />
         <span>عميل متكرر ({stat.delivered_count} ناجح)</span>
       </span>
@@ -174,8 +174,8 @@ export function OrdersPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#132238]">إدارة الطلبات</h1>
-          <p className="mt-0.5 text-xs font-semibold text-[#132238]/65">
+          <h1 className="text-2xl font-black text-[#1C1C1C]">إدارة الطلبات</h1>
+          <p className="mt-0.5 text-xs font-semibold text-[#1C1C1C]/65">
             تحديث لحظي للطلبات، متابعة حالة التحصيل، وبوالص الشحن ({filtered.length} طلب)
           </p>
         </div>
@@ -203,10 +203,10 @@ export function OrdersPage() {
               type="button"
               onClick={() => setActiveTab(tab)}
               className={cn(
-                'h-9 cursor-pointer rounded-[2px] border px-3 text-xs font-bold transition-colors',
+                'h-9 cursor-pointer rounded-none border px-3 text-xs font-bold transition-colors',
                 active
-                  ? 'border-[#0D1526] bg-[#0D1526] text-white'
-                  : 'border-slate-200 bg-white text-[#0D1526] hover:border-slate-400 hover:bg-slate-50',
+                  ? 'border-[#1C1C1C] bg-[#1C1C1C] text-white'
+                  : 'border-slate-200 bg-white text-[#1C1C1C] hover:border-slate-400 hover:bg-slate-50',
               )}
             >
               {tab === 'all' ? 'الكل' : ORDER_STATUS_META[tab].labelAr} ({count})
@@ -216,7 +216,7 @@ export function OrdersPage() {
       </div>
 
       {/* Single-Row Sharp Search & Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-slate-200/80 bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-slate-200/80 bg-white p-4 shadow-xs">
         <div className="relative w-full max-w-md min-w-[220px]">
           <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -225,7 +225,7 @@ export function OrdersPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="ابحث برقم الأوردر (WNT-...) أو الاسم أو الموبايل..."
             aria-label="بحث في الطلبات"
-            className="h-10 w-full rounded-[2px] border border-slate-200 bg-[#F4F2EC]/50 pe-3 ps-9 text-sm font-medium text-[#0D1526] placeholder:text-slate-400 focus:border-[#0D1526] focus:bg-white focus:outline-none"
+            className="h-10 w-full rounded-none border border-slate-200 bg-[#FFFFFF]/50 pe-3 ps-9 text-sm font-medium text-[#1C1C1C] placeholder:text-slate-400 focus:border-[#1C1C1C] focus:bg-white focus:outline-none"
           />
         </div>
 
@@ -235,15 +235,15 @@ export function OrdersPage() {
       </div>
 
       {ordersQuery.isLoading ? (
-        <div className="space-y-3 rounded-sm border border-slate-200/80 bg-white p-4">
+        <div className="space-y-3 rounded-[12px] border border-slate-200/80 bg-white p-4">
           {Array.from({ length: 5 }).map((_, i) => (
-            <Skeleton key={i} className="h-16 w-full rounded-[2px]" />
+            <Skeleton key={i} className="h-16 w-full rounded-none" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-sm border border-slate-200/80 bg-white p-12 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-[12px] border border-slate-200/80 bg-white p-12 text-center">
           <ShoppingBag className="h-10 w-10 text-slate-300" />
-          <p className="text-sm font-bold text-[#0D1526]">لا توجد طلبات مطابقة للبحث</p>
+          <p className="text-sm font-bold text-[#1C1C1C]">لا توجد طلبات مطابقة للبحث</p>
         </div>
       ) : (
         <>
@@ -253,17 +253,17 @@ export function OrdersPage() {
               <div
                 key={o.id}
                 onClick={() => setSelectedOrderId(o.id)}
-                className="cursor-pointer space-y-3 rounded-sm border border-slate-200/80 bg-white p-4 shadow-xs"
+                className="cursor-pointer space-y-3 rounded-[12px] border border-slate-200/80 bg-white p-4 shadow-xs"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-sm font-black text-[#0D1526]">
+                  <span className="font-display text-sm font-black text-[#1C1C1C]">
                     {o.order_ref}
                   </span>
                   <StatusBadge status={o.status} />
                 </div>
 
                 <div>
-                  <p className="text-sm font-bold text-[#0D1526]">{o.customer_name}</p>
+                  <p className="text-sm font-bold text-[#1C1C1C]">{o.customer_name}</p>
                   <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
                     <div>
                       <span className="block font-display" dir="ltr">
@@ -271,14 +271,14 @@ export function OrdersPage() {
                       </span>
                       <CustomerRiskBadge stat={riskMap[o.phone]} />
                     </div>
-                    <span className="rounded-[2px] bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                    <span className="rounded-none bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
                       {o.governorate_name}
                     </span>
                   </div>
                 </div>
 
                 <div className="flex items-center justify-between border-t border-slate-100 pt-3">
-                  <span className="font-display text-sm font-bold tabular-nums text-[#0D1526]">
+                  <span className="font-display text-sm font-bold tabular-nums text-[#1C1C1C]">
                     {formatEGP(o.total_cod, 'ar')}
                   </span>
 
@@ -289,7 +289,7 @@ export function OrdersPage() {
                         e.stopPropagation();
                         setSelectedOrderId(o.id);
                       }}
-                      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[2px] bg-[#0D1526] px-3 text-xs font-medium text-white transition-colors hover:bg-[#1E293B]"
+                      className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-none bg-[#1C1C1C] px-3 text-xs font-medium text-white transition-colors hover:bg-[#1E293B]"
                     >
                       <Eye className="h-3.5 w-3.5" />
                       <span>التفاصيل</span>
@@ -303,7 +303,7 @@ export function OrdersPage() {
                         e.stopPropagation();
                         setPrintOrderId(o.id);
                       }}
-                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-400 hover:text-[#0D1526]"
+                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-400 hover:text-[#1C1C1C]"
                     >
                       <Printer className="h-3.5 w-3.5" />
                     </button>
@@ -320,9 +320,9 @@ export function OrdersPage() {
           </div>
 
           {/* Desktop Table (>= md) */}
-          <div className="hidden overflow-x-auto rounded-sm border border-slate-200/80 bg-white shadow-xs md:block">
+          <div className="hidden overflow-x-auto rounded-[12px] border border-slate-200/80 bg-white shadow-xs md:block">
             <table className="w-full border-collapse text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/90 text-xs font-extrabold text-[#0D1526]">
+              <thead className="border-b border-slate-200 bg-slate-50/90 text-xs font-extrabold text-[#1C1C1C]">
                 <tr>
                   <th className="px-4 py-3.5 text-start">المرجع</th>
                   <th className="px-4 py-3.5 text-start">التاريخ</th>
@@ -340,7 +340,7 @@ export function OrdersPage() {
                     onClick={() => setSelectedOrderId(o.id)}
                     className="cursor-pointer transition-colors hover:bg-slate-50/80"
                   >
-                    <td className="px-4 py-4 text-start font-display font-bold whitespace-nowrap text-[#0D1526]">
+                    <td className="px-4 py-4 text-start font-display font-bold whitespace-nowrap text-[#1C1C1C]">
                       {o.order_ref}
                     </td>
 
@@ -349,7 +349,7 @@ export function OrdersPage() {
                     </td>
 
                     <td className="px-4 py-4 text-start">
-                      <p className="font-bold text-[#0D1526]">{o.customer_name}</p>
+                      <p className="font-bold text-[#1C1C1C]">{o.customer_name}</p>
                       <p className="font-display text-xs text-slate-500" dir="ltr">
                         {o.phone}
                       </p>
@@ -357,12 +357,12 @@ export function OrdersPage() {
                     </td>
 
                     <td className="px-4 py-4 text-start">
-                      <span className="inline-block rounded-[2px] bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                      <span className="inline-block rounded-none bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
                         {o.governorate_name}
                       </span>
                     </td>
 
-                    <td className="px-4 py-4 text-start font-display font-bold tabular-nums whitespace-nowrap text-[#0D1526]">
+                    <td className="px-4 py-4 text-start font-display font-bold tabular-nums whitespace-nowrap text-[#1C1C1C]">
                       {formatEGP(o.total_cod, 'ar')}
                     </td>
 
@@ -378,7 +378,7 @@ export function OrdersPage() {
                             e.stopPropagation();
                             setSelectedOrderId(o.id);
                           }}
-                          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[2px] bg-[#0D1526] px-3 text-xs font-medium whitespace-nowrap text-white transition-colors hover:bg-[#1E293B]"
+                          className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-none bg-[#1C1C1C] px-3 text-xs font-medium whitespace-nowrap text-white transition-colors hover:bg-[#1E293B]"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>التفاصيل</span>
@@ -392,7 +392,7 @@ export function OrdersPage() {
                             e.stopPropagation();
                             setPrintOrderId(o.id);
                           }}
-                          className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-400 hover:text-[#0D1526]"
+                          className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-400 hover:text-[#1C1C1C]"
                         >
                           <Printer className="h-3.5 w-3.5" />
                         </button>

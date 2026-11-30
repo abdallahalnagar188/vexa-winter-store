@@ -87,7 +87,7 @@ export function HeroSection({ heroes = [] }: HeroSectionProps) {
     <section
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="relative flex min-h-[80vh] flex-col justify-between overflow-hidden bg-[#090D16] text-white lg:min-h-[86vh]"
+      className="relative flex min-h-[80vh] flex-col justify-between overflow-hidden bg-[#000000] text-white lg:min-h-[86vh]"
     >
       {/* Lightweight Static Ambient Gradient (GPU-friendly, zero animated blur filters) */}
       <div
@@ -110,7 +110,7 @@ export function HeroSection({ heroes = [] }: HeroSectionProps) {
 
       <div className="relative z-10 flex flex-1 flex-col lg:block">
         {/* Edge-to-Edge Visual Stage with Explicit Aspect Ratio for 0 CLS */}
-        <div className="relative aspect-[4/5] w-full max-h-[54vh] overflow-hidden bg-[#0B1120] lg:absolute lg:inset-y-0 lg:end-0 lg:aspect-auto lg:h-full lg:max-h-none lg:w-[56%]">
+        <div className="relative aspect-[4/5] w-full max-h-[54vh] overflow-hidden bg-[#000000] lg:absolute lg:inset-y-0 lg:end-0 lg:aspect-auto lg:h-full lg:max-h-none lg:w-[56%]">
           <AnimatePresence mode="wait">
             <motion.img
               key={hero.hero_image_url}
@@ -138,29 +138,29 @@ export function HeroSection({ heroes = [] }: HeroSectionProps) {
           {/* Seamless dark gradient scrims */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#090D16] via-[#090D16]/35 to-transparent"
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#000000] via-[#000000]/35 to-transparent"
           />
           <div
             aria-hidden="true"
             className={`pointer-events-none absolute inset-0 hidden lg:block ${
               isRtl
-                ? 'bg-linear-to-l from-[#090D16] via-[#090D16]/55 to-transparent'
-                : 'bg-linear-to-r from-[#090D16] via-[#090D16]/55 to-transparent'
+                ? 'bg-linear-to-l from-[#000000] via-[#000000]/55 to-transparent'
+                : 'bg-linear-to-r from-[#000000] via-[#000000]/55 to-transparent'
             }`}
           />
 
           {/* Bottom Bar: Spec Strip + Slide Switcher (Zero Collision at 375px) */}
           <div className="absolute inset-x-4 bottom-4 z-20 flex flex-wrap items-end justify-between gap-2 sm:inset-x-8 sm:bottom-8">
-            <div className="inline-flex min-w-0 items-center gap-2.5 rounded-[2px] border-s-2 border-[#F97316] bg-[#0B0F19]/95 px-3 py-2 text-[11px] shadow-lg sm:gap-3 sm:px-4 sm:py-2.5 sm:text-xs">
+            <div className="inline-flex min-w-0 items-center gap-2.5 rounded-none border-s-2 border-[#1C1C1C] bg-[#0B0F19]/95 px-3 py-2 text-[11px] shadow-lg sm:gap-3 sm:px-4 sm:py-2.5 sm:text-xs">
               <span className="truncate font-semibold text-white/85">{floatingTitle}</span>
               <span className="h-3 w-px shrink-0 bg-white/20" />
-              <span className="shrink-0 font-display font-extrabold tracking-wide text-[#F97316]">
+              <span className="shrink-0 font-display font-extrabold tracking-wide text-[#1C1C1C]">
                 {floatingBadge}
               </span>
             </div>
 
             {activeHeroes.length > 1 && (
-              <div className="flex shrink-0 items-center gap-1.5 rounded-[2px] border border-white/15 bg-[#090D16]/90 p-1">
+              <div className="flex shrink-0 items-center gap-1.5 rounded-none border border-white/15 bg-[#000000]/90 p-1">
                 {activeHeroes.map((slide, idx) => {
                   const isActive = idx === safeIdx;
                   return (
@@ -169,8 +169,8 @@ export function HeroSection({ heroes = [] }: HeroSectionProps) {
                       type="button"
                       onClick={() => setSlideIdx(idx)}
                       aria-label={`Slide ${idx + 1}`}
-                      className={`h-9 w-7 cursor-pointer overflow-hidden rounded-[2px] border transition-opacity duration-200 sm:h-11 sm:w-9 ${
-                        isActive ? 'border-[#F97316] opacity-100' : 'border-white/15 opacity-50 hover:opacity-85'
+                      className={`h-9 w-7 cursor-pointer overflow-hidden rounded-none border transition-opacity duration-200 sm:h-11 sm:w-9 ${
+                        isActive ? 'border-[#1C1C1C] opacity-100' : 'border-white/15 opacity-50 hover:opacity-85'
                       }`}
                     >
                       <img
@@ -211,7 +211,7 @@ export function HeroSection({ heroes = [] }: HeroSectionProps) {
                 }}
                 className="flex items-center gap-3"
               >
-                <span className="h-[2px] w-6 shrink-0 bg-[#F97316]" />
+                <span className="h-[2px] w-6 shrink-0 bg-[#1C1C1C]" />
                 <span className="text-xs font-semibold uppercase tracking-widest text-white/80">
                   {badge}
                 </span>
@@ -251,7 +251,7 @@ export function HeroSection({ heroes = [] }: HeroSectionProps) {
               >
                 <Link
                   to={sanitizeSafeUrl(hero.primary_cta_link, '/shop')}
-                  className="group inline-flex min-h-13 items-center gap-2.5 rounded-[2px] bg-[#F97316] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-[#EA580C] sm:text-base"
+                  className="group inline-flex min-h-13 items-center gap-2.5 rounded-none bg-[#1C1C1C] px-8 py-4 text-sm font-bold text-white transition-colors hover:bg-[#000000] sm:text-base"
                 >
                   <span>{primaryCta}</span>
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />
@@ -259,7 +259,7 @@ export function HeroSection({ heroes = [] }: HeroSectionProps) {
 
                 <Link
                   to={sanitizeSafeUrl(hero.secondary_cta_link, '/track')}
-                  className="inline-flex min-h-13 items-center justify-center rounded-[2px] border border-white/30 px-8 py-4 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white hover:text-slate-950 sm:text-base"
+                  className="inline-flex min-h-13 items-center justify-center rounded-none border border-white/30 px-8 py-4 text-sm font-bold text-white transition-colors hover:border-white hover:bg-white hover:text-slate-950 sm:text-base"
                 >
                   {secondaryCta}
                 </Link>
@@ -279,7 +279,7 @@ export function HeroSection({ heroes = [] }: HeroSectionProps) {
               animate={paused ? undefined : { scaleX: 1 }}
               transition={{ duration: SLIDE_DURATION_MS / 1000, ease: 'linear' }}
               style={{ transformOrigin: isRtl ? 'right' : 'left' }}
-              className="h-full bg-[#F97316]"
+              className="h-full bg-[#1C1C1C]"
             />
           </div>
         )}
@@ -298,7 +298,7 @@ export function HeroSection({ heroes = [] }: HeroSectionProps) {
           </div>
 
           <div className="flex items-center justify-center gap-2.5 px-2 sm:px-4">
-            <MapPin className="h-4 w-4 shrink-0 text-[#F97316]" />
+            <MapPin className="h-4 w-4 shrink-0 text-[#1C1C1C]" />
             <div className="flex flex-wrap items-baseline gap-x-2">
               <span className="font-display text-sm font-black text-white sm:text-base">
                 {hero.stat_2_value}

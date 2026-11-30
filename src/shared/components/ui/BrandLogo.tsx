@@ -14,11 +14,11 @@ interface LogoPalette {
 const PALETTES: Record<NonNullable<BrandLogoProps['variant']>, LogoPalette> = {
   'dark-bg': {
     primary: '#FFFFFF',
-    accent: '#F97316',
+    accent: '#1C1C1C',
   },
   'light-bg': {
-    primary: '#0D1526',
-    accent: '#F97316',
+    primary: '#1C1C1C',
+    accent: '#1C1C1C',
   },
   monochrome: {
     primary: '#000000',

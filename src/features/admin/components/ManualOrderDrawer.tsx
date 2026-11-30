@@ -253,16 +253,16 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
 
   return (
     <Drawer open={open} onClose={onClose} ariaLabel="إضافة أوردر يدوي">
-      <div className="flex items-center justify-between border-b border-[#132238]/12 bg-[#FFFFFF] px-5 py-4 text-[#132238]">
+      <div className="flex items-center justify-between border-b border-[#1C1C1C]/12 bg-[#FFFFFF] px-5 py-4 text-[#1C1C1C]">
         <div className="flex items-center gap-2">
-          <ShoppingBag className="h-5 w-5 text-[#FF6B1A]" />
+          <ShoppingBag className="h-5 w-5 text-[#1C1C1C]" />
           <h2 className="text-lg font-black">إضافة أوردر يدوي (واتساب / تليفون)</h2>
         </div>
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[2px] text-[#132238] hover:bg-[#132238]/10"
+          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-none text-[#1C1C1C] hover:bg-[#1C1C1C]/10"
         >
           <X className="h-5 w-5" />
         </button>
@@ -271,10 +271,10 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
       <form
         id="manual-order-form"
         onSubmit={handleSubmit(onSubmit)}
-        className="flex-1 space-y-5 overflow-y-auto p-5 text-[#132238]"
+        className="flex-1 space-y-5 overflow-y-auto p-5 text-[#1C1C1C]"
       >
         {/* Multi-Variant Product Picker */}
-        <div className="space-y-3 rounded-sm border border-[#132238]/15 bg-[#FFFFFF] p-4">
+        <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4">
           <h3 className="text-sm font-black">1. اختيار القطع والمقاسات</h3>
 
           <input
@@ -282,7 +282,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
             value={productSearch}
             onChange={(e) => setProductSearch(e.target.value)}
             placeholder="بحث باسم المنتج..."
-            className="min-h-10 w-full rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] px-3 text-xs font-semibold"
+            className="min-h-10 w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-xs font-semibold"
           />
 
           <div className="grid gap-2.5 sm:grid-cols-2">
@@ -295,7 +295,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
                   setSelectedColor('');
                   setSelectedSize('');
                 }}
-                className="min-h-10 w-full rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] px-3 text-xs font-bold"
+                className="min-h-10 w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-xs font-bold"
               >
                 {filteredProducts.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -313,7 +313,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
                   setSelectedColor(e.target.value);
                   setSelectedSize('');
                 }}
-                className="min-h-10 w-full rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] px-3 text-xs font-bold"
+                className="min-h-10 w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-xs font-bold"
               >
                 {availableColors.length === 0 && <option value="">لا توجد ألوان متاحة</option>}
                 {availableColors.map((c) => (
@@ -329,7 +329,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
               <select
                 value={effectiveVariant?.size ?? ''}
                 onChange={(e) => setSelectedSize(e.target.value)}
-                className="min-h-10 w-full rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] px-3 font-display text-xs font-bold"
+                className="min-h-10 w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 font-display text-xs font-bold"
               >
                 {variantsForColor.length === 0 && <option value="">نفد المخزون</option>}
                 {variantsForColor.map((v) => (
@@ -350,7 +350,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
                 max={effectiveVariant ? Math.min(10, effectiveVariant.stock) : 10}
                 value={pickQty}
                 onChange={(e) => setPickQty(Math.max(1, Number(e.target.value) || 1))}
-                className="h-9 w-16 rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] text-center font-display text-xs font-bold"
+                className="h-9 w-16 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] text-center font-display text-xs font-bold"
               />
             </div>
             <Button
@@ -367,17 +367,17 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
 
           {/* Selected Lines */}
           {lines.length > 0 && (
-            <div className="space-y-2 border-t border-[#132238]/12 pt-3">
+            <div className="space-y-2 border-t border-[#1C1C1C]/12 pt-3">
               {lines.map((line) => {
                 const pricedLine = priced.lines.find((pl) => pl.lineKey === line.lineKey);
                 return (
                   <div
                     key={line.lineKey}
-                    className="flex items-center justify-between gap-2 rounded-[2px] border border-[#132238]/10 bg-[#F4F2EC] px-3 py-2 text-xs"
+                    className="flex items-center justify-between gap-2 rounded-none border border-[#1C1C1C]/10 bg-[#FFFFFF] px-3 py-2 text-xs"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-extrabold">{line.titleAr}</p>
-                      <p className="text-[11px] text-[#132238]/75">
+                      <p className="text-[11px] text-[#1C1C1C]/75">
                         {line.colorName} • {line.size} (الحد: {line.maxStock})
                       </p>
                     </div>
@@ -385,7 +385,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
                       <button
                         type="button"
                         onClick={() => updateLineQty(line.lineKey, line.quantity - 1)}
-                        className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] hover:bg-[#ECE9E0]"
+                        className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] hover:bg-[#F5F5F5]"
                       >
                         <Minus className="h-3 w-3" />
                       </button>
@@ -394,7 +394,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
                         type="button"
                         onClick={() => updateLineQty(line.lineKey, line.quantity + 1)}
                         disabled={line.quantity >= line.maxStock}
-                        className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] hover:bg-[#ECE9E0] disabled:opacity-40"
+                        className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] hover:bg-[#F5F5F5] disabled:opacity-40"
                       >
                         <Plus className="h-3 w-3" />
                       </button>
@@ -405,7 +405,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
                     <button
                       type="button"
                       onClick={() => updateLineQty(line.lineKey, 0)}
-                      className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[2px] text-rose-700 hover:bg-rose-100"
+                      className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-none text-rose-700 hover:bg-rose-100"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -417,7 +417,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
         </div>
 
         {/* Customer Info */}
-        <div className="space-y-3 rounded-sm border border-[#132238]/15 bg-[#FFFFFF] p-4">
+        <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4">
           <h3 className="text-sm font-black">2. بيانات العميل والشحن</h3>
 
           <Input
@@ -448,7 +448,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
               <label className="mb-1 block text-xs font-bold">المحافظة</label>
               <select
                 {...register('governorate_id', { valueAsNumber: true })}
-                className="min-h-11 w-full rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] px-3 text-xs font-bold"
+                className="min-h-11 w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-xs font-bold"
               >
                 {activeGovs.map((g) => (
                   <option key={g.id} value={g.id}>
@@ -477,7 +477,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
               <select
                 value={initialStatus}
                 onChange={(e) => setInitialStatus(e.target.value as 'confirmed' | 'new')}
-                className="min-h-11 w-full rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] px-3 text-xs font-bold"
+                className="min-h-11 w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-xs font-bold"
               >
                 <option value="confirmed">مؤكد (جاهز للشحن)</option>
                 <option value="new">جديد (يحتاج مراجعة)</option>
@@ -486,13 +486,13 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
           </div>
 
           {/* Shipping Fee Override */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#132238]/10 pt-3 text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1C1C1C]/10 pt-3 text-xs">
             <label className="flex cursor-pointer items-center gap-2 font-bold">
               <input
                 type="checkbox"
                 checked={overrideShipping}
                 onChange={(e) => setOverrideShipping(e.target.checked)}
-                className="h-4 w-4 accent-[#FF6B1A]"
+                className="h-4 w-4 accent-[#1C1C1C]"
               />
               <span>تعديل سعر الشحن يدوياً (مثل شحن مجاني 0)</span>
             </label>
@@ -502,20 +502,20 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
                 min={0}
                 value={customShippingFee}
                 onChange={(e) => setCustomShippingFee(Math.max(0, Number(e.target.value) || 0))}
-                className="h-9 w-24 rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] px-2 font-display font-bold"
+                className="h-9 w-24 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-2 font-display font-bold"
               />
             )}
           </div>
         </div>
 
         {/* Live Pricing Summary */}
-        <div className="space-y-1.5 rounded-sm border border-[#132238]/15 bg-[#ECE9E0] p-4 text-xs">
+        <div className="space-y-1.5 rounded-[12px] border border-[#1C1C1C]/15 bg-[#F5F5F5] p-4 text-xs">
           <div className="flex justify-between">
             <span>الإجمالي قبل الخصم:</span>
             <span className="font-display font-bold">{formatEGP(priced.subtotalOriginal, 'ar')}</span>
           </div>
           {priced.discountTotal > 0 && (
-            <div className="flex justify-between font-bold text-[#FF6B1A]">
+            <div className="flex justify-between font-bold text-[#1C1C1C]">
               <span>خصم الكميات التلقائي:</span>
               <span className="font-display">-{formatEGP(priced.discountTotal, 'ar')}</span>
             </div>
@@ -526,7 +526,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
               {priced.shippingFee === 0 ? 'مجاني' : formatEGP(priced.shippingFee ?? 0, 'ar')}
             </span>
           </div>
-          <div className="flex justify-between border-t border-[#132238]/15 pt-2 text-sm font-black">
+          <div className="flex justify-between border-t border-[#1C1C1C]/15 pt-2 text-sm font-black">
             <span>المطلوب تحصيله (كاش):</span>
             <span className="font-display text-base">
               {formatEGP(priced.totalCod ?? priced.subtotalAfterDiscount, 'ar')}
@@ -535,7 +535,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
         </div>
       </form>
 
-      <div className="border-t border-[#132238]/12 bg-[#FFFFFF] p-4">
+      <div className="border-t border-[#1C1C1C]/12 bg-[#FFFFFF] p-4">
         <Button
           type="submit"
           form="manual-order-form"

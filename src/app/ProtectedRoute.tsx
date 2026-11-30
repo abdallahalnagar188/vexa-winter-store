@@ -10,8 +10,8 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
 
   if (!isSupabaseConfigured) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#F4F2EC] p-6 text-center text-[#132238]">
-        <div className="max-w-md rounded-2xl bg-[#FFFFFF] p-6 text-[#132238] shadow-lg">
+      <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] p-6 text-center text-[#1C1C1C]">
+        <div className="max-w-md rounded-none bg-[#FFFFFF] p-6 text-[#1C1C1C] shadow-lg">
           <h2 className="text-lg font-extrabold">Supabase غير مُعد بعد</h2>
           <p className="mt-2 text-sm">يرجى إضافة بيانات Supabase في ملف `.env` أولاً.</p>
         </div>
@@ -21,7 +21,7 @@ export function ProtectedRoute({ children }: { children: ReactNode }) {
 
   if (sessionQuery.isLoading) {
     return (
-      <div className="min-h-screen bg-[#F4F2EC] p-6">
+      <div className="min-h-screen bg-[#FFFFFF] p-6">
         <Skeleton className="h-16 w-full" />
       </div>
     );

@@ -12,6 +12,7 @@ import { useShippingRates } from './api/useShippingRates';
 import { useCreateOrder } from './api/useCreateOrder';
 import { GovernorateSelect } from './GovernorateSelect';
 import { OrderSummary } from './OrderSummary';
+import { CheckoutSteps } from './CheckoutSteps';
 import { PageTransition } from '@/shared/components/motion/PageTransition';
 import { Input } from '@/shared/components/ui/Input';
 import { Button } from '@/shared/components/ui/Button';
@@ -157,14 +158,14 @@ export function CheckoutPage() {
 
   return (
     <PageTransition className="mx-auto max-w-6xl px-4 pb-28 pt-8 sm:px-6 lg:pb-12">
-      <h1 className="text-2xl font-black text-[#132238] sm:text-3xl">{t('checkout.title')}</h1>
-      <p className="mt-1 text-sm text-[#132238]/75">{t('checkout.subtitle')}</p>
+      <CheckoutSteps current="checkout" />
+      <p className="mt-1 text-sm text-[#1C1C1C]/75">{t('checkout.subtitle')}</p>
 
       <div className="mt-5 lg:hidden">
         <button
           type="button"
           onClick={() => setMobileSummaryOpen((v) => !v)}
-          className="flex w-full items-center justify-between rounded-sm border border-[#132238]/12 bg-[#FFFFFF] px-4 py-3 text-sm font-extrabold text-[#132238]"
+          className="flex w-full items-center justify-between rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] px-4 py-3 text-sm font-extrabold text-[#1C1C1C]"
         >
           <span>{t('checkout.summary')}</span>
           <span className="flex items-center gap-2 font-display">
@@ -190,7 +191,7 @@ export function CheckoutPage() {
         <form
           id="checkout-form"
           onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4 rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-5 text-[#132238] shadow-xl sm:p-7 lg:col-span-7"
+          className="space-y-4 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 text-[#1C1C1C] shadow-xl sm:p-7 lg:col-span-7"
         >
           <input type="text" tabIndex={-1} autoComplete="off" className="hidden" {...register('website')} />
 
@@ -233,14 +234,14 @@ export function CheckoutPage() {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="address_details" className="text-sm font-bold text-[#132238]">
+            <label htmlFor="address_details" className="text-sm font-bold text-[#1C1C1C]">
               {t('checkout.address')}
             </label>
             <textarea
               id="address_details"
               rows={3}
               {...register('address_details')}
-              className="w-full rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] p-3 text-sm text-[#132238] focus:border-[#132238] focus:outline-none focus:ring-2 focus:ring-[#FF6B1A]/50"
+              className="w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm text-[#1C1C1C] focus:border-[#1C1C1C] focus:outline-none focus:ring-2 focus:ring-[#1C1C1C]/50"
             />
             {errors.address_details?.message && (
               <p className="text-xs font-semibold text-rose-700">
@@ -251,14 +252,14 @@ export function CheckoutPage() {
 
           <Input label={t('checkout.notes')} {...register('notes')} />
 
-          <div className="rounded-sm border border-[#132238]/15 bg-[#ECE9E0] p-4">
+          <div className="rounded-none border border-[#1C1C1C]/15 bg-[#F5F5F5] p-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-[2px] bg-[#132238] text-[#FF6B1A]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-none bg-[#1C1C1C] text-white">
                 <Banknote className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-sm font-extrabold">{t('checkout.codLabel')}</p>
-                <p className="text-xs text-[#132238]/75">{t('checkout.codSub')}</p>
+                <p className="text-xs text-[#1C1C1C]/75">{t('checkout.codSub')}</p>
               </div>
             </div>
           </div>
@@ -287,11 +288,11 @@ export function CheckoutPage() {
         </div>
       </div>
 
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#132238]/15 bg-[#FFFFFF]/95 p-3 backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-[#1C1C1C]/15 bg-[#FFFFFF]/95 p-3 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-lg items-center justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold text-[#132238]/70">{t('checkout.totalCod')}</p>
-            <p className="font-display text-base font-extrabold text-[#132238] tabular-nums">
+            <p className="text-[11px] font-bold text-[#1C1C1C]/70">{t('checkout.totalCod')}</p>
+            <p className="font-display text-base font-extrabold text-[#1C1C1C] tabular-nums">
               {priced.totalCod !== null
                 ? formatEGP(priced.totalCod, lang)
                 : formatEGP(priced.subtotalAfterDiscount, lang)}

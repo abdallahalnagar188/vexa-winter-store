@@ -232,13 +232,13 @@ export function CategoriesPage() {
       {/* Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#132238]">إدارة الأقسام</h1>
-          <p className="mt-0.5 text-xs text-[#132238]/70">
+          <h1 className="text-2xl font-black text-[#1C1C1C]">إدارة الأقسام</h1>
+          <p className="mt-0.5 text-xs text-[#1C1C1C]/70">
             تحكم في أقسام المتجر، ترتيب ظهورها، وظهورها في الهيدر وشريط التصفية ({categories.length}{' '}
             إجمالي · {activeCount} نشط · {headerCount} في الهيدر)
           </p>
         </div>
-        <Button type="button" variant="primary" className="rounded-[2px]" onClick={openCreateModal}>
+        <Button type="button" variant="primary" className="rounded-none" onClick={openCreateModal}>
           <Plus className="h-4 w-4" />
           <span>إضافة قسم جديد</span>
         </Button>
@@ -246,16 +246,16 @@ export function CategoriesPage() {
 
       {/* Loading State */}
       {categoriesQuery.isLoading ? (
-        <div className="space-y-3 rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-4">
+        <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4">
           {Array.from({ length: 5 }).map((_, i) => (
-            <Skeleton key={i} className="h-14 w-full rounded-[2px]" />
+            <Skeleton key={i} className="h-14 w-full rounded-none" />
           ))}
         </div>
       ) : categories.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-12 text-center">
-          <FolderTree className="h-10 w-10 text-[#132238]/30" />
-          <p className="text-sm font-bold text-[#132238]">لا توجد أقسام مضافة حتى الآن</p>
-          <Button type="button" variant="primary" className="rounded-[2px]" onClick={openCreateModal}>
+        <div className="flex flex-col items-center justify-center gap-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-12 text-center">
+          <FolderTree className="h-10 w-10 text-[#1C1C1C]/30" />
+          <p className="text-sm font-bold text-[#1C1C1C]">لا توجد أقسام مضافة حتى الآن</p>
+          <Button type="button" variant="primary" className="rounded-none" onClick={openCreateModal}>
             <Plus className="h-4 w-4" />
             <span>إضافة أول قسم</span>
           </Button>
@@ -263,10 +263,10 @@ export function CategoriesPage() {
       ) : (
         <>
           {/* Desktop Table */}
-          <div className="hidden overflow-hidden rounded-sm border border-[#132238]/12 bg-[#FFFFFF] shadow-xs md:block">
+          <div className="hidden overflow-hidden rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] shadow-xs md:block">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-right text-sm">
-                <thead className="border-b border-[#132238]/12 bg-[#F4F2EC]/80 text-xs font-extrabold text-[#132238]">
+                <thead className="border-b border-[#1C1C1C]/12 bg-[#FFFFFF]/80 text-xs font-extrabold text-[#1C1C1C]">
                   <tr>
                     <th className="px-4 py-3">الترتيب</th>
                     <th className="px-4 py-3">الاسم بالعربية</th>
@@ -278,12 +278,12 @@ export function CategoriesPage() {
                     <th className="px-4 py-3 text-left">إجراءات</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#132238]/10">
+                <tbody className="divide-y divide-[#1C1C1C]/10">
                   {categories.map((cat, idx) => (
-                    <tr key={cat.id} className="transition hover:bg-[#F4F2EC]/40">
+                    <tr key={cat.id} className="transition hover:bg-[#FFFFFF]/40">
                       <td className="px-4 py-3">
                         <div className="inline-flex items-center gap-1">
-                          <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-[2px] border border-[#132238]/15 bg-[#F4F2EC] px-1.5 font-display text-xs font-bold text-[#132238]">
+                          <span className="inline-flex h-7 min-w-7 items-center justify-center rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] px-1.5 font-display text-xs font-bold text-[#1C1C1C]">
                             {cat.sort_order}
                           </span>
                           <button
@@ -291,7 +291,7 @@ export function CategoriesPage() {
                             disabled={idx === 0 || reorderCategories.isPending}
                             onClick={() => void handleMove(idx, -1)}
                             aria-label="تحريك لأعلى"
-                            className="flex h-7 w-7 items-center justify-center rounded-[2px] border border-[#132238]/15 text-[#132238] hover:bg-[#132238]/5 disabled:opacity-30"
+                            className="flex h-7 w-7 items-center justify-center rounded-none border border-[#1C1C1C]/15 text-[#1C1C1C] hover:bg-[#1C1C1C]/5 disabled:opacity-30"
                           >
                             <ArrowUp className="h-3.5 w-3.5" />
                           </button>
@@ -300,20 +300,20 @@ export function CategoriesPage() {
                             disabled={idx === categories.length - 1 || reorderCategories.isPending}
                             onClick={() => void handleMove(idx, 1)}
                             aria-label="تحريك لأسفل"
-                            className="flex h-7 w-7 items-center justify-center rounded-[2px] border border-[#132238]/15 text-[#132238] hover:bg-[#132238]/5 disabled:opacity-30"
+                            className="flex h-7 w-7 items-center justify-center rounded-none border border-[#1C1C1C]/15 text-[#1C1C1C] hover:bg-[#1C1C1C]/5 disabled:opacity-30"
                           >
                             <ArrowDown className="h-3.5 w-3.5" />
                           </button>
                         </div>
                       </td>
-                      <td className="px-4 py-3 font-bold text-[#132238]">{cat.name_ar}</td>
-                      <td className="px-4 py-3 font-display text-xs font-semibold text-[#132238]/80" dir="ltr">
+                      <td className="px-4 py-3 font-bold text-[#1C1C1C]">{cat.name_ar}</td>
+                      <td className="px-4 py-3 font-display text-xs font-semibold text-[#1C1C1C]/80" dir="ltr">
                         {cat.name_en}
                       </td>
                       <td className="px-4 py-3">
                         <code
                           dir="ltr"
-                          className="rounded-[2px] border border-[#132238]/15 bg-[#F4F2EC] px-2 py-0.5 font-mono text-xs text-[#132238]"
+                          className="rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] px-2 py-0.5 font-mono text-xs text-[#1C1C1C]"
                         >
                           {cat.slug}
                         </code>
@@ -321,7 +321,7 @@ export function CategoriesPage() {
                       <td className="px-4 py-3">
                         <Link
                           to="/admin/products"
-                          className="inline-flex items-center gap-1 rounded-[2px] border border-[#132238]/15 bg-[#F4F2EC]/70 px-2 py-0.5 font-display text-xs font-bold text-[#132238] hover:border-[#FF6B1A] hover:text-[#FF6B1A]"
+                          className="inline-flex items-center gap-1 rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF]/70 px-2 py-0.5 font-display text-xs font-bold text-[#1C1C1C] hover:border-[#1C1C1C] hover:text-[#1C1C1C]"
                         >
                           {cat.product_count} منتج
                         </Link>
@@ -332,15 +332,15 @@ export function CategoriesPage() {
                           disabled={updateCategory.isPending}
                           onClick={() => void handleToggleField(cat, 'show_in_header')}
                           className={cn(
-                            'inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1 text-xs font-bold transition',
+                            'inline-flex items-center gap-1.5 rounded-none border px-2.5 py-1 text-xs font-bold transition',
                             cat.show_in_header !== false
-                              ? 'border-[#132238] bg-[#132238] text-[#F4F2EC]'
-                              : 'border-[#132238]/20 bg-[#F4F2EC] text-[#132238]/60 hover:border-[#132238]/40',
+                              ? 'border-[#1C1C1C] bg-[#1C1C1C] text-[#FFFFFF]'
+                              : 'border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C]/60 hover:border-[#1C1C1C]/40',
                           )}
                         >
                           {cat.show_in_header !== false ? (
                             <>
-                              <Eye className="h-3.5 w-3.5 text-[#FF6B1A]" />
+                              <Eye className="h-3.5 w-3.5 text-[#1C1C1C]" />
                               <span>ظاهر</span>
                             </>
                           ) : (
@@ -357,7 +357,7 @@ export function CategoriesPage() {
                           disabled={updateCategory.isPending}
                           onClick={() => void handleToggleField(cat, 'is_active')}
                           className={cn(
-                            'inline-flex items-center rounded-[2px] border px-2.5 py-1 text-xs font-bold transition',
+                            'inline-flex items-center rounded-none border px-2.5 py-1 text-xs font-bold transition',
                             cat.is_active
                               ? 'border-[#1F7A4D]/30 bg-[#1F7A4D]/10 text-[#1F7A4D]'
                               : 'border-[#B42318]/25 bg-[#B42318]/10 text-[#B42318]',
@@ -372,7 +372,7 @@ export function CategoriesPage() {
                             type="button"
                             onClick={() => openEditModal(cat)}
                             aria-label="تعديل القسم"
-                            className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#132238]/15 text-[#132238] hover:border-[#132238] hover:bg-[#132238]/5"
+                            className="flex h-8 w-8 items-center justify-center rounded-none border border-[#1C1C1C]/15 text-[#1C1C1C] hover:border-[#1C1C1C] hover:bg-[#1C1C1C]/5"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
                           </button>
@@ -380,7 +380,7 @@ export function CategoriesPage() {
                             type="button"
                             onClick={() => openDeleteModal(cat)}
                             aria-label="حذف القسم"
-                            className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#B42318]/25 text-[#B42318] hover:bg-[#B42318]/10"
+                            className="flex h-8 w-8 items-center justify-center rounded-none border border-[#B42318]/25 text-[#B42318] hover:bg-[#B42318]/10"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -398,12 +398,12 @@ export function CategoriesPage() {
             {categories.map((cat, idx) => (
               <div
                 key={cat.id}
-                className="space-y-3 rounded-sm border border-[#132238]/15 bg-[#FFFFFF] p-4 shadow-xs"
+                className="space-y-3 rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4 shadow-xs"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-base font-extrabold text-[#132238]">{cat.name_ar}</h3>
-                    <p className="font-display text-xs font-semibold text-[#132238]/70" dir="ltr">
+                    <h3 className="text-base font-extrabold text-[#1C1C1C]">{cat.name_ar}</h3>
+                    <p className="font-display text-xs font-semibold text-[#1C1C1C]/70" dir="ltr">
                       {cat.name_en} · <code>{cat.slug}</code>
                     </p>
                   </div>
@@ -413,7 +413,7 @@ export function CategoriesPage() {
                       disabled={idx === 0 || reorderCategories.isPending}
                       onClick={() => void handleMove(idx, -1)}
                       aria-label="تحريك لأعلى"
-                      className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#132238]/15 disabled:opacity-30"
+                      className="flex h-8 w-8 items-center justify-center rounded-none border border-[#1C1C1C]/15 disabled:opacity-30"
                     >
                       <ArrowUp className="h-3.5 w-3.5" />
                     </button>
@@ -422,7 +422,7 @@ export function CategoriesPage() {
                       disabled={idx === categories.length - 1 || reorderCategories.isPending}
                       onClick={() => void handleMove(idx, 1)}
                       aria-label="تحريك لأسفل"
-                      className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-[#132238]/15 disabled:opacity-30"
+                      className="flex h-8 w-8 items-center justify-center rounded-none border border-[#1C1C1C]/15 disabled:opacity-30"
                     >
                       <ArrowDown className="h-3.5 w-3.5" />
                     </button>
@@ -430,17 +430,17 @@ export function CategoriesPage() {
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-[2px] border border-[#132238]/15 bg-[#F4F2EC] px-2 py-1 font-bold">
+                  <span className="rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] px-2 py-1 font-bold">
                     {cat.product_count} منتج
                   </span>
                   <button
                     type="button"
                     onClick={() => void handleToggleField(cat, 'show_in_header')}
                     className={cn(
-                      'rounded-[2px] border px-2 py-1 font-bold',
+                      'rounded-none border px-2 py-1 font-bold',
                       cat.show_in_header !== false
-                        ? 'border-[#132238] bg-[#132238] text-[#F4F2EC]'
-                        : 'border-[#132238]/20 bg-[#F4F2EC] text-[#132238]/60',
+                        ? 'border-[#1C1C1C] bg-[#1C1C1C] text-[#FFFFFF]'
+                        : 'border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C]/60',
                     )}
                   >
                     الهيدر: {cat.show_in_header !== false ? 'ظاهر' : 'مخفي'}
@@ -449,7 +449,7 @@ export function CategoriesPage() {
                     type="button"
                     onClick={() => void handleToggleField(cat, 'is_active')}
                     className={cn(
-                      'rounded-[2px] border px-2 py-1 font-bold',
+                      'rounded-none border px-2 py-1 font-bold',
                       cat.is_active
                         ? 'border-[#1F7A4D]/30 bg-[#1F7A4D]/10 text-[#1F7A4D]'
                         : 'border-[#B42318]/25 bg-[#B42318]/10 text-[#B42318]',
@@ -459,12 +459,12 @@ export function CategoriesPage() {
                   </button>
                 </div>
 
-                <div className="flex items-center gap-2 border-t border-[#132238]/10 pt-2.5">
+                <div className="flex items-center gap-2 border-t border-[#1C1C1C]/10 pt-2.5">
                   <Button
                     type="button"
                     size="sm"
                     variant="secondary"
-                    className="flex-1 rounded-[2px]"
+                    className="flex-1 rounded-none"
                     onClick={() => openEditModal(cat)}
                   >
                     <Edit2 className="h-3.5 w-3.5" />
@@ -474,7 +474,7 @@ export function CategoriesPage() {
                     type="button"
                     size="sm"
                     variant="danger"
-                    className="rounded-[2px]"
+                    className="rounded-none"
                     onClick={() => openDeleteModal(cat)}
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -542,25 +542,25 @@ export function CategoriesPage() {
             />
           </div>
 
-          <div className="grid gap-2.5 rounded-[2px] border border-[#132238]/12 bg-[#F4F2EC]/60 p-3">
-            <label className="flex cursor-pointer items-center gap-2.5 text-sm font-bold text-[#132238]">
+          <div className="grid gap-2.5 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF]/60 p-3">
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm font-bold text-[#1C1C1C]">
               <input
                 type="checkbox"
                 checked={form.is_active}
                 onChange={(e) => setForm((prev) => ({ ...prev, is_active: e.target.checked }))}
-                className="h-4 w-4 rounded-[2px] accent-[#FF6B1A]"
+                className="h-4 w-4 rounded-none accent-[#1C1C1C]"
               />
               <span>قسم نشط (يظهر في المتجر والبحث والتصفية)</span>
             </label>
 
-            <label className="flex cursor-pointer items-center gap-2.5 text-sm font-bold text-[#132238]">
+            <label className="flex cursor-pointer items-center gap-2.5 text-sm font-bold text-[#1C1C1C]">
               <input
                 type="checkbox"
                 checked={form.show_in_header}
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, show_in_header: e.target.checked }))
                 }
-                className="h-4 w-4 rounded-[2px] accent-[#FF6B1A]"
+                className="h-4 w-4 rounded-none accent-[#1C1C1C]"
               />
               <span>إظهار في قائمة الهيدر الرئيسية</span>
             </label>
@@ -570,7 +570,7 @@ export function CategoriesPage() {
             <Button
               type="button"
               variant="secondary"
-              className="rounded-[2px]"
+              className="rounded-none"
               onClick={() => setFormOpen(false)}
             >
               إلغاء
@@ -578,7 +578,7 @@ export function CategoriesPage() {
             <Button
               type="submit"
               variant="primary"
-              className="rounded-[2px]"
+              className="rounded-none"
               loading={createCategory.isPending || updateCategory.isPending}
             >
               {form.id ? 'حفظ التعديلات' : 'إضافة القسم'}
@@ -595,21 +595,21 @@ export function CategoriesPage() {
       >
         {deleteTarget && (
           <div className="space-y-4">
-            <div className="rounded-[2px] border border-[#132238]/15 bg-[#F4F2EC]/70 p-3.5 text-sm">
-              <p className="font-bold text-[#132238]">
+            <div className="rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF]/70 p-3.5 text-sm">
+              <p className="font-bold text-[#1C1C1C]">
                 هل أنت متأكد من حذف قسم:{' '}
-                <span className="text-[#FF6B1A]">{deleteTarget.name_ar}</span>؟
+                <span className="text-[#1C1C1C]">{deleteTarget.name_ar}</span>؟
               </p>
-              <p className="mt-1 text-xs text-[#132238]/70">
+              <p className="mt-1 text-xs text-[#1C1C1C]/70">
                 ملاحظة: قد تستخدم بطاقات الصفحة الرئيسية هذا الرابط ({deleteTarget.slug})، ويمكنك
                 تحديثها من إدارة الرئيسية لاحقاً.
               </p>
             </div>
 
             {deleteTarget.product_count > 0 && (
-              <div className="space-y-3 rounded-[2px] border border-[#FF6B1A]/40 bg-[#FF6B1A]/10 p-3.5">
-                <div className="flex items-start gap-2 text-xs font-bold text-[#132238]">
-                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF6B1A]" />
+              <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/40 bg-[#1C1C1C]/10 p-3.5">
+                <div className="flex items-start gap-2 text-xs font-bold text-[#1C1C1C]">
+                  <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#1C1C1C]" />
                   <span>
                     يوجد حالياً <strong>{deleteTarget.product_count}</strong> منتج مرتبط بهذا القسم.
                     اختر وجهة المنتجات قبل إتمام الحذف:
@@ -617,13 +617,13 @@ export function CategoriesPage() {
                 </div>
 
                 <div>
-                  <label className="mb-1 block text-xs font-bold text-[#132238]">
+                  <label className="mb-1 block text-xs font-bold text-[#1C1C1C]">
                     نقل المنتجات إلى:
                   </label>
                   <select
                     value={reassignTarget}
                     onChange={(e) => setReassignTarget(e.target.value)}
-                    className="min-h-10 w-full rounded-[2px] border border-[#132238]/25 bg-[#FFFFFF] px-3 text-sm font-semibold text-[#132238]"
+                    className="min-h-10 w-full rounded-none border border-[#1C1C1C]/25 bg-[#FFFFFF] px-3 text-sm font-semibold text-[#1C1C1C]"
                   >
                     {otherCategoriesForReassign.map((c) => (
                       <option key={c.id} value={c.id}>
@@ -640,7 +640,7 @@ export function CategoriesPage() {
               <Button
                 type="button"
                 variant="secondary"
-                className="rounded-[2px]"
+                className="rounded-none"
                 onClick={() => setDeleteTarget(null)}
               >
                 إلغاء
@@ -648,7 +648,7 @@ export function CategoriesPage() {
               <Button
                 type="button"
                 variant="danger"
-                className="rounded-[2px]"
+                className="rounded-none"
                 loading={safeDeleteCategory.isPending}
                 onClick={() => void handleConfirmDelete()}
               >

@@ -94,13 +94,13 @@ export function ProductsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-black text-[#132238]">المنتجات والمخزون</h1>
-          <p className="mt-0.5 text-xs font-semibold text-[#132238]/65">
+          <h1 className="text-2xl font-black text-[#1C1C1C]">المنتجات والمخزون</h1>
+          <p className="mt-0.5 text-xs font-semibold text-[#1C1C1C]/65">
             إدارة الكتالوج، الأسعار، الكميات المتاحة، وحالة الظهور ({products.length} منتج)
           </p>
         </div>
         <Link to="/admin/products/new">
-          <Button variant="primary" className="rounded-[2px]">
+          <Button variant="primary" className="rounded-none">
             <Plus className="h-4 w-4" />
             <span>إضافة منتج جديد</span>
           </Button>
@@ -108,7 +108,7 @@ export function ProductsPage() {
       </div>
 
       {/* Single-Row Sharp Filter Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-slate-200/80 bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-slate-200/80 bg-white p-4 shadow-xs">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
           <div className="relative w-full max-w-xs min-w-[200px]">
             <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -118,7 +118,7 @@ export function ProductsPage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="ابحث بالاسم أو الرابط..."
               aria-label="بحث في المنتجات"
-              className="h-10 w-full rounded-[2px] border border-slate-200 bg-[#F4F2EC]/50 pe-3 ps-9 text-sm font-medium text-[#0D1526] placeholder:text-slate-400 focus:border-[#0D1526] focus:bg-white focus:outline-none"
+              className="h-10 w-full rounded-none border border-slate-200 bg-[#FFFFFF]/50 pe-3 ps-9 text-sm font-medium text-[#1C1C1C] placeholder:text-slate-400 focus:border-[#1C1C1C] focus:bg-white focus:outline-none"
             />
           </div>
 
@@ -126,7 +126,7 @@ export function ProductsPage() {
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
             aria-label="تصفية حسب القسم"
-            className="h-10 rounded-[2px] border border-slate-200 bg-white px-3 text-xs font-bold text-[#0D1526] focus:border-[#0D1526] focus:outline-none"
+            className="h-10 rounded-none border border-slate-200 bg-white px-3 text-xs font-bold text-[#1C1C1C] focus:border-[#1C1C1C] focus:outline-none"
           >
             <option value="all">كل الأقسام</option>
             {categories.map((cat) => (
@@ -137,12 +137,12 @@ export function ProductsPage() {
           </select>
         </div>
 
-        <label className="flex cursor-pointer items-center gap-2 rounded-[2px] border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-bold text-[#0D1526]">
+        <label className="flex cursor-pointer items-center gap-2 rounded-none border border-slate-200 bg-slate-50/70 px-3 py-2 text-xs font-bold text-[#1C1C1C]">
           <input
             type="checkbox"
             checked={showArchived}
             onChange={(e) => setShowArchived(e.target.checked)}
-            className="h-4 w-4 accent-[#0D1526]"
+            className="h-4 w-4 accent-[#1C1C1C]"
           />
           <span>عرض المنتجات المؤرشفة</span>
         </label>
@@ -150,15 +150,15 @@ export function ProductsPage() {
 
       {/* Loading / Empty */}
       {productsQuery.isLoading ? (
-        <div className="space-y-3 rounded-sm border border-slate-200/80 bg-white p-4">
+        <div className="space-y-3 rounded-[12px] border border-slate-200/80 bg-white p-4">
           {Array.from({ length: 5 }).map((_, i) => (
-            <Skeleton key={i} className="h-16 w-full rounded-[2px]" />
+            <Skeleton key={i} className="h-16 w-full rounded-none" />
           ))}
         </div>
       ) : products.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-sm border border-slate-200/80 bg-white p-12 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-[12px] border border-slate-200/80 bg-white p-12 text-center">
           <Package className="h-10 w-10 text-slate-300" />
-          <p className="text-sm font-bold text-[#0D1526]">لا توجد منتجات مطابقة للبحث</p>
+          <p className="text-sm font-bold text-[#1C1C1C]">لا توجد منتجات مطابقة للبحث</p>
         </div>
       ) : (
         <>
@@ -174,7 +174,7 @@ export function ProductsPage() {
                 <div
                   key={p.id}
                   className={cn(
-                    'space-y-3 rounded-sm border border-slate-200/80 bg-white p-4 shadow-xs',
+                    'space-y-3 rounded-none border border-slate-200/80 bg-white p-4 shadow-xs',
                     p.is_archived && 'opacity-70',
                   )}
                 >
@@ -182,16 +182,16 @@ export function ProductsPage() {
                     <img
                       src={p.product_images[0]?.url ?? ''}
                       alt={p.title_ar}
-                      className="h-14 w-12 shrink-0 rounded-[2px] border border-slate-200 bg-[#F4F2EC] object-cover"
+                      className="h-14 w-12 shrink-0 rounded-none border border-slate-200 bg-[#FFFFFF] object-cover"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="truncate text-sm font-extrabold text-[#0D1526]">{p.title_ar}</p>
+                        <p className="truncate text-sm font-extrabold text-[#1C1C1C]">{p.title_ar}</p>
                         <button
                           type="button"
                           onClick={() => void handleToggleActive(p.id, p.is_active)}
                           className={cn(
-                            'shrink-0 cursor-pointer rounded-[2px] border px-2 py-0.5 text-[11px] font-semibold',
+                            'shrink-0 cursor-pointer rounded-none border px-2 py-0.5 text-[11px] font-semibold',
                             activeBadge
                               ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                               : 'border-slate-200 bg-slate-100 text-slate-600',
@@ -204,15 +204,15 @@ export function ProductsPage() {
                         {p.slug}
                       </p>
                       <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                        <span className="rounded-[2px] bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                        <span className="rounded-none bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
                           {p.category?.name_ar ?? 'بدون قسم'}
                         </span>
-                        <span className="font-display font-bold tabular-nums text-[#0D1526]">
+                        <span className="font-display font-bold tabular-nums text-[#1C1C1C]">
                           {formatEGP(p.base_price, 'ar')}
                         </span>
                         <span
                           className={cn(
-                            'rounded-[2px] px-2 py-0.5 font-display font-semibold tabular-nums',
+                            'rounded-none px-2 py-0.5 font-display font-semibold tabular-nums',
                             isOut
                               ? 'border border-red-200 bg-red-50 text-red-700'
                               : isLow
@@ -229,7 +229,7 @@ export function ProductsPage() {
                   <div className="flex items-center justify-end gap-2.5 border-t border-slate-100 pt-3">
                     <Link
                       to={`/admin/products/${p.id}`}
-                      className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-[2px] bg-[#0D1526] px-3 text-xs font-medium text-white transition-colors hover:bg-[#1E293B]"
+                      className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-none bg-[#1C1C1C] px-3 text-xs font-medium text-white transition-colors hover:bg-[#1E293B]"
                     >
                       <Edit3 className="h-3.5 w-3.5" />
                       <span>تعديل</span>
@@ -241,7 +241,7 @@ export function ProductsPage() {
                       rel="noopener noreferrer"
                       title="عرض في المتجر"
                       aria-label="عرض في المتجر"
-                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-400 hover:text-[#0D1526]"
+                      className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-400 hover:text-[#1C1C1C]"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
@@ -251,7 +251,7 @@ export function ProductsPage() {
                       onClick={() => void handleToggleArchive(p.id, p.is_archived)}
                       title={p.is_archived ? 'استعادة من الأرشيف' : 'أرشفة المنتج'}
                       aria-label={p.is_archived ? 'استعادة من الأرشيف' : 'أرشفة المنتج'}
-                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 transition-colors hover:border-amber-400 hover:bg-amber-50/50 hover:text-amber-600"
+                      className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-slate-200 bg-white text-slate-600 transition-colors hover:border-amber-400 hover:bg-amber-50/50 hover:text-amber-600"
                     >
                       {p.is_archived ? (
                         <RotateCcw className="h-3.5 w-3.5" />
@@ -265,7 +265,7 @@ export function ProductsPage() {
                       onClick={() => void handleDelete(p.id, p.title_ar)}
                       title="حذف نهائياً"
                       aria-label="حذف نهائياً"
-                      className="ms-1 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-red-200 bg-white text-red-600 transition-colors hover:border-red-600 hover:bg-red-600 hover:text-white"
+                      className="ms-1 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-red-200 bg-white text-red-600 transition-colors hover:border-red-600 hover:bg-red-600 hover:text-white"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -276,9 +276,9 @@ export function ProductsPage() {
           </div>
 
           {/* Desktop Table (>= md) */}
-          <div className="hidden overflow-x-auto rounded-sm border border-slate-200/80 bg-white shadow-xs md:block">
+          <div className="hidden overflow-x-auto rounded-[12px] border border-slate-200/80 bg-white shadow-xs md:block">
             <table className="w-full border-collapse text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50/90 text-xs font-extrabold text-[#0D1526]">
+              <thead className="border-b border-slate-200 bg-slate-50/90 text-xs font-extrabold text-[#1C1C1C]">
                 <tr>
                   <th className="px-4 py-3.5 text-start">المنتج</th>
                   <th className="px-4 py-3.5 text-start">القسم</th>
@@ -309,10 +309,10 @@ export function ProductsPage() {
                           <img
                             src={p.product_images[0]?.url ?? ''}
                             alt={p.title_ar}
-                            className="h-12 w-12 shrink-0 rounded-[2px] border border-slate-200 bg-[#F4F2EC] object-cover"
+                            className="h-12 w-12 shrink-0 rounded-none border border-slate-200 bg-[#FFFFFF] object-cover"
                           />
                           <div className="min-w-0">
-                            <p className="truncate font-bold text-[#0D1526]">{p.title_ar}</p>
+                            <p className="truncate font-bold text-[#1C1C1C]">{p.title_ar}</p>
                             <p className="truncate font-mono text-xs text-slate-400" dir="ltr">
                               {p.slug}
                             </p>
@@ -322,13 +322,13 @@ export function ProductsPage() {
 
                       {/* Category (text-start) */}
                       <td className="px-4 py-4 text-start">
-                        <span className="inline-block rounded-[2px] bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                        <span className="inline-block rounded-none bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
                           {p.category?.name_ar ?? 'بدون قسم'}
                         </span>
                       </td>
 
                       {/* Price (text-start) */}
-                      <td className="px-4 py-4 text-start font-display font-bold tabular-nums whitespace-nowrap text-[#0D1526]">
+                      <td className="px-4 py-4 text-start font-display font-bold tabular-nums whitespace-nowrap text-[#1C1C1C]">
                         {formatEGP(p.base_price, 'ar')}
                       </td>
 
@@ -336,12 +336,12 @@ export function ProductsPage() {
                       <td className="px-4 py-4 text-center">
                         <span
                           className={cn(
-                            'inline-block rounded-[2px] px-2.5 py-0.5 font-display text-xs font-semibold tabular-nums whitespace-nowrap',
+                            'inline-block rounded-none px-2.5 py-0.5 font-display text-xs font-semibold tabular-nums whitespace-nowrap',
                             isOut
                               ? 'border border-red-200 bg-red-50 text-red-700'
                               : isLow
                                 ? 'border border-amber-200 bg-amber-50 text-amber-800'
-                                : 'text-[#0D1526]',
+                                : 'text-[#1C1C1C]',
                           )}
                         >
                           {totalStock} قطعة
@@ -355,7 +355,7 @@ export function ProductsPage() {
                           onClick={() => void handleToggleActive(p.id, p.is_active)}
                           title="تبديل الظهور في المتجر"
                           className={cn(
-                            'inline-flex cursor-pointer items-center rounded-[2px] border px-2.5 py-0.5 text-xs font-semibold transition-colors',
+                            'inline-flex cursor-pointer items-center rounded-none border px-2.5 py-0.5 text-xs font-semibold transition-colors',
                             activeBadge
                               ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                               : 'border-slate-200 bg-slate-100 text-slate-600 hover:bg-slate-200',
@@ -370,7 +370,7 @@ export function ProductsPage() {
                         <div className="flex items-center justify-end gap-2.5">
                           <Link
                             to={`/admin/products/${p.id}`}
-                            className="inline-flex h-8 items-center gap-1.5 rounded-[2px] bg-[#0D1526] px-3 text-xs font-medium whitespace-nowrap text-white transition-colors hover:bg-[#1E293B]"
+                            className="inline-flex h-8 items-center gap-1.5 rounded-none bg-[#1C1C1C] px-3 text-xs font-medium whitespace-nowrap text-white transition-colors hover:bg-[#1E293B]"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                             <span>تعديل</span>
@@ -382,7 +382,7 @@ export function ProductsPage() {
                             rel="noopener noreferrer"
                             title="عرض في المتجر"
                             aria-label="عرض في المتجر"
-                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-400 hover:text-[#0D1526]"
+                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-none border border-slate-200 bg-white text-slate-600 transition-colors hover:border-slate-400 hover:text-[#1C1C1C]"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />
                           </a>
@@ -392,7 +392,7 @@ export function ProductsPage() {
                             onClick={() => void handleToggleArchive(p.id, p.is_archived)}
                             title={p.is_archived ? 'استعادة من الأرشيف' : 'أرشفة المنتج'}
                             aria-label={p.is_archived ? 'استعادة من الأرشيف' : 'أرشفة المنتج'}
-                            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-slate-200 bg-white text-slate-600 transition-colors hover:border-amber-400 hover:bg-amber-50/50 hover:text-amber-600"
+                            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-slate-200 bg-white text-slate-600 transition-colors hover:border-amber-400 hover:bg-amber-50/50 hover:text-amber-600"
                           >
                             {p.is_archived ? (
                               <RotateCcw className="h-3.5 w-3.5" />
@@ -406,7 +406,7 @@ export function ProductsPage() {
                             onClick={() => void handleDelete(p.id, p.title_ar)}
                             title="حذف نهائياً"
                             aria-label="حذف نهائياً"
-                            className="ms-1 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[2px] border border-red-200 bg-white text-red-600 transition-colors hover:border-red-600 hover:bg-red-600 hover:text-white"
+                            className="ms-1 inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-none border border-red-200 bg-white text-red-600 transition-colors hover:border-red-600 hover:bg-red-600 hover:text-white"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>

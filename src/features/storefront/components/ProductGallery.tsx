@@ -40,7 +40,7 @@ export function ProductGallery({ images, title, selectedColor }: ProductGalleryP
   return (
     <div className="flex flex-col gap-3">
       {/* Main image with seamless studio surface and crossfade on color switch */}
-      <div className="relative aspect-[4/5] overflow-hidden rounded-sm border border-[#132238]/10 bg-[radial-gradient(circle_at_center,#FFFFFF_0%,#F3F2EE_65%,#EAE6DC_100%)] shadow-md">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-none border border-[#1C1C1C]/10 bg-[radial-gradient(circle_at_center,#FFFFFF_0%,#F3F2EE_65%,#EAE6DC_100%)] shadow-md">
         <AnimatePresence mode="wait">
           {current ? (
             <motion.img
@@ -54,7 +54,7 @@ export function ProductGallery({ images, title, selectedColor }: ProductGalleryP
               className="h-full w-full object-cover object-center"
             />
           ) : (
-            <div className="flex h-full items-center justify-center font-display font-bold text-[#132238]/50">
+            <div className="flex h-full items-center justify-center font-display font-bold text-[#1C1C1C]/50">
               أثر
             </div>
           )}
@@ -70,9 +70,9 @@ export function ProductGallery({ images, title, selectedColor }: ProductGalleryP
               type="button"
               onClick={() => setActiveIdx(idx)}
               className={cn(
-                'h-20 w-16 shrink-0 cursor-pointer overflow-hidden rounded-[2px] border-2 bg-[#F3F2EE] transition-all',
+                'h-20 w-16 shrink-0 cursor-pointer overflow-hidden rounded-none border-2 bg-[#F3F2EE] transition-all',
                 idx === safeIdx
-                  ? 'border-[#FF6B1A] ring-2 ring-[#FF6B1A]/40'
+                  ? 'border-[#1C1C1C] ring-2 ring-[#1C1C1C]/40'
                   : 'border-transparent opacity-70 hover:opacity-100',
               )}
             >

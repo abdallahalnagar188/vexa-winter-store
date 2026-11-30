@@ -153,10 +153,10 @@ export function CouponsManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-xs">
         <div>
-          <h2 className="text-base font-extrabold text-[#132238]">أكواد الخصم الترويجية (Promo Codes)</h2>
-          <p className="text-xs text-[#132238]/70">
+          <h2 className="text-base font-extrabold text-[#1C1C1C]">أكواد الخصم الترويجية (Promo Codes)</h2>
+          <p className="text-xs text-[#1C1C1C]/70">
             تُطبق الكوبونات بعد خصم الكميات التلقائي وقبل حساب الشحن المجاني.
           </p>
         </div>
@@ -167,15 +167,15 @@ export function CouponsManager() {
       </div>
 
       {couponsQuery.isLoading ? (
-        <div className="space-y-2 rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-4">
+        <div className="space-y-2 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4">
           {Array.from({ length: 3 }).map((_, i) => (
-            <Skeleton key={i} className="h-12 w-full rounded-[2px]" />
+            <Skeleton key={i} className="h-12 w-full rounded-none" />
           ))}
         </div>
       ) : coupons.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-10 text-center">
-          <Tag className="h-9 w-9 text-[#132238]/30" />
-          <p className="text-sm font-bold text-[#132238]">لا توجد أكواد خصم مضافة حتى الآن</p>
+        <div className="flex flex-col items-center justify-center gap-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-10 text-center">
+          <Tag className="h-9 w-9 text-[#1C1C1C]/30" />
+          <p className="text-sm font-bold text-[#1C1C1C]">لا توجد أكواد خصم مضافة حتى الآن</p>
           <Button type="button" variant="primary" size="sm" onClick={openCreate}>
             <Plus className="h-4 w-4" />
             <span>إنشاء أول كود خصم</span>
@@ -183,9 +183,9 @@ export function CouponsManager() {
         </div>
       ) : (
         <>
-          <div className="hidden overflow-x-auto rounded-sm border border-[#132238]/12 bg-[#FFFFFF] shadow-xs md:block">
+          <div className="hidden overflow-x-auto rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] shadow-xs md:block">
             <table className="w-full border-collapse text-start text-sm">
-              <thead className="border-b border-[#132238]/12 bg-[#ECE9E0] text-xs font-extrabold">
+              <thead className="border-b border-[#1C1C1C]/12 bg-[#F5F5F5] text-xs font-extrabold">
                 <tr>
                   <th className="p-3">الكود</th>
                   <th className="p-3">قيمة الخصم</th>
@@ -196,21 +196,21 @@ export function CouponsManager() {
                   <th className="p-3 text-end">إجراءات</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#132238]/10">
+              <tbody className="divide-y divide-[#1C1C1C]/10">
                 {coupons.map((c) => {
                   const expired = isExpired(c);
                   const exhausted = isExhausted(c);
                   return (
-                    <tr key={c.id} className="hover:bg-[#F4F2EC]/50">
+                    <tr key={c.id} className="hover:bg-[#FFFFFF]/50">
                       <td className="p-3">
                         <code
                           dir="ltr"
-                          className="rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] px-2.5 py-1 font-mono text-xs font-black tracking-wider text-[#132238]"
+                          className="rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-2.5 py-1 font-mono text-xs font-black tracking-wider text-[#1C1C1C]"
                         >
                           {c.code}
                         </code>
                       </td>
-                      <td className="p-3 font-display font-extrabold text-[#FF6B1A]">
+                      <td className="p-3 font-display font-extrabold text-[#1C1C1C]">
                         {c.discount_type === 'percent'
                           ? `${c.discount_value}%`
                           : formatEGP(c.discount_value, 'ar')}
@@ -235,7 +235,7 @@ export function CouponsManager() {
                           type="button"
                           onClick={() => void handleToggle(c)}
                           className={cn(
-                            'cursor-pointer rounded-[2px] border px-2.5 py-1 text-xs font-bold',
+                            'cursor-pointer rounded-none border px-2.5 py-1 text-xs font-bold',
                             !c.is_active || expired || exhausted
                               ? 'border-rose-300 bg-rose-50 text-rose-800'
                               : 'border-[#1F7A4D]/30 bg-[#1F7A4D]/10 text-[#1F7A4D]',
@@ -256,7 +256,7 @@ export function CouponsManager() {
                             type="button"
                             onClick={() => openEdit(c)}
                             aria-label="تعديل"
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[2px] border border-[#132238]/15 hover:bg-[#132238]/5"
+                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-none border border-[#1C1C1C]/15 hover:bg-[#1C1C1C]/5"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
                           </button>
@@ -264,7 +264,7 @@ export function CouponsManager() {
                             type="button"
                             onClick={() => setDeleteTarget(c)}
                             aria-label="حذف"
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[2px] border border-rose-300 text-rose-700 hover:bg-rose-50"
+                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-none border border-rose-300 text-rose-700 hover:bg-rose-50"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -281,22 +281,22 @@ export function CouponsManager() {
             {coupons.map((c) => (
               <div
                 key={c.id}
-                className="space-y-2.5 rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-4 shadow-xs"
+                className="space-y-2.5 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-xs"
               >
                 <div className="flex items-center justify-between">
                   <code
                     dir="ltr"
-                    className="rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] px-2.5 py-1 font-mono text-xs font-black text-[#132238]"
+                    className="rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-2.5 py-1 font-mono text-xs font-black text-[#1C1C1C]"
                   >
                     {c.code}
                   </code>
-                  <span className="font-display text-sm font-black text-[#FF6B1A]">
+                  <span className="font-display text-sm font-black text-[#1C1C1C]">
                     {c.discount_type === 'percent'
                       ? `${c.discount_value}%`
                       : formatEGP(c.discount_value, 'ar')}
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-3 text-xs text-[#132238]/80">
+                <div className="flex flex-wrap gap-3 text-xs text-[#1C1C1C]/80">
                   <span>الاستخدام: {c.used_count} / {c.max_uses ?? '∞'}</span>
                   <span>
                     الحد الأدنى: {c.min_order_amount > 0 ? formatEGP(c.min_order_amount, 'ar') : '0'}
@@ -354,13 +354,13 @@ export function CouponsManager() {
 
           <div className="grid grid-cols-2 gap-3">
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-bold text-[#132238]">نوع الخصم</label>
+              <label className="text-sm font-bold text-[#1C1C1C]">نوع الخصم</label>
               <select
                 value={form.discount_type}
                 onChange={(e) =>
                   setForm((prev) => ({ ...prev, discount_type: e.target.value as DiscountType }))
                 }
-                className="min-h-11 rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] px-3 text-sm font-bold text-[#132238]"
+                className="min-h-11 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-sm font-bold text-[#1C1C1C]"
               >
                 <option value="percent">نسبة مئوية (%)</option>
                 <option value="fixed">مبلغ ثابت (ج.م)</option>
@@ -411,12 +411,12 @@ export function CouponsManager() {
             onChange={(e) => setForm((prev) => ({ ...prev, expires_at: e.target.value }))}
           />
 
-          <label className="flex cursor-pointer items-center gap-2.5 rounded-[2px] border border-[#132238]/15 bg-[#F4F2EC]/70 p-3 text-sm font-bold text-[#132238]">
+          <label className="flex cursor-pointer items-center gap-2.5 rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF]/70 p-3 text-sm font-bold text-[#1C1C1C]">
             <input
               type="checkbox"
               checked={form.is_active}
               onChange={(e) => setForm((prev) => ({ ...prev, is_active: e.target.checked }))}
-              className="h-4 w-4 accent-[#FF6B1A]"
+              className="h-4 w-4 accent-[#1C1C1C]"
             />
             <span>الكوبون نشط وقابل للاستخدام الآن</span>
           </label>
@@ -443,9 +443,9 @@ export function CouponsManager() {
       >
         {deleteTarget && (
           <div className="space-y-4">
-            <p className="text-sm font-bold text-[#132238]">
+            <p className="text-sm font-bold text-[#1C1C1C]">
               هل تريد حذف كود الخصم{' '}
-              <code className="font-mono text-[#FF6B1A]" dir="ltr">
+              <code className="font-mono text-[#1C1C1C]" dir="ltr">
                 {deleteTarget.code}
               </code>
               ؟

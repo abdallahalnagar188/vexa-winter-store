@@ -105,16 +105,16 @@ export function DiscountsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-black text-[#132238]">الخصومات وأكواد العروض</h1>
-        <div className="flex rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] p-0.5 text-xs font-extrabold">
+        <h1 className="text-2xl font-black text-[#1C1C1C]">الخصومات وأكواد العروض</h1>
+        <div className="flex rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-0.5 text-xs font-extrabold">
           <button
             type="button"
             onClick={() => setActiveTab('tiers')}
             className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] px-3.5 py-2 transition-colors',
+              'inline-flex cursor-pointer items-center gap-1.5 rounded-none px-3.5 py-2 transition-colors',
               activeTab === 'tiers'
-                ? 'bg-[#132238] text-[#F4F2EC]'
-                : 'text-[#132238] hover:bg-[#132238]/5',
+                ? 'bg-[#1C1C1C] text-[#FFFFFF]'
+                : 'text-[#1C1C1C] hover:bg-[#1C1C1C]/5',
             )}
           >
             <Percent className="h-3.5 w-3.5" />
@@ -124,10 +124,10 @@ export function DiscountsPage() {
             type="button"
             onClick={() => setActiveTab('coupons')}
             className={cn(
-              'inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] px-3.5 py-2 transition-colors',
+              'inline-flex cursor-pointer items-center gap-1.5 rounded-none px-3.5 py-2 transition-colors',
               activeTab === 'coupons'
-                ? 'bg-[#FF6B1A] text-white'
-                : 'text-[#132238] hover:bg-[#132238]/5',
+                ? 'bg-[#1C1C1C] text-white'
+                : 'text-[#1C1C1C] hover:bg-[#1C1C1C]/5',
             )}
           >
             <Tag className="h-3.5 w-3.5" />
@@ -140,11 +140,11 @@ export function DiscountsPage() {
         <CouponsManager />
       ) : (
         <>
-          <div className="space-y-4 rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-5 shadow-xs">
+          <div className="space-y-4 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-extrabold">القواعد العامة لكل المنتجات</h2>
-                <p className="text-xs text-[#132238]/75">
+                <p className="text-xs text-[#1C1C1C]/75">
                   تطبق على أي منتج لا يمتلك شرائح خاصة به. الشريحة الأعلى فقط هي التي تُطبق.
                 </p>
               </div>
@@ -158,13 +158,13 @@ export function DiscountsPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-5 shadow-xs">
+            <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
               <h2 className="mb-3 text-base font-extrabold">محاكي الأسعار المباشر</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 <select
                   value={simProductId}
                   onChange={(e) => setSimProductId(e.target.value)}
-                  className="min-h-10 rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] px-3 text-sm font-bold"
+                  className="min-h-10 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-sm font-bold"
                 >
                   {(productsQuery.data ?? []).map((p) => (
                     <option key={p.id} value={p.id}>
@@ -178,20 +178,20 @@ export function DiscountsPage() {
                   max={10}
                   value={simQty}
                   onChange={(e) => setSimQty(Math.max(1, Number(e.target.value) || 1))}
-                  className="min-h-10 rounded-[2px] border border-[#132238]/20 bg-[#F4F2EC] px-3 font-display text-sm font-bold"
+                  className="min-h-10 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 font-display text-sm font-bold"
                 />
               </div>
               {simResult && (
-                <div className="mt-4 space-y-1.5 rounded-[2px] bg-[#ECE9E0] p-4 text-sm font-bold">
+                <div className="mt-4 space-y-1.5 rounded-[12px] bg-[#F5F5F5] p-4 text-sm font-bold">
                   <div className="flex justify-between">
                     <span>الأصلي:</span>
                     <span className="font-display">{formatEGP(simResult.subtotalOriginal, 'ar')}</span>
                   </div>
-                  <div className="flex justify-between text-[#FF6B1A]">
+                  <div className="flex justify-between text-[#1C1C1C]">
                     <span>الخصم:</span>
                     <span className="font-display">-{formatEGP(simResult.discountTotal, 'ar')}</span>
                   </div>
-                  <div className="flex justify-between border-t border-[#132238]/15 pt-2 text-base font-extrabold">
+                  <div className="flex justify-between border-t border-[#1C1C1C]/15 pt-2 text-base font-extrabold">
                     <span>النهائي:</span>
                     <span className="font-display">{formatEGP(simResult.subtotalAfterDiscount, 'ar')}</span>
                   </div>
@@ -199,9 +199,9 @@ export function DiscountsPage() {
               )}
             </div>
 
-            <div className="rounded-sm border border-[#132238]/12 bg-[#FFFFFF] p-5 shadow-xs">
+            <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
               <h2 className="mb-3 text-base font-extrabold">منتجات بشرائح خصم خاصة</h2>
-              <p className="mb-3 text-xs text-[#132238]/75">
+              <p className="mb-3 text-xs text-[#1C1C1C]/75">
                 هذه المنتجات تستخدم قواعدها الخاصة بدلاً من القواعد العامة.
               </p>
               <div className="space-y-2">
@@ -209,14 +209,14 @@ export function DiscountsPage() {
                   <Link
                     key={p.id}
                     to={`/admin/products/${p.id}`}
-                    className="flex items-center justify-between rounded-[2px] bg-[#ECE9E0] px-3.5 py-2.5 text-sm font-bold hover:bg-[#FF6B1A]/15"
+                    className="flex items-center justify-between rounded-none bg-[#F5F5F5] px-3.5 py-2.5 text-sm font-bold hover:bg-[#1C1C1C]/15"
                   >
                     <span>{p.title_ar}</span>
-                    <span className="text-xs text-[#FF6B1A] underline">تعديل</span>
+                    <span className="text-xs text-[#1C1C1C] underline">تعديل</span>
                   </Link>
                 ))}
                 {productsWithOverrides.length === 0 && (
-                  <p className="text-xs text-[#132238]/65">كل المنتجات تتبع القواعد العامة حالياً.</p>
+                  <p className="text-xs text-[#1C1C1C]/65">كل المنتجات تتبع القواعد العامة حالياً.</p>
                 )}
               </div>
             </div>

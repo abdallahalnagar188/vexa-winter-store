@@ -6,6 +6,7 @@ import type {
   HomepageHero,
   HomepageMarqueeItem,
   HomepagePromoBanner,
+  HomepageTestimonial,
 } from '@/shared/types/domain';
 
 export function useHomepageContent() {
@@ -13,7 +14,7 @@ export function useHomepageContent() {
     queryKey: ['homepage'],
     staleTime: 60_000,
     queryFn: async (): Promise<HomepageContentBundle> => {
-      const [heroRes, marqueeRes, bannerRes, catRes] = await Promise.all([
+      const [heroRes, marqueeRes, bannerRes, catRes, testimonialRes] = await Promise.all([
         supabase
           .from('homepage_hero')
           .select('*')
@@ -35,13 +36,21 @@ export function useHomepageContent() {
           .select('*')
           .eq('is_active', true)
           .order('display_order', { ascending: true }),
+        supabase
+          .from('homepage_testimonials')
+          .select('*')
+          .eq('is_active', true)
+          .order('display_order', { ascending: true }),
       ]);
 
       return {
-        heroes: ((heroRes.data ?? []) as HomepageHero[]),
-        marqueeItems: ((marqueeRes.data ?? []) as HomepageMarqueeItem[]),
+        heroes: (heroRes.data ?? []) as HomepageHero[],
+        marqueeItems: (marqueeRes.data ?? []) as HomepageMarqueeItem[],
         promoBanner: (bannerRes.data as HomepagePromoBanner | null) ?? null,
-        categoryCards: ((catRes.data ?? []) as HomepageCategoryCard[]),
+        categoryCards: (catRes.data ?? []) as HomepageCategoryCard[],
+        // The table may not exist yet on older databases — fail soft rather than
+        // blanking the whole homepage.
+        testimonials: (testimonialRes.data ?? []) as HomepageTestimonial[],
       };
     },
   });

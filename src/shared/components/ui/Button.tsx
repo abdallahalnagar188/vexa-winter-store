@@ -12,23 +12,22 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
 }
 
+// Flat, square, uppercase — no lift, no shadow, no rounding.
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    'bg-[#FF6B1A] text-white hover:bg-[#E85A0C] hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98] font-extrabold shadow-xs',
-  secondary:
-    'bg-[#132238] text-[#F4F2EC] hover:bg-[#0C1626] hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:scale-[0.98] font-bold shadow-xs',
+  primary: 'bg-[#1C1C1C] text-white hover:bg-[#000000] font-bold tracking-wide uppercase',
+  secondary: 'bg-[#1C1C1C] text-white hover:bg-[#000000] font-bold tracking-wide uppercase',
   outline:
-    'border border-[#132238]/30 bg-transparent text-[#132238] hover:border-[#132238]/60 hover:bg-[#132238]/6 hover:-translate-y-0.5 hover:shadow-xs active:translate-y-0 active:scale-[0.98] font-bold',
+    'border border-[#1C1C1C] bg-transparent text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white font-bold tracking-wide uppercase',
   outlineLight:
-    'border border-[#F4F2EC]/45 bg-transparent text-[#F4F2EC] hover:bg-[#F4F2EC]/15 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] font-bold',
-  ghost: 'bg-transparent text-inherit hover:bg-[#132238]/8 font-semibold',
-  danger: 'bg-rose-600 text-white hover:bg-rose-700 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] font-bold shadow-xs',
+    'border border-white/70 bg-transparent text-white hover:bg-white hover:text-[#1C1C1C] font-bold tracking-wide uppercase',
+  ghost: 'bg-transparent text-inherit hover:text-[#1C1C1C] font-semibold underline-offset-4 hover:underline',
+  danger: 'bg-[#B3261E] text-white hover:bg-[#8C1D18] font-bold tracking-wide uppercase',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'min-h-9 px-3 text-xs rounded-[2px]',
-  md: 'min-h-11 px-5 text-sm rounded-[2px]',
-  lg: 'min-h-12 px-7 text-base rounded-[2px]',
+  sm: 'min-h-9 px-4 text-[11px] rounded-none',
+  md: 'min-h-11 px-6 text-[13px] rounded-none',
+  lg: 'min-h-12 px-8 text-sm rounded-none',
 };
 
 export function Button({
@@ -38,15 +37,13 @@ export function Button({
   disabled,
   className,
   children,
-  type = 'button',
   ...props
 }: ButtonProps) {
   return (
     <button
-      type={type}
       disabled={disabled || loading}
       className={cn(
-        'inline-flex cursor-pointer items-center justify-center gap-2 transition-[transform,background-color,border-color,box-shadow,color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6B1A] disabled:cursor-not-allowed disabled:opacity-55',
+        'inline-flex cursor-pointer items-center justify-center gap-2 transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-45',
         variantClasses[variant],
         sizeClasses[size],
         className,

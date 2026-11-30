@@ -99,13 +99,13 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
   };
 
   return (
-    <header className="relative z-30 flex h-16 items-center justify-between border-b border-[#132238]/12 bg-[#FFFFFF] px-4 text-[#132238] sm:px-6">
+    <header className="relative z-30 flex h-16 items-center justify-between border-b border-[#1C1C1C]/12 bg-[#FFFFFF] px-4 text-[#1C1C1C] sm:px-6">
       <div className="flex items-center gap-3 lg:hidden">
         <button
           type="button"
           onClick={onOpenMenu}
           aria-label="Open menu"
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-[2px] hover:bg-[#132238]/10"
+          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-none hover:bg-[#1C1C1C]/10"
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -125,33 +125,33 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
             }}
             aria-label="إشعارات الطلبات"
             className={cn(
-              'relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-[2px] border transition-colors',
+              'relative flex h-10 w-10 cursor-pointer items-center justify-center rounded-none border transition-colors',
               bellOpen
-                ? 'border-[#132238] bg-[#132238] text-[#F4F2EC]'
-                : 'border-[#132238]/18 bg-[#F4F2EC]/60 text-[#132238] hover:border-[#132238]',
+                ? 'border-[#1C1C1C] bg-[#1C1C1C] text-[#FFFFFF]'
+                : 'border-[#1C1C1C]/18 bg-[#FFFFFF]/60 text-[#1C1C1C] hover:border-[#1C1C1C]',
             )}
           >
-            <Bell className={cn('h-4 w-4', unreadCount > 0 && !bellOpen && 'animate-pulse text-[#FF6B1A]')} />
+            <Bell className={cn('h-4 w-4', unreadCount > 0 && !bellOpen && 'animate-pulse text-[#1C1C1C]')} />
             {unreadCount > 0 && (
-              <span className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-[2px] bg-[#FF6B1A] px-1 font-display text-[10px] font-black text-white shadow-xs">
+              <span className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-[12px] bg-[#1C1C1C] px-1 font-display text-[10px] font-black text-white shadow-xs">
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}
           </button>
 
           {bellOpen && (
-            <div className="absolute end-0 top-12 z-50 w-80 max-w-[92vw] rounded-sm border border-[#132238]/20 bg-[#FFFFFF] text-[#132238] shadow-2xl sm:w-96">
+            <div className="absolute end-0 top-12 z-50 w-80 max-w-[92vw] rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C] shadow-2xl sm:w-96">
               {/* Header */}
-              <div className="flex items-center justify-between border-b border-[#132238]/12 bg-[#132238] px-4 py-3 text-[#F4F2EC]">
+              <div className="flex items-center justify-between border-b border-[#1C1C1C]/12 bg-[#1C1C1C] px-4 py-3 text-[#FFFFFF]">
                 <div className="flex items-center gap-2">
-                  <BellRing className="h-4 w-4 text-[#FF6B1A]" />
+                  <BellRing className="h-4 w-4 text-[#1C1C1C]" />
                   <span className="text-xs font-black">مركز إشعارات الطلبات ({unreadCount} جديد)</span>
                 </div>
                 {unreadCount > 0 && (
                   <button
                     type="button"
                     onClick={markAllRead}
-                    className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-bold text-[#FF6B1A] hover:underline"
+                    className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-bold text-[#1C1C1C] hover:underline"
                   >
                     <CheckCheck className="h-3.5 w-3.5" />
                     <span>تحديد الكل كمقروء</span>
@@ -160,7 +160,7 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
               </div>
 
               {/* Sound & Desktop Notification Controls */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#132238]/10 bg-[#F4F2EC]/80 px-3 py-2 text-[11px] font-bold">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1C1C1C]/10 bg-[#FFFFFF]/80 px-3 py-2 text-[11px] font-bold">
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
@@ -169,7 +169,7 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
                       toast.success(nextMuted ? 'تم كتم صوت التنبيهات' : 'تم تفعيل صوت التنبيهات');
                     }}
                     className={cn(
-                      'inline-flex cursor-pointer items-center gap-1 rounded-[2px] border px-2 py-1 transition-colors',
+                      'inline-flex cursor-pointer items-center gap-1 rounded-none border px-2 py-1 transition-colors',
                       soundMuted
                         ? 'border-rose-300 bg-rose-50 text-rose-800'
                         : 'border-[#1F7A4D]/30 bg-[#1F7A4D]/10 text-[#1F7A4D]',
@@ -182,7 +182,7 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
                   <button
                     type="button"
                     onClick={handleTestSound}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#132238]/20 bg-[#FFFFFF] px-2 py-1 text-[#132238] hover:bg-[#132238] hover:text-white"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-2 py-1 text-[#1C1C1C] hover:bg-[#1C1C1C] hover:text-white"
                   >
                     <Play className="h-2.5 w-2.5" />
                     <span>تجربة الصوت</span>
@@ -193,10 +193,10 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
                   type="button"
                   onClick={() => void handleToggleDesktopNotif()}
                   className={cn(
-                    'cursor-pointer rounded-[2px] border px-2 py-1 transition-colors',
+                    'cursor-pointer rounded-none border px-2 py-1 transition-colors',
                     desktopNotifEnabled
-                      ? 'border-[#132238] bg-[#132238] text-[#F4F2EC]'
-                      : 'border-[#132238]/20 bg-[#FFFFFF] text-[#132238]/80 hover:border-[#132238]',
+                      ? 'border-[#1C1C1C] bg-[#1C1C1C] text-[#FFFFFF]'
+                      : 'border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C]/80 hover:border-[#1C1C1C]',
                   )}
                 >
                   {desktopNotifEnabled ? 'إشعارات المتصفح ✓' : 'تفعيل إشعارات المتصفح'}
@@ -204,9 +204,9 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
               </div>
 
               {/* Notifications List */}
-              <div className="max-h-80 divide-y divide-[#132238]/10 overflow-y-auto">
+              <div className="max-h-80 divide-y divide-[#1C1C1C]/10 overflow-y-auto">
                 {notifications.length === 0 ? (
-                  <div className="p-6 text-center text-xs font-semibold text-[#132238]/60">
+                  <div className="p-6 text-center text-xs font-semibold text-[#1C1C1C]/60">
                     لا توجد إشعارات طلبات جديدة حالياً.
                   </div>
                 ) : (
@@ -220,28 +220,28 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
                         navigate(`/admin/orders?ref=${encodeURIComponent(n.orderRef)}`);
                       }}
                       className={cn(
-                        'flex w-full cursor-pointer items-start justify-between gap-2 px-4 py-3 text-start transition-colors hover:bg-[#F4F2EC]',
-                        !n.read && 'bg-[#FF6B1A]/6',
+                        'flex w-full cursor-pointer items-start justify-between gap-2 px-4 py-3 text-start transition-colors hover:bg-[#FFFFFF]',
+                        !n.read && 'bg-[#1C1C1C]/6',
                       )}
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-2">
-                          {!n.read && <span className="h-2 w-2 shrink-0 bg-[#FF6B1A]" />}
-                          <span className="font-display text-xs font-black text-[#132238]">
+                          {!n.read && <span className="h-2 w-2 shrink-0 bg-[#1C1C1C]" />}
+                          <span className="font-display text-xs font-black text-[#1C1C1C]">
                             {n.orderRef}
                           </span>
-                          <span className="text-[10px] font-bold text-[#132238]/55">
+                          <span className="text-[10px] font-bold text-[#1C1C1C]/55">
                             {formatRelativeAr(n.createdAt)}
                           </span>
                         </div>
-                        <p className="mt-0.5 truncate text-xs font-bold text-[#132238]">
+                        <p className="mt-0.5 truncate text-xs font-bold text-[#1C1C1C]">
                           {n.customerName}
                         </p>
                         {n.governorateName && (
-                          <p className="text-[11px] text-[#132238]/70">{n.governorateName}</p>
+                          <p className="text-[11px] text-[#1C1C1C]/70">{n.governorateName}</p>
                         )}
                       </div>
-                      <span className="shrink-0 font-display text-xs font-black text-[#FF6B1A]">
+                      <span className="shrink-0 font-display text-xs font-black text-[#1C1C1C]">
                         {formatEGP(n.totalCod, 'ar')}
                       </span>
                     </button>
