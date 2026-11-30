@@ -264,7 +264,7 @@ export function ProductFormPage() {
         </Button>
       </div>
 
-      <div className="space-y-4 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+      <div className="space-y-4 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
         <h2 className="text-base font-extrabold">البيانات الأساسية</h2>
         <div className="grid gap-4 sm:grid-cols-2">
           <Input label="الاسم بالعربي" {...register('title_ar')} error={errors.title_ar?.message} />
@@ -293,7 +293,7 @@ export function ProductFormPage() {
             <label className="text-sm font-bold">القسم</label>
             <select
               {...register('category_id')}
-              className="min-h-11 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-sm"
+              className="min-h-11 rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-sm"
             >
               <option value="">بدون قسم</option>
               {(categoriesQuery.data ?? []).map((cat) => (
@@ -322,7 +322,7 @@ export function ProductFormPage() {
             <textarea
               rows={3}
               {...register('description_ar')}
-              className="rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm"
+              className="rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm"
             />
           </div>
           <div className="flex flex-col gap-1.5">
@@ -331,7 +331,7 @@ export function ProductFormPage() {
               rows={3}
               dir="ltr"
               {...register('description_en')}
-              className="rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm"
+              className="rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm"
             />
           </div>
         </div>
@@ -348,17 +348,17 @@ export function ProductFormPage() {
         </div>
       </div>
 
-      <div className="space-y-4 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+      <div className="space-y-4 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
         <h2 className="text-base font-extrabold">صور المنتج</h2>
         <ImageUploader productId={productId} images={images} colors={colors} onChange={setImages} />
       </div>
 
-      <div className="space-y-4 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+      <div className="space-y-4 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
         <h2 className="text-base font-extrabold">المقاسات والألوان والمخزون</h2>
         <VariantMatrixEditor variants={variants} onChange={setVariants} />
       </div>
 
-      <div className="space-y-3 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+      <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
         <h2 className="text-base font-extrabold">خصومات خاصة بهذا المنتج (اختياري)</h2>
         <p className="text-xs text-[#1C1C1C]/75">
           إضافة شرائح هنا تلغي الخصم العام لهذا المنتج فقط وتطبق شرائحه الخاصة.

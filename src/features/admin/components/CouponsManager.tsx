@@ -153,7 +153,7 @@ export function CouponsManager() {
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-xs">
         <div>
           <h2 className="text-base font-extrabold text-[#1C1C1C]">أكواد الخصم الترويجية (Promo Codes)</h2>
           <p className="text-xs text-[#1C1C1C]/70">
@@ -167,13 +167,13 @@ export function CouponsManager() {
       </div>
 
       {couponsQuery.isLoading ? (
-        <div className="space-y-2 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4">
+        <div className="space-y-2 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4">
           {Array.from({ length: 3 }).map((_, i) => (
             <Skeleton key={i} className="h-12 w-full rounded-none" />
           ))}
         </div>
       ) : coupons.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-10 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-10 text-center">
           <Tag className="h-9 w-9 text-[#1C1C1C]/30" />
           <p className="text-sm font-bold text-[#1C1C1C]">لا توجد أكواد خصم مضافة حتى الآن</p>
           <Button type="button" variant="primary" size="sm" onClick={openCreate}>
@@ -183,7 +183,7 @@ export function CouponsManager() {
         </div>
       ) : (
         <>
-          <div className="hidden overflow-x-auto rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] shadow-xs md:block">
+          <div className="hidden overflow-x-auto rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] shadow-xs md:block">
             <table className="w-full border-collapse text-start text-sm">
               <thead className="border-b border-[#1C1C1C]/12 bg-[#F5F5F5] text-xs font-extrabold">
                 <tr>
@@ -281,7 +281,7 @@ export function CouponsManager() {
             {coupons.map((c) => (
               <div
                 key={c.id}
-                className="space-y-2.5 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-xs"
+                className="space-y-2.5 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-xs"
               >
                 <div className="flex items-center justify-between">
                   <code
@@ -411,7 +411,7 @@ export function CouponsManager() {
             onChange={(e) => setForm((prev) => ({ ...prev, expires_at: e.target.value }))}
           />
 
-          <label className="flex cursor-pointer items-center gap-2.5 rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF]/70 p-3 text-sm font-bold text-[#1C1C1C]">
+          <label className="flex cursor-pointer items-center gap-2.5 rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF]/70 p-3 text-sm font-bold text-[#1C1C1C]">
             <input
               type="checkbox"
               checked={form.is_active}

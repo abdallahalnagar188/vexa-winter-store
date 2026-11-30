@@ -216,7 +216,7 @@ export function OrdersPage() {
       </div>
 
       {/* Single-Row Sharp Search & Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-none border border-slate-200/80 bg-white p-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-slate-200/80 bg-white p-4 shadow-xs">
         <div className="relative w-full max-w-md min-w-[220px]">
           <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
@@ -235,13 +235,13 @@ export function OrdersPage() {
       </div>
 
       {ordersQuery.isLoading ? (
-        <div className="space-y-3 rounded-none border border-slate-200/80 bg-white p-4">
+        <div className="space-y-3 rounded-[12px] border border-slate-200/80 bg-white p-4">
           {Array.from({ length: 5 }).map((_, i) => (
             <Skeleton key={i} className="h-16 w-full rounded-none" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-none border border-slate-200/80 bg-white p-12 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-[12px] border border-slate-200/80 bg-white p-12 text-center">
           <ShoppingBag className="h-10 w-10 text-slate-300" />
           <p className="text-sm font-bold text-[#1C1C1C]">لا توجد طلبات مطابقة للبحث</p>
         </div>
@@ -253,7 +253,7 @@ export function OrdersPage() {
               <div
                 key={o.id}
                 onClick={() => setSelectedOrderId(o.id)}
-                className="cursor-pointer space-y-3 rounded-none border border-slate-200/80 bg-white p-4 shadow-xs"
+                className="cursor-pointer space-y-3 rounded-[12px] border border-slate-200/80 bg-white p-4 shadow-xs"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-sm font-black text-[#1C1C1C]">
@@ -320,7 +320,7 @@ export function OrdersPage() {
           </div>
 
           {/* Desktop Table (>= md) */}
-          <div className="hidden overflow-x-auto rounded-none border border-slate-200/80 bg-white shadow-xs md:block">
+          <div className="hidden overflow-x-auto rounded-[12px] border border-slate-200/80 bg-white shadow-xs md:block">
             <table className="w-full border-collapse text-sm">
               <thead className="border-b border-slate-200 bg-slate-50/90 text-xs font-extrabold text-[#1C1C1C]">
                 <tr>

@@ -83,7 +83,7 @@ export function ProductCard({ product, tiers }: ProductCardProps) {
     <AnimatedProductCard>
       <div className="group flex h-full flex-col text-[#1C1C1C]">
         <Link to={`/product/${product.slug}`} className="block">
-          <div className="relative aspect-3/4 overflow-hidden bg-[#F5F5F5]">
+          <div className="relative aspect-3/4 overflow-hidden rounded-[12px] bg-[#F5F5F5]">
             <img
               src={baseImg}
               alt={activeColorName ? `${title} - ${activeColorName}` : title}
@@ -111,13 +111,13 @@ export function ProductCard({ product, tiers }: ProductCardProps) {
 
             {/* Discount tag, top-start — neo puts its -36% here */}
             {discountLabel && (
-              <span className="absolute start-0 top-0 z-10 bg-[#1C1C1C] px-2 py-1 text-[11px] font-bold text-white tabular-nums">
+              <span className="absolute start-2.5 top-2.5 z-10 bg-[#1C1C1C] px-2 py-1 text-[11px] font-bold text-white tabular-nums">
                 {discountLabel}
               </span>
             )}
 
             {product.is_new && !discountLabel && !isSoldOut && (
-              <span className="absolute start-0 top-0 z-10 bg-[#1C1C1C] px-2 py-1 text-[11px] font-bold text-white">
+              <span className="absolute start-2.5 top-2.5 z-10 bg-[#1C1C1C] px-2 py-1 text-[11px] font-bold text-white">
                 {t('catalog.newTag')}
               </span>
             )}
@@ -148,7 +148,7 @@ export function ProductCard({ product, tiers }: ProductCardProps) {
                     onMouseLeave={() => setHoveredColor(null)}
                     onClick={() => setSelectedColor(c.name)}
                     className={cn(
-                      'h-3.5 w-3.5 cursor-pointer border transition-colors',
+                      'h-3.5 w-3.5 cursor-pointer rounded-full border transition-colors',
                       isActive ? 'border-[#1C1C1C]' : 'border-black/15 hover:border-black/40',
                     )}
                     style={{ backgroundColor: c.hex }}

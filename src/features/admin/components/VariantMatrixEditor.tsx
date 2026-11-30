@@ -62,28 +62,28 @@ export function VariantMatrixEditor({ variants, onChange }: VariantMatrixEditorP
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 rounded-none border border-[#1C1C1C]/15 bg-[#F5F5F5] p-4 sm:grid-cols-4">
+      <div className="grid gap-3 rounded-[12px] border border-[#1C1C1C]/15 bg-[#F5F5F5] p-4 sm:grid-cols-4">
         <input
           type="text"
           value={sizeInput}
           onChange={(e) => setSizeInput(e.target.value)}
           placeholder="S, M, L, XL"
           dir="ltr"
-          className="min-h-10 rounded-none border border-[#1C1C1C]/20 bg-white px-3 text-sm"
+          className="min-h-10 rounded-[12px] border border-[#1C1C1C]/20 bg-white px-3 text-sm"
         />
         <input
           type="text"
           value={colorName}
           onChange={(e) => setColorName(e.target.value)}
           placeholder="اسم اللون (مثال: أسود)"
-          className="min-h-10 rounded-none border border-[#1C1C1C]/20 bg-white px-3 text-sm"
+          className="min-h-10 rounded-[12px] border border-[#1C1C1C]/20 bg-white px-3 text-sm"
         />
         <div className="flex items-center gap-2">
           <input
             type="color"
             value={colorHex}
             onChange={(e) => setColorHex(e.target.value)}
-            className="h-10 w-12 cursor-pointer rounded-none border border-[#1C1C1C]/20 bg-white p-1"
+            className="h-10 w-12 cursor-pointer rounded-[12px] border border-[#1C1C1C]/20 bg-white p-1"
           />
           <span className="font-display text-xs">{colorHex}</span>
         </div>
@@ -94,7 +94,7 @@ export function VariantMatrixEditor({ variants, onChange }: VariantMatrixEditorP
       </div>
 
       {variants.length > 0 && (
-        <div className="overflow-x-auto rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF]">
+        <div className="overflow-x-auto rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF]">
           <table className="w-full text-start text-sm">
             <thead className="border-b border-[#1C1C1C]/15 bg-[#F5F5F5] text-xs font-extrabold">
               <tr>
@@ -125,7 +125,7 @@ export function VariantMatrixEditor({ variants, onChange }: VariantMatrixEditorP
                       value={v.sku}
                       dir="ltr"
                       onChange={(e) => updateRow(idx, { sku: e.target.value })}
-                      className="w-24 rounded-none border border-[#1C1C1C]/20 bg-white px-2 py-1 text-xs"
+                      className="w-24 rounded-[12px] border border-[#1C1C1C]/20 bg-white px-2 py-1 text-xs"
                     />
                   </td>
                   <td className="p-2.5">
@@ -136,7 +136,7 @@ export function VariantMatrixEditor({ variants, onChange }: VariantMatrixEditorP
                       onChange={(e) =>
                         updateRow(idx, { stock: Math.max(0, Number(e.target.value) || 0) })
                       }
-                      className="w-20 rounded-none border border-[#1C1C1C]/20 bg-white px-2 py-1 font-display text-sm font-bold"
+                      className="w-20 rounded-[12px] border border-[#1C1C1C]/20 bg-white px-2 py-1 font-display text-sm font-bold"
                     />
                   </td>
                   <td className="p-2.5">

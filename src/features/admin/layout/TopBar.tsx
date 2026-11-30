@@ -133,14 +133,14 @@ export function TopBar({ onOpenMenu }: { onOpenMenu: () => void }) {
           >
             <Bell className={cn('h-4 w-4', unreadCount > 0 && !bellOpen && 'animate-pulse text-[#1C1C1C]')} />
             {unreadCount > 0 && (
-              <span className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-none bg-[#1C1C1C] px-1 font-display text-[10px] font-black text-white shadow-xs">
+              <span className="absolute -end-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-[12px] bg-[#1C1C1C] px-1 font-display text-[10px] font-black text-white shadow-xs">
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             )}
           </button>
 
           {bellOpen && (
-            <div className="absolute end-0 top-12 z-50 w-80 max-w-[92vw] rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C] shadow-2xl sm:w-96">
+            <div className="absolute end-0 top-12 z-50 w-80 max-w-[92vw] rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C] shadow-2xl sm:w-96">
               {/* Header */}
               <div className="flex items-center justify-between border-b border-[#1C1C1C]/12 bg-[#1C1C1C] px-4 py-3 text-[#FFFFFF]">
                 <div className="flex items-center gap-2">

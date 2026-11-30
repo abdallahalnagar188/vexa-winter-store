@@ -73,7 +73,7 @@ export function ShippingPage() {
         </Button>
       </div>
 
-      <div className="grid gap-4 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-xs sm:grid-cols-2">
+      <div className="grid gap-4 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-xs sm:grid-cols-2">
         <div className="flex items-end gap-2">
           <div className="flex-1">
             <label className="block text-xs font-bold">تعيين سعر موحد لكل المحافظات</label>
@@ -105,7 +105,7 @@ export function ShippingPage() {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] shadow-xs">
+      <div className="overflow-x-auto rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] shadow-xs">
         <table className="w-full text-start text-sm">
           <thead className="border-b border-[#1C1C1C]/12 bg-[#F5F5F5] text-xs font-extrabold">
             <tr>

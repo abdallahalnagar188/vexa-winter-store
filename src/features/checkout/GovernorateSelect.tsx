@@ -51,7 +51,7 @@ export function GovernorateSelect({
       </button>
 
       {open && (
-        <div className="absolute top-full z-30 mt-1 w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-2 shadow-xl">
+        <div className="absolute top-full z-30 mt-1 w-full rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-2 shadow-xl">
           <input
             type="text"
             value={search}

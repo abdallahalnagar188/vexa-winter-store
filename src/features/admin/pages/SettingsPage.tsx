@@ -105,7 +105,7 @@ export function SettingsPage() {
         </Button>
       </div>
 
-      <div className="grid gap-4 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs sm:grid-cols-2">
+      <div className="grid gap-4 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs sm:grid-cols-2">
         <Input
           label="رقم الواتساب (بالصيغة الدولية مثال: 201001234567)"
           dir="ltr"
@@ -121,7 +121,7 @@ export function SettingsPage() {
         />
       </div>
 
-      <div className="grid gap-4 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs lg:grid-cols-2">
+      <div className="grid gap-4 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs lg:grid-cols-2">
         <div className="space-y-2">
           <label className="text-sm font-extrabold">قالب رسالة المندوب (Copy for Courier)</label>
           <p className="text-[11px] text-[#1C1C1C]/75">
@@ -131,18 +131,18 @@ export function SettingsPage() {
             rows={9}
             value={courierTemplate}
             onChange={(e) => setCourierTemplate(e.target.value)}
-            className="w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm"
+            className="w-full rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm"
           />
         </div>
         <div className="space-y-2">
           <span className="text-sm font-extrabold">معاينة مباشرة</span>
-          <pre className="whitespace-pre-wrap rounded-none bg-[#F5F5F5] p-4 font-sans text-xs leading-relaxed">
+          <pre className="whitespace-pre-wrap rounded-[12px] bg-[#F5F5F5] p-4 font-sans text-xs leading-relaxed">
             {previewText}
           </pre>
         </div>
       </div>
 
-      <div className="space-y-3 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+      <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
         <h2 className="text-base font-extrabold">تغيير كلمة مرور المشرف</h2>
         <div className="flex flex-wrap items-end gap-3">
           <Input

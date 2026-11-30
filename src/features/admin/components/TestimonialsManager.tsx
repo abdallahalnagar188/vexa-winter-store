@@ -146,12 +146,12 @@ export function TestimonialsManager({ testimonials }: TestimonialsManagerProps) 
   };
 
   const fieldClass =
-    'w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 py-2 text-sm text-[#1C1C1C] outline-none focus:border-[#1C1C1C]';
+    'w-full rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 py-2 text-sm text-[#1C1C1C] outline-none focus:border-[#1C1C1C]';
 
   return (
     <div className="space-y-6">
       {/* Add new */}
-      <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-2xs">
+      <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-2xs">
         <h3 className="mb-4 text-sm font-extrabold text-[#1C1C1C]">إضافة رأي عميل جديد</h3>
 
         <div className="grid gap-3 sm:grid-cols-2">
@@ -196,7 +196,7 @@ export function TestimonialsManager({ testimonials }: TestimonialsManagerProps) 
               onChange={(e) => setDraft({ ...draft, media_url: e.target.value })}
             />
             {draft.media_type === 'image' && (
-              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-none border border-[#1C1C1C]/20 px-3 py-2 text-xs font-bold text-[#1C1C1C] hover:border-[#1C1C1C] hover:text-[#1C1C1C]">
+              <label className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-[12px] border border-[#1C1C1C]/20 px-3 py-2 text-xs font-bold text-[#1C1C1C] hover:border-[#1C1C1C] hover:text-[#1C1C1C]">
                 <Upload className="h-3.5 w-3.5" />
                 <span>{uploadingNew ? 'جاري الرفع…' : 'رفع صورة من جهازك'}</span>
                 <input
@@ -250,7 +250,7 @@ export function TestimonialsManager({ testimonials }: TestimonialsManagerProps) 
 
       {/* Existing */}
       {testimonials.length === 0 ? (
-        <p className="rounded-none border border-dashed border-[#1C1C1C]/20 p-8 text-center text-sm text-[#1C1C1C]/60">
+        <p className="rounded-[12px] border border-dashed border-[#1C1C1C]/20 p-8 text-center text-sm text-[#1C1C1C]/60">
           لا توجد آراء بعد — أضف أول رأي من الأعلى وسيظهر في الصفحة الرئيسية فوراً.
         </p>
       ) : (
@@ -263,11 +263,11 @@ export function TestimonialsManager({ testimonials }: TestimonialsManagerProps) 
               <div
                 key={item.id}
                 className={cn(
-                  'grid gap-4 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-2xs sm:grid-cols-[120px_1fr]',
+                  'grid gap-4 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-2xs sm:grid-cols-[120px_1fr]',
                   !merged.is_active && 'opacity-60',
                 )}
               >
-                <div className="relative aspect-4/5 overflow-hidden rounded-none bg-[#F5F5F5]">
+                <div className="relative aspect-4/5 overflow-hidden rounded-[12px] bg-[#F5F5F5]">
                   {merged.media_type === 'video' ? (
                     <video
                       src={merged.media_url}

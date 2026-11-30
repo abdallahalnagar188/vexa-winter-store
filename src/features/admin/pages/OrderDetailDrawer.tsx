@@ -96,7 +96,7 @@ export function OrderDetailDrawer({
 
       <div className="flex-1 space-y-5 overflow-y-auto p-5 text-sm">
         {showRiskWarning && (
-          <div className="flex items-center gap-2 rounded-none border border-amber-400 bg-amber-100 p-3 text-xs font-extrabold text-amber-950">
+          <div className="flex items-center gap-2 rounded-[12px] border border-amber-400 bg-amber-100 p-3 text-xs font-extrabold text-amber-950">
             <AlertTriangle className="h-4 w-4 shrink-0 text-amber-800" />
             <span>
               تنبيه: هذا الرقم لديه {returnedCount} مرتجع / {cancelledCount} ملغي سابقاً (إجمالي{' '}
@@ -105,7 +105,7 @@ export function OrderDetailDrawer({
           </div>
         )}
         {showRepeatTrusted && (
-          <div className="flex items-center gap-2 rounded-none border border-[#1F7A4D]/35 bg-[#1F7A4D]/10 p-3 text-xs font-extrabold text-[#1F7A4D]">
+          <div className="flex items-center gap-2 rounded-[12px] border border-[#1F7A4D]/35 bg-[#1F7A4D]/10 p-3 text-xs font-extrabold text-[#1F7A4D]">
             <CheckCircle2 className="h-4 w-4 shrink-0" />
             <span>عميل متكرر موثوق ({deliveredCount} طلبات ناجحة بدون أي مرتجعات)</span>
           </div>
@@ -146,7 +146,7 @@ export function OrderDetailDrawer({
           </div>
         </div>
 
-        <div className="space-y-1.5 rounded-none border border-[#1C1C1C]/10 bg-[#FFFFFF] p-4">
+        <div className="space-y-1.5 rounded-[12px] border border-[#1C1C1C]/10 bg-[#FFFFFF] p-4">
           <p className="font-extrabold">{order.customer_name}</p>
           <p className="font-display text-xs">{order.phone}</p>
           {order.phone_secondary && <p className="font-display text-xs">{order.phone_secondary}</p>}
@@ -157,7 +157,7 @@ export function OrderDetailDrawer({
           {order.notes && <p className="text-xs text-amber-900">ملاحظة العميل: {order.notes}</p>}
         </div>
 
-        <div className="space-y-2 rounded-none border border-[#1C1C1C]/10 bg-[#FFFFFF] p-4">
+        <div className="space-y-2 rounded-[12px] border border-[#1C1C1C]/10 bg-[#FFFFFF] p-4">
           <p className="font-extrabold">القطع المطلوبة</p>
           {(order.order_items ?? []).map((item) => (
             <div key={item.id} className="flex justify-between gap-2 text-xs">
@@ -196,7 +196,7 @@ export function OrderDetailDrawer({
         </div>
 
         {nextStatuses.length > 0 && (
-          <div className="space-y-3 rounded-none border border-[#1C1C1C]/10 bg-[#FFFFFF] p-4">
+          <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/10 bg-[#FFFFFF] p-4">
             <p className="font-extrabold">تغيير حالة الطلب</p>
             {(nextStatuses.includes('cancelled') || nextStatuses.includes('returned')) && (
               <label className="flex items-center gap-2 text-xs font-bold">
@@ -232,7 +232,7 @@ export function OrderDetailDrawer({
             value={internalNotes}
             onChange={(e) => setInternalNotes(e.target.value)}
             onBlur={handleNotesBlur}
-            className="w-full rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-2.5 text-xs"
+            className="w-full rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-2.5 text-xs"
           />
         </div>
 

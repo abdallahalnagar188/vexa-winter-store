@@ -246,13 +246,13 @@ export function CategoriesPage() {
 
       {/* Loading State */}
       {categoriesQuery.isLoading ? (
-        <div className="space-y-3 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4">
+        <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4">
           {Array.from({ length: 5 }).map((_, i) => (
             <Skeleton key={i} className="h-14 w-full rounded-none" />
           ))}
         </div>
       ) : categories.length === 0 ? (
-        <div className="flex flex-col items-center justify-center gap-3 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-12 text-center">
+        <div className="flex flex-col items-center justify-center gap-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-12 text-center">
           <FolderTree className="h-10 w-10 text-[#1C1C1C]/30" />
           <p className="text-sm font-bold text-[#1C1C1C]">لا توجد أقسام مضافة حتى الآن</p>
           <Button type="button" variant="primary" className="rounded-none" onClick={openCreateModal}>
@@ -263,7 +263,7 @@ export function CategoriesPage() {
       ) : (
         <>
           {/* Desktop Table */}
-          <div className="hidden overflow-hidden rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] shadow-xs md:block">
+          <div className="hidden overflow-hidden rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] shadow-xs md:block">
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-right text-sm">
                 <thead className="border-b border-[#1C1C1C]/12 bg-[#FFFFFF]/80 text-xs font-extrabold text-[#1C1C1C]">
@@ -398,7 +398,7 @@ export function CategoriesPage() {
             {categories.map((cat, idx) => (
               <div
                 key={cat.id}
-                className="space-y-3 rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4 shadow-xs"
+                className="space-y-3 rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4 shadow-xs"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -542,7 +542,7 @@ export function CategoriesPage() {
             />
           </div>
 
-          <div className="grid gap-2.5 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF]/60 p-3">
+          <div className="grid gap-2.5 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF]/60 p-3">
             <label className="flex cursor-pointer items-center gap-2.5 text-sm font-bold text-[#1C1C1C]">
               <input
                 type="checkbox"
@@ -595,7 +595,7 @@ export function CategoriesPage() {
       >
         {deleteTarget && (
           <div className="space-y-4">
-            <div className="rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF]/70 p-3.5 text-sm">
+            <div className="rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF]/70 p-3.5 text-sm">
               <p className="font-bold text-[#1C1C1C]">
                 هل أنت متأكد من حذف قسم:{' '}
                 <span className="text-[#1C1C1C]">{deleteTarget.name_ar}</span>؟
@@ -607,7 +607,7 @@ export function CategoriesPage() {
             </div>
 
             {deleteTarget.product_count > 0 && (
-              <div className="space-y-3 rounded-none border border-[#1C1C1C]/40 bg-[#1C1C1C]/10 p-3.5">
+              <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/40 bg-[#1C1C1C]/10 p-3.5">
                 <div className="flex items-start gap-2 text-xs font-bold text-[#1C1C1C]">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#1C1C1C]" />
                   <span>

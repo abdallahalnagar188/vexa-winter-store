@@ -274,7 +274,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
         className="flex-1 space-y-5 overflow-y-auto p-5 text-[#1C1C1C]"
       >
         {/* Multi-Variant Product Picker */}
-        <div className="space-y-3 rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4">
+        <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4">
           <h3 className="text-sm font-black">1. اختيار القطع والمقاسات</h3>
 
           <input
@@ -417,7 +417,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
         </div>
 
         {/* Customer Info */}
-        <div className="space-y-3 rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4">
+        <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4">
           <h3 className="text-sm font-black">2. بيانات العميل والشحن</h3>
 
           <Input
@@ -509,7 +509,7 @@ export function ManualOrderDrawer({ open, onClose, onCreated }: ManualOrderDrawe
         </div>
 
         {/* Live Pricing Summary */}
-        <div className="space-y-1.5 rounded-none border border-[#1C1C1C]/15 bg-[#F5F5F5] p-4 text-xs">
+        <div className="space-y-1.5 rounded-[12px] border border-[#1C1C1C]/15 bg-[#F5F5F5] p-4 text-xs">
           <div className="flex justify-between">
             <span>الإجمالي قبل الخصم:</span>
             <span className="font-display font-bold">{formatEGP(priced.subtotalOriginal, 'ar')}</span>

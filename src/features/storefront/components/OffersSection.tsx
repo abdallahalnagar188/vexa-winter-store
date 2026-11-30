@@ -53,7 +53,7 @@ export function OffersSection({ cards, tiers }: OffersSectionProps) {
             <Link
               key={card.id}
               to={`/shop?category=${card.category_slug}`}
-              className="group relative block aspect-4/5 overflow-hidden rounded-none border border-[#1C1C1C]/12 bg-[#F5F5F5] shadow-xs transition-all duration-300 hover:border-[#1C1C1C]/30 hover:shadow-lg"
+              className="group relative block aspect-4/5 overflow-hidden rounded-[12px] bg-[#F5F5F5] transition-shadow duration-300 hover:shadow-lg"
             >
               <img
                 src={card.cover_image_url}

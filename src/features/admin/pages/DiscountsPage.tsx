@@ -106,7 +106,7 @@ export function DiscountsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-black text-[#1C1C1C]">الخصومات وأكواد العروض</h1>
-        <div className="flex rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-0.5 text-xs font-extrabold">
+        <div className="flex rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-0.5 text-xs font-extrabold">
           <button
             type="button"
             onClick={() => setActiveTab('tiers')}
@@ -140,7 +140,7 @@ export function DiscountsPage() {
         <CouponsManager />
       ) : (
         <>
-          <div className="space-y-4 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+          <div className="space-y-4 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-base font-extrabold">القواعد العامة لكل المنتجات</h2>
@@ -158,7 +158,7 @@ export function DiscountsPage() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+            <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
               <h2 className="mb-3 text-base font-extrabold">محاكي الأسعار المباشر</h2>
               <div className="grid gap-3 sm:grid-cols-2">
                 <select
@@ -182,7 +182,7 @@ export function DiscountsPage() {
                 />
               </div>
               {simResult && (
-                <div className="mt-4 space-y-1.5 rounded-none bg-[#F5F5F5] p-4 text-sm font-bold">
+                <div className="mt-4 space-y-1.5 rounded-[12px] bg-[#F5F5F5] p-4 text-sm font-bold">
                   <div className="flex justify-between">
                     <span>الأصلي:</span>
                     <span className="font-display">{formatEGP(simResult.subtotalOriginal, 'ar')}</span>
@@ -199,7 +199,7 @@ export function DiscountsPage() {
               )}
             </div>
 
-            <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+            <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
               <h2 className="mb-3 text-base font-extrabold">منتجات بشرائح خصم خاصة</h2>
               <p className="mb-3 text-xs text-[#1C1C1C]/75">
                 هذه المنتجات تستخدم قواعدها الخاصة بدلاً من القواعد العامة.

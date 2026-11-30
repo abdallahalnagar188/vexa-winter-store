@@ -179,7 +179,7 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
               <button
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
-                className="inline-flex items-center gap-2 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 py-1.5 text-xs font-bold text-[#1C1C1C] hover:border-[#1C1C1C] transition-colors"
+                className="inline-flex items-center gap-2 rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 py-1.5 text-xs font-bold text-[#1C1C1C] hover:border-[#1C1C1C] transition-colors"
               >
                 {uploadColor ? (
                   <span
@@ -194,7 +194,7 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
               </button>
 
               {dropdownOpen && (
-                <div className="absolute start-0 top-full z-20 mt-1 min-w-44 rounded-none border border-[#1C1C1C]/15 bg-white shadow-xl">
+                <div className="absolute start-0 top-full z-20 mt-1 min-w-44 rounded-[12px] border border-[#1C1C1C]/15 bg-white shadow-xl">
                   <button
                     type="button"
                     onClick={() => { setUploadColor(null); setDropdownOpen(false); }}
@@ -235,7 +235,7 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
           </div>
         )}
 
-        <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-none border-2 border-dashed border-[#1C1C1C]/25 bg-[#FFFFFF] p-6 text-center transition-colors hover:border-[#1C1C1C]">
+        <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[12px] border-2 border-dashed border-[#1C1C1C]/25 bg-[#FFFFFF] p-6 text-center transition-colors hover:border-[#1C1C1C]">
           <Upload className="h-6 w-6 text-[#1C1C1C]" />
           <span className="text-sm font-extrabold text-[#1C1C1C]">
             {uploading
@@ -269,7 +269,7 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
             const colorLabel = colorKey === '__all__' ? 'بدون لون محدد' : colorKey;
 
             return (
-              <div key={colorKey} className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF]/60 p-3">
+              <div key={colorKey} className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF]/60 p-3">
                 {/* Color group header */}
                 <div className="mb-2.5 flex items-center gap-2">
                   <span
@@ -289,7 +289,7 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                     return (
                       <div
                         key={`${img.url}-${idx}`}
-                        className="group relative overflow-hidden rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF]"
+                        className="group relative overflow-hidden rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF]"
                       >
                         {/* Primary badge */}
                         {img.is_primary && (
@@ -317,7 +317,7 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                                 setImageColor(idx, c ?? null);
                               }
                             }}
-                            className="w-full rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] px-1.5 py-1 text-[10px] font-bold text-[#1C1C1C] outline-none focus:border-[#1C1C1C]"
+                            className="w-full rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF] px-1.5 py-1 text-[10px] font-bold text-[#1C1C1C] outline-none focus:border-[#1C1C1C]"
                           >
                             <option value="__all__">كل الألوان</option>
                             {colors.map((c) => (
@@ -330,7 +330,7 @@ export function ImageUploader({ productId, images, colors, onChange }: ImageUplo
                               type="button"
                               onClick={() => setPrimary(idx)}
                               title="تعيين كصورة رئيسية"
-                              className={`rounded-none px-1.5 py-0.5 text-[10px] font-bold ${
+                              className={`rounded-[12px] px-1.5 py-0.5 text-[10px] font-bold ${
                                 img.is_primary
                                   ? 'bg-[#1C1C1C] text-white'
                                   : 'bg-[#1C1C1C]/10 text-[#1C1C1C]'

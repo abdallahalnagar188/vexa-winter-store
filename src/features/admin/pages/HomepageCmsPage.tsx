@@ -395,8 +395,8 @@ export function HomepageCmsPage() {
   if (cmsQuery.isLoading) {
     return (
       <div className="space-y-4">
-        <Skeleton className="h-12 w-72 rounded-none" />
-        <Skeleton className="h-96 w-full rounded-none" />
+        <Skeleton className="h-12 w-72 rounded-[12px]" />
+        <Skeleton className="h-96 w-full rounded-[12px]" />
       </div>
     );
   }
@@ -414,7 +414,7 @@ export function HomepageCmsPage() {
           href="/"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-10 items-center gap-2 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-4 text-xs font-extrabold text-[#1C1C1C] hover:border-[#1C1C1C] hover:text-[#1C1C1C]"
+          className="inline-flex min-h-10 items-center gap-2 rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] px-4 text-xs font-extrabold text-[#1C1C1C] hover:border-[#1C1C1C] hover:text-[#1C1C1C]"
         >
           <LayoutTemplate className="h-4 w-4 text-[#1C1C1C]" />
           <span>معاينة الرئيسية</span>
@@ -422,7 +422,7 @@ export function HomepageCmsPage() {
       </div>
 
       {/* Responsive Tabs */}
-      <div className="flex flex-wrap gap-2 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-2 shadow-2xs">
+      <div className="flex flex-wrap gap-2 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-2 shadow-2xs">
         {[
           { id: 'hero' as const, label: 'القسم الرئيسي (Hero)', icon: Sparkles },
           { id: 'marquee' as const, label: 'الشريط المتحرك (Marquee)', icon: Megaphone },
@@ -438,7 +438,7 @@ export function HomepageCmsPage() {
               type="button"
               onClick={() => setTab(item.id)}
               className={cn(
-                'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-none px-4 text-xs font-extrabold transition-all sm:text-sm',
+                'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[12px] px-4 text-xs font-extrabold transition-all sm:text-sm',
                 active
                   ? 'bg-[#1C1C1C] text-[#FFFFFF] shadow-xs'
                   : 'text-[#1C1C1C]/75 hover:bg-[#F5F5F5]',
@@ -453,7 +453,7 @@ export function HomepageCmsPage() {
 
       {/* TAB 1: HERO EDITOR */}
       {tab === 'hero' && (
-        <div className="space-y-5 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+        <div className="space-y-5 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1C1C]/10 pb-4">
             <div className="flex flex-wrap items-center gap-2">
               {(data?.heroes ?? []).map((h, i) => (
@@ -465,7 +465,7 @@ export function HomepageCmsPage() {
                     setHeroDraft(h);
                   }}
                   className={cn(
-                    'cursor-pointer rounded-none border px-3 py-1.5 text-xs font-bold transition-colors',
+                    'cursor-pointer rounded-[12px] border px-3 py-1.5 text-xs font-bold transition-colors',
                     selectedHeroId === h.id
                       ? 'border-[#1C1C1C] bg-[#1C1C1C] text-white'
                       : 'border-[#1C1C1C]/20 bg-[#FFFFFF] text-[#1C1C1C]',
@@ -481,7 +481,7 @@ export function HomepageCmsPage() {
                   setHeroDraft({ ...BLANK_HERO, display_order: data?.heroes.length ?? 0 });
                 }}
                 className={cn(
-                  'inline-flex cursor-pointer items-center gap-1 rounded-none border border-dashed px-3 py-1.5 text-xs font-extrabold',
+                  'inline-flex cursor-pointer items-center gap-1 rounded-[12px] border border-dashed px-3 py-1.5 text-xs font-extrabold',
                   selectedHeroId === 'new'
                     ? 'border-[#1C1C1C] bg-[#1C1C1C]/10 text-[#1C1C1C]'
                     : 'border-[#1C1C1C]/30 text-[#1C1C1C]/80 hover:border-[#1C1C1C]',
@@ -523,7 +523,7 @@ export function HomepageCmsPage() {
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-4">
               <label className="block text-sm font-bold text-[#1C1C1C]">صورة الهيرو / القطعة</label>
-              <div className="flex aspect-4/5 items-center justify-center overflow-hidden rounded-none border border-[#1C1C1C]/15 bg-[#F5F5F5] p-3">
+              <div className="flex aspect-4/5 items-center justify-center overflow-hidden rounded-[12px] border border-[#1C1C1C]/15 bg-[#F5F5F5] p-3">
                 {heroDraft.hero_image_url ? (
                   <img
                     src={heroDraft.hero_image_url}
@@ -534,7 +534,7 @@ export function HomepageCmsPage() {
                   <span className="text-xs font-bold text-[#1C1C1C]/50">لا توجد صورة</span>
                 )}
               </div>
-              <label className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-none bg-[#1C1C1C] px-4 text-xs font-extrabold text-[#FFFFFF] hover:bg-[#000000]">
+              <label className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-[#1C1C1C] px-4 text-xs font-extrabold text-[#FFFFFF] hover:bg-[#000000]">
                 <ImagePlus className="h-4 w-4 text-[#1C1C1C]" />
                 <span>{uploadingHeroImg ? 'جاري الرفع...' : 'رفع / تغيير الصورة'}</span>
                 <input type="file" accept="image/*" onChange={handleHeroImageUpload} className="hidden" />
@@ -589,7 +589,7 @@ export function HomepageCmsPage() {
                     rows={3}
                     value={heroDraft.subtitle_ar ?? ''}
                     onChange={(e) => setHeroDraft((p) => ({ ...p, subtitle_ar: e.target.value }))}
-                    className="rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm"
+                    className="rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm"
                   />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -599,7 +599,7 @@ export function HomepageCmsPage() {
                     dir="ltr"
                     value={heroDraft.subtitle_en ?? ''}
                     onChange={(e) => setHeroDraft((p) => ({ ...p, subtitle_en: e.target.value }))}
-                    className="rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm"
+                    className="rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-3 text-sm"
                   />
                 </div>
               </div>
@@ -642,7 +642,7 @@ export function HomepageCmsPage() {
               </div>
 
               {/* Floating Garment Tag */}
-              <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-3.5">
+              <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-3.5">
                 <p className="mb-2.5 text-xs font-extrabold text-[#1C1C1C]">البطاقة العائمة على الصورة</p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   <Input
@@ -679,10 +679,10 @@ export function HomepageCmsPage() {
               </div>
 
               {/* 3 Trust Stats */}
-              <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-3.5">
+              <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-3.5">
                 <p className="mb-2.5 text-xs font-extrabold text-[#1C1C1C]">شريط الإحصائيات والثقة (3 عناصر)</p>
                 <div className="grid gap-3 sm:grid-cols-3">
-                  <div className="space-y-2 rounded-none bg-[#FFFFFF] p-2.5">
+                  <div className="space-y-2 rounded-[12px] bg-[#FFFFFF] p-2.5">
                     <Input
                       label="قيمة 1"
                       dir="ltr"
@@ -701,7 +701,7 @@ export function HomepageCmsPage() {
                       onChange={(e) => setHeroDraft((p) => ({ ...p, stat_1_label_en: e.target.value }))}
                     />
                   </div>
-                  <div className="space-y-2 rounded-none bg-[#FFFFFF] p-2.5">
+                  <div className="space-y-2 rounded-[12px] bg-[#FFFFFF] p-2.5">
                     <Input
                       label="قيمة 2"
                       dir="ltr"
@@ -720,7 +720,7 @@ export function HomepageCmsPage() {
                       onChange={(e) => setHeroDraft((p) => ({ ...p, stat_2_label_en: e.target.value }))}
                     />
                   </div>
-                  <div className="space-y-2 rounded-none bg-[#FFFFFF] p-2.5">
+                  <div className="space-y-2 rounded-[12px] bg-[#FFFFFF] p-2.5">
                     <Input
                       label="قيمة 3"
                       dir="ltr"
@@ -748,10 +748,10 @@ export function HomepageCmsPage() {
 
       {/* TAB 2: MARQUEE TICKER CRUD */}
       {tab === 'marquee' && (
-        <div className="space-y-5 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+        <div className="space-y-5 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
           <h2 className="text-base font-extrabold text-[#1C1C1C]">الشريط الإعلاني المتحرك (Infinite Marquee)</h2>
 
-          <div className="grid gap-3 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 sm:grid-cols-12 sm:items-end">
+          <div className="grid gap-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 sm:grid-cols-12 sm:items-end">
             <div className="sm:col-span-5">
               <Input
                 label="النص بالعربي"
@@ -789,7 +789,7 @@ export function HomepageCmsPage() {
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col gap-3 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-3.5 sm:flex-row sm:items-center"
+                  className="flex flex-col gap-3 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-3.5 sm:flex-row sm:items-center"
                 >
                   <div className="grid flex-1 gap-2.5 sm:grid-cols-2">
                     <Input
@@ -817,7 +817,7 @@ export function HomepageCmsPage() {
                       type="button"
                       disabled={idx === 0}
                       onClick={() => handleSwapMarqueeOrder(arr, idx, -1)}
-                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-none border border-[#1C1C1C]/15 hover:bg-[#F5F5F5] disabled:opacity-35"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[12px] border border-[#1C1C1C]/15 hover:bg-[#F5F5F5] disabled:opacity-35"
                     >
                       <ArrowUp className="h-4 w-4" />
                     </button>
@@ -825,7 +825,7 @@ export function HomepageCmsPage() {
                       type="button"
                       disabled={idx === arr.length - 1}
                       onClick={() => handleSwapMarqueeOrder(arr, idx, 1)}
-                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-none border border-[#1C1C1C]/15 hover:bg-[#F5F5F5] disabled:opacity-35"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[12px] border border-[#1C1C1C]/15 hover:bg-[#F5F5F5] disabled:opacity-35"
                     >
                       <ArrowDown className="h-4 w-4" />
                     </button>
@@ -839,7 +839,7 @@ export function HomepageCmsPage() {
                           is_active: !item.is_active,
                         });
                       }}
-                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-none border border-[#1C1C1C]/15 hover:bg-[#F5F5F5]"
+                      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-[12px] border border-[#1C1C1C]/15 hover:bg-[#F5F5F5]"
                       title={item.is_active ? 'إخفاء' : 'إظهار'}
                     >
                       {item.is_active ? <Eye className="h-4 w-4 text-[#1C1C1C]" /> : <EyeOff className="h-4 w-4 text-[#1C1C1C]/40" />}
@@ -880,7 +880,7 @@ export function HomepageCmsPage() {
 
       {/* TAB 3: PROMO BANNER EDITOR */}
       {tab === 'banner' && (
-        <div className="space-y-5 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+        <div className="space-y-5 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1C1C]/10 pb-4">
             <h2 className="text-base font-extrabold text-[#1C1C1C]">البانر الترويجي (Campaign Banner)</h2>
             <Button
@@ -896,7 +896,7 @@ export function HomepageCmsPage() {
 
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="space-y-3 lg:col-span-5">
-              <div className="relative h-48 overflow-hidden rounded-none border border-[#1C1C1C]/15 bg-[#1C1C1C]">
+              <div className="relative h-48 overflow-hidden rounded-[12px] border border-[#1C1C1C]/15 bg-[#1C1C1C]">
                 {bannerDraft.background_image_url && (
                   <img
                     src={bannerDraft.background_image_url}
@@ -917,7 +917,7 @@ export function HomepageCmsPage() {
                 </div>
               </div>
 
-              <label className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-none bg-[#1C1C1C] px-4 text-xs font-extrabold text-[#FFFFFF] hover:bg-[#000000]">
+              <label className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-[#1C1C1C] px-4 text-xs font-extrabold text-[#FFFFFF] hover:bg-[#000000]">
                 <ImagePlus className="h-4 w-4 text-[#1C1C1C]" />
                 <span>{uploadingBannerImg ? 'جاري الرفع...' : 'رفع صورة خلفية البانر'}</span>
                 <input type="file" accept="image/*" onChange={handleBannerImageUpload} className="hidden" />
@@ -1028,11 +1028,11 @@ export function HomepageCmsPage() {
 
       {/* TAB 4: VISUAL CATEGORY CARDS (BENTO GRID) */}
       {tab === 'categories' && (
-        <div className="space-y-6 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+        <div className="space-y-6 rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
           <h2 className="text-base font-extrabold text-[#1C1C1C]">شبكة عرض الأقسام بالصور (Visual Bento Grid)</h2>
 
           {/* Add New Card */}
-          <div className="space-y-3 rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4">
+          <div className="space-y-3 rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF] p-4">
             <p className="text-xs font-extrabold text-[#1C1C1C]">إضافة كارت قسم جديد</p>
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="flex flex-col gap-1.5">
@@ -1049,7 +1049,7 @@ export function HomepageCmsPage() {
                       title_en: p.title_en || cat?.name_en || '',
                     }));
                   }}
-                  className="min-h-11 rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-sm"
+                  className="min-h-11 rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] px-3 text-sm"
                 >
                   <option value="">اختر القسم...</option>
                   {(categoriesQuery.data ?? []).map((cat) => (
@@ -1082,7 +1082,7 @@ export function HomepageCmsPage() {
                 onChange={(e) => setNewCard((p) => ({ ...p, subtitle_en: e.target.value }))}
               />
               <div className="flex items-end gap-2">
-                <label className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-none bg-[#1C1C1C] px-3 text-xs font-extrabold text-[#FFFFFF]">
+                <label className="flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-2 rounded-[12px] bg-[#1C1C1C] px-3 text-xs font-extrabold text-[#FFFFFF]">
                   <ImagePlus className="h-4 w-4 text-[#1C1C1C]" />
                   <span>{uploadingNewCatImg ? 'جاري الرفع...' : newCard.cover_image_url ? 'تم رفع الغلاف' : 'رفع صورة الغلاف'}</span>
                   <input type="file" accept="image/*" onChange={handleNewCatImageUpload} className="hidden" />
@@ -1107,12 +1107,12 @@ export function HomepageCmsPage() {
                 <div
                   key={card.id}
                   className={cn(
-                    'flex flex-col gap-3 rounded-none border p-4 transition-opacity',
+                    'flex flex-col gap-3 rounded-[12px] border p-4 transition-opacity',
                     card.is_active ? 'border-[#1C1C1C]/15 bg-[#FFFFFF]' : 'border-[#1C1C1C]/10 bg-[#F5F5F5]/60 opacity-75',
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-none bg-[#F5F5F5]">
+                    <div className="relative h-24 w-20 shrink-0 overflow-hidden rounded-[12px] bg-[#F5F5F5]">
                       <img
                         src={draft.cover_image_url ?? card.cover_image_url}
                         alt={draft.title_ar ?? card.title_ar}
@@ -1129,7 +1129,7 @@ export function HomepageCmsPage() {
                             type="button"
                             disabled={idx === 0}
                             onClick={() => handleSwapCatOrder(arr, idx, -1)}
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-none border border-[#1C1C1C]/15 hover:bg-[#F5F5F5] disabled:opacity-30"
+                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[12px] border border-[#1C1C1C]/15 hover:bg-[#F5F5F5] disabled:opacity-30"
                           >
                             <ArrowUp className="h-3.5 w-3.5" />
                           </button>
@@ -1137,7 +1137,7 @@ export function HomepageCmsPage() {
                             type="button"
                             disabled={idx === arr.length - 1}
                             onClick={() => handleSwapCatOrder(arr, idx, 1)}
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-none border border-[#1C1C1C]/15 hover:bg-[#F5F5F5] disabled:opacity-30"
+                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[12px] border border-[#1C1C1C]/15 hover:bg-[#F5F5F5] disabled:opacity-30"
                           >
                             <ArrowDown className="h-3.5 w-3.5" />
                           </button>
@@ -1152,7 +1152,7 @@ export function HomepageCmsPage() {
                                 is_active: !card.is_active,
                               })
                             }
-                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-none border border-[#1C1C1C]/15 hover:bg-[#F5F5F5]"
+                            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[12px] border border-[#1C1C1C]/15 hover:bg-[#F5F5F5]"
                           >
                             {card.is_active ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5 text-[#1C1C1C]/40" />}
                           </button>

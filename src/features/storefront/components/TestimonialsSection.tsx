@@ -42,7 +42,7 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
             return (
               <figure
                 key={item.id}
-                className="flex h-full flex-col overflow-hidden rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] shadow-xs transition-shadow duration-300 hover:shadow-lg"
+                className="flex h-full flex-col overflow-hidden rounded-[12px] border border-[#E5E5E5] bg-[#FFFFFF] transition-shadow duration-300 hover:shadow-lg"
               >
                 <div className="relative aspect-4/5 w-full bg-[#1C1C1C]/5">
                   {item.media_type === 'video' ? (

@@ -42,7 +42,7 @@ export function AdminLoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#FFFFFF] p-4">
-      <div className="w-full max-w-md rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-6 text-[#1C1C1C] shadow-xl sm:p-8">
+      <div className="w-full max-w-md rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-6 text-[#1C1C1C] shadow-xl sm:p-8">
         <div className="mb-6 flex items-center justify-between gap-3 border-b border-[#1C1C1C]/10 pb-4">
           <div>
             <h1 className="sr-only">تسجيل دخول الإدارة</h1>

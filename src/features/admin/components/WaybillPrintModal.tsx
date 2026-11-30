@@ -46,12 +46,12 @@ export function WaybillPrintModal({ order, whatsappNumber, onClose }: WaybillPri
         {`@page { size: ${isA6 ? '100mm 150mm' : 'A4'}; margin: ${isA6 ? '4mm' : '10mm'}; }`}
       </style>
 
-      <div className="flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] shadow-2xl">
+      <div className="flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] shadow-2xl">
         {/* Toolbar (Hidden on Print via parent rules) */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1C1C1C]/15 bg-[#FFFFFF] px-4 py-3 text-[#1C1C1C]">
           <div className="flex items-center gap-2">
             <span className="text-sm font-black">معاينة البوليصة ({order.order_ref})</span>
-            <div className="flex rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-0.5 text-xs font-bold">
+            <div className="flex rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-0.5 text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setFormat('a6')}

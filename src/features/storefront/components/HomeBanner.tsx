@@ -83,7 +83,7 @@ export function HomeBanner({ heroes = [] }: HomeBannerProps) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative aspect-4/5 w-full overflow-hidden rounded-none bg-[#000000] sm:aspect-16/9 lg:aspect-[2.4/1]">
+      <div className="relative aspect-4/5 w-full overflow-hidden rounded-[12px] bg-[#000000] sm:aspect-16/9 lg:aspect-[2.4/1]">
         <AnimatePresence mode="sync">
           <motion.img
             key={hero.id}

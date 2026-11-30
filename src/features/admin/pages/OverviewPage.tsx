@@ -104,7 +104,7 @@ export function OverviewPage() {
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Date Range Segmented Bar */}
-          <div className="flex rounded-none border border-[#1C1C1C]/20 bg-[#FFFFFF] p-0.5 text-xs font-extrabold">
+          <div className="flex rounded-[12px] border border-[#1C1C1C]/20 bg-[#FFFFFF] p-0.5 text-xs font-extrabold">
             {RANGE_OPTIONS.map((opt) => (
               <button
                 key={opt.value}
@@ -162,7 +162,7 @@ export function OverviewPage() {
           {/* 1. Pending New Orders Alert Card */}
           <Link
             to="/admin/orders?status=new"
-            className="flex flex-col justify-between rounded-none bg-[#1C1C1C] p-4 text-[#FFFFFF] shadow-md transition-transform hover:-translate-y-0.5"
+            className="flex flex-col justify-between rounded-[12px] bg-[#1C1C1C] p-4 text-[#FFFFFF] shadow-md transition-transform hover:-translate-y-0.5"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-extrabold text-[#1C1C1C]">تحتاج تأكيد الآن</span>
@@ -177,7 +177,7 @@ export function OverviewPage() {
           </Link>
 
           {/* 2. Collected COD Revenue (Delivered) */}
-          <div className="flex flex-col justify-between rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 text-[#1C1C1C] shadow-xs">
+          <div className="flex flex-col justify-between rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 text-[#1C1C1C] shadow-xs">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[#1C1C1C]/75">المبيعات المحصّلة</span>
               <Banknote className="h-4 w-4 shrink-0 text-[#1F7A4D]" />
@@ -193,7 +193,7 @@ export function OverviewPage() {
           </div>
 
           {/* 3. Pending Cash with Couriers */}
-          <div className="flex flex-col justify-between rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 text-[#1C1C1C] shadow-xs">
+          <div className="flex flex-col justify-between rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 text-[#1C1C1C] shadow-xs">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[#1C1C1C]/75">مبالغ مع الشحن</span>
               <Truck className="h-4 w-4 shrink-0 text-[#1C1C1C]" />
@@ -209,7 +209,7 @@ export function OverviewPage() {
           </div>
 
           {/* 4. Delivery vs Return Rate */}
-          <div className="flex flex-col justify-between rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 text-[#1C1C1C] shadow-xs">
+          <div className="flex flex-col justify-between rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 text-[#1C1C1C] shadow-xs">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[#1C1C1C]/75">التسليم vs المرتجع</span>
               <TrendingUp className="h-4 w-4 shrink-0 text-[#1C1C1C]" />
@@ -231,7 +231,7 @@ export function OverviewPage() {
           </div>
 
           {/* 5. Average Order Value (AOV) */}
-          <div className="flex flex-col justify-between rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 text-[#1C1C1C] shadow-xs">
+          <div className="flex flex-col justify-between rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 text-[#1C1C1C] shadow-xs">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[#1C1C1C]/75">متوسط قيمة الأوردر</span>
               <Package className="h-4 w-4 shrink-0 text-[#1C1C1C]" />
@@ -247,7 +247,7 @@ export function OverviewPage() {
           </div>
 
           {/* 6. Visits & Conversion Rate */}
-          <div className="flex flex-col justify-between rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 text-[#1C1C1C] shadow-xs">
+          <div className="flex flex-col justify-between rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 text-[#1C1C1C] shadow-xs">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold text-[#1C1C1C]/75">الزيارات والتحويل</span>
               <Users className="h-4 w-4 shrink-0 text-[#1C1C1C]" />
@@ -268,7 +268,7 @@ export function OverviewPage() {
       )}
 
       {/* Interactive 5-Stage Order Pipeline Strip */}
-      <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-xs">
+      <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-4 shadow-xs">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-black text-[#1C1C1C]">مسار الطلبات (Order Pipeline)</h2>
           <span className="text-[11px] font-semibold text-[#1C1C1C]/60">
@@ -329,7 +329,7 @@ export function OverviewPage() {
       {/* Sales & Orders Chart + Top Insights Grid */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Daily Revenue & Orders Chart */}
-        <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs lg:col-span-7">
+        <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs lg:col-span-7">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-base font-extrabold text-[#1C1C1C]">تطور المبيعات والطلبات اليومي</h2>
             <span className="font-display text-xs font-bold text-[#1C1C1C]/65">
@@ -346,10 +346,10 @@ export function OverviewPage() {
         {/* Top Insights Column: Top Selling/Viewed Products + Top Governorates */}
         <div className="space-y-6 lg:col-span-5">
           {/* Top Products (Selling & Viewed Tabs) */}
-          <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+          <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-sm font-black text-[#1C1C1C]">أفضل المنتجات في الفترة</h2>
-              <div className="flex rounded-none border border-[#1C1C1C]/15 bg-[#FFFFFF] p-0.5 text-[11px] font-bold">
+              <div className="flex rounded-[12px] border border-[#1C1C1C]/15 bg-[#FFFFFF] p-0.5 text-[11px] font-bold">
                 <button
                   type="button"
                   onClick={() => setProductTab('sold')}
@@ -424,7 +424,7 @@ export function OverviewPage() {
           </div>
 
           {/* Top 5 Governorates */}
-          <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
+          <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs">
             <div className="mb-3 flex items-center gap-2">
               <MapPin className="h-4 w-4 text-[#1C1C1C]" />
               <h2 className="text-sm font-black text-[#1C1C1C]">أعلى المحافظات طلباً</h2>
@@ -461,7 +461,7 @@ export function OverviewPage() {
 
       {/* Recent 10 Orders (Interactive) + Low Stock Alerts */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs lg:col-span-7">
+        <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs lg:col-span-7">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="text-base font-extrabold">أحدث 10 طلبات (اضغط لفتح التفاصيل)</h2>
             <Link to="/admin/orders" className="text-xs font-bold text-[#1C1C1C] underline">
@@ -529,7 +529,7 @@ export function OverviewPage() {
           </div>
         </div>
 
-        <div className="rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs lg:col-span-5">
+        <div className="rounded-[12px] border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 shadow-xs lg:col-span-5">
           <div className="mb-4 flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-[#1C1C1C]" />
             <h2 className="text-base font-extrabold">تنبيهات المخزون المنخفض (≤ {lowThreshold})</h2>

@@ -39,10 +39,10 @@ export function CartLine({
     <img
       src={item.snapshot.imageUrl}
       alt={`${title} - ${item.snapshot.colorName}`}
-      className="h-20 w-16 bg-[#F5F5F5] object-cover"
+      className="h-20 w-16 rounded-[12px] bg-[#F5F5F5] object-cover"
     />
   ) : (
-    <div className="flex h-20 w-16 items-center justify-center bg-[#F5F5F5] text-[11px] font-bold text-[#1C1C1C]/45">
+    <div className="flex h-20 w-16 items-center justify-center rounded-[12px] bg-[#F5F5F5] text-[11px] font-bold text-[#1C1C1C]/45">
       أثر
     </div>
   );
