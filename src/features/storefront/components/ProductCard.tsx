@@ -61,8 +61,7 @@ export function ProductCard({ product, tiers }: ProductCardProps) {
     product.product_images[0]?.url ??
     FALLBACK_IMG;
 
-  const secondaryImg =
-    !hoveredColor && !selectedColor ? product.product_images[1]?.url : undefined;
+  const secondaryImg = !hoveredColor && !selectedColor ? product.product_images[1]?.url : undefined;
 
   const totalStock = product.product_variants.reduce((acc, v) => acc + v.stock, 0);
   const isSoldOut = totalStock <= 0;
@@ -164,9 +163,16 @@ export function ProductCard({ product, tiers }: ProductCardProps) {
             </h3>
           </Link>
 
-          <p className="mt-1.5 text-[13px] font-bold text-[#1C1C1C] tabular-nums sm:text-sm">
-            {formatEGP(product.base_price, lang)}
-          </p>
+          <div className="mt-1.5 flex flex-wrap items-baseline justify-center gap-2">
+            <span className="text-[13px] font-bold text-[#1C1C1C] tabular-nums sm:text-sm">
+              {formatEGP(product.base_price, lang)}
+            </span>
+            {product.compare_at_price !== null && product.compare_at_price > product.base_price && (
+              <span className="text-[11px] font-medium text-[#1C1C1C]/45 line-through tabular-nums sm:text-xs">
+                {formatEGP(product.compare_at_price, lang)}
+              </span>
+            )}
+          </div>
 
           <Link
             to={`/product/${product.slug}`}

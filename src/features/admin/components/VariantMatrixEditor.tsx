@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/shared/components/ui/Button';
+import { ColorSwatch } from './ColorSwatch';
 
 export interface EditableVariant {
   id?: string;
@@ -111,13 +112,7 @@ export function VariantMatrixEditor({ variants, onChange }: VariantMatrixEditorP
                 <tr key={v.id ?? `${v.size}-${v.color_name}-${idx}`}>
                   <td className="p-2.5 font-display font-bold">{v.size}</td>
                   <td className="p-2.5">
-                    <span className="inline-flex items-center gap-2 font-semibold">
-                      <span
-                        className="h-3.5 w-3.5 rounded-full border border-black/20"
-                        style={{ backgroundColor: v.color_hex }}
-                      />
-                      {v.color_name}
-                    </span>
+                    <ColorSwatch name={v.color_name} hex={v.color_hex} />
                   </td>
                   <td className="p-2.5">
                     <input

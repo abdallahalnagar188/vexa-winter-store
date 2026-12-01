@@ -65,7 +65,9 @@ export function ProductPage() {
       : product.description_en || product.description_ar
     : undefined;
   const primaryImageUrl = product
-    ? product.product_images.find((img) => img.is_primary)?.url ?? product.product_images[0]?.url ?? null
+    ? (product.product_images.find((img) => img.is_primary)?.url ??
+      product.product_images[0]?.url ??
+      null)
     : null;
   const hasActiveStock = product
     ? product.product_variants.some((v) => v.is_active && v.stock > 0)
@@ -263,7 +265,11 @@ export function ProductPage() {
       <JsonLd id="product-schema" data={productJsonLd} />
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="min-w-0 lg:col-span-6">
-          <ProductGallery images={product.product_images} title={title} selectedColor={selectedColor} />
+          <ProductGallery
+            images={product.product_images}
+            title={title}
+            selectedColor={selectedColor}
+          />
         </div>
 
         <div className="flex min-w-0 flex-col gap-5 rounded-none border border-[#1C1C1C]/12 bg-[#FFFFFF] p-5 text-[#1C1C1C] shadow-xl sm:p-7 lg:col-span-6">
@@ -275,13 +281,19 @@ export function ProductPage() {
             )}
             <h1 className="text-2xl font-black sm:text-3xl">{title}</h1>
             <div className="mt-3">
-              <PriceTag price={product.base_price} size="lg" />
+              <PriceTag
+                price={product.base_price}
+                originalPrice={product.compare_at_price ?? undefined}
+                size="lg"
+              />
             </div>
           </div>
 
           <TierOfferBanner
             tiers={productTiers}
-            activeMinQty={inCartGroup?.appliedTier?.minQty ?? localGroup?.appliedTier?.minQty ?? null}
+            activeMinQty={
+              inCartGroup?.appliedTier?.minQty ?? localGroup?.appliedTier?.minQty ?? null
+            }
           />
 
           <div ref={pickerRef} className="space-y-4">
@@ -382,7 +394,11 @@ export function ProductPage() {
             onClick={handleAdd}
             className="hidden w-full lg:inline-flex"
           >
-            {addedFlash ? <Check className="h-5 w-5 text-[#1C1C1C]" /> : <ShoppingBag className="h-5 w-5" />}
+            {addedFlash ? (
+              <Check className="h-5 w-5 text-[#1C1C1C]" />
+            ) : (
+              <ShoppingBag className="h-5 w-5" />
+            )}
             <span>{addedFlash ? t('product.addedBtn') : t('product.addToCart')}</span>
           </Button>
 
@@ -422,7 +438,10 @@ export function ProductPage() {
                     {cartNextHint.type === 'percent'
                       ? cartNextHint.addQty === 1
                         ? t('offers.addOneMoreAnyPct', { val: cartNextHint.value })
-                        : t('offers.addMorePct', { qty: cartNextHint.addQty, val: cartNextHint.value })
+                        : t('offers.addMorePct', {
+                            qty: cartNextHint.addQty,
+                            val: cartNextHint.value,
+                          })
                       : cartNextHint.addQty === 1
                         ? t('offers.addOneMoreAnyFixed', { val: cartNextHint.value })
                         : t('offers.addMoreFixed', {
@@ -452,9 +471,7 @@ export function ProductPage() {
             <PriceTag
               price={localGroup?.groupTotal ?? product.base_price * qty}
               originalPrice={
-                localGroup && localGroup.groupDiscount > 0
-                  ? localGroup.groupOriginal
-                  : undefined
+                localGroup && localGroup.groupDiscount > 0 ? localGroup.groupOriginal : undefined
               }
               size="sm"
             />
@@ -465,13 +482,21 @@ export function ProductPage() {
             onClick={handleAdd}
             className="shrink-0"
           >
-            {addedFlash ? <Check className="h-4 w-4 text-[#1C1C1C]" /> : <ShoppingBag className="h-4 w-4" />}
+            {addedFlash ? (
+              <Check className="h-4 w-4 text-[#1C1C1C]" />
+            ) : (
+              <ShoppingBag className="h-4 w-4" />
+            )}
             <span>{addedFlash ? t('product.addedBtn') : t('product.addToCart')}</span>
           </Button>
         </div>
       </div>
 
-      <Dialog open={sizeGuideOpen} onClose={() => setSizeGuideOpen(false)} title={t('product.sizeGuide')}>
+      <Dialog
+        open={sizeGuideOpen}
+        onClose={() => setSizeGuideOpen(false)}
+        title={t('product.sizeGuide')}
+      >
         <div className="overflow-x-auto text-sm">
           <table className="w-full border-collapse text-center">
             <thead>
@@ -482,10 +507,26 @@ export function ProductPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#1C1C1C]/10 font-display">
-              <tr><td className="p-2 font-bold">S</td><td>56</td><td>68</td></tr>
-              <tr><td className="p-2 font-bold">M</td><td>59</td><td>71</td></tr>
-              <tr><td className="p-2 font-bold">L</td><td>62</td><td>74</td></tr>
-              <tr><td className="p-2 font-bold">XL</td><td>65</td><td>77</td></tr>
+              <tr>
+                <td className="p-2 font-bold">S</td>
+                <td>56</td>
+                <td>68</td>
+              </tr>
+              <tr>
+                <td className="p-2 font-bold">M</td>
+                <td>59</td>
+                <td>71</td>
+              </tr>
+              <tr>
+                <td className="p-2 font-bold">L</td>
+                <td>62</td>
+                <td>74</td>
+              </tr>
+              <tr>
+                <td className="p-2 font-bold">XL</td>
+                <td>65</td>
+                <td>77</td>
+              </tr>
             </tbody>
           </table>
         </div>

@@ -24,6 +24,14 @@ import { useDocumentTitle } from '@/shared/hooks/useDocumentTitle';
 import { Button } from '@/shared/components/ui/Button';
 import { Skeleton } from '@/shared/components/ui/Skeleton';
 import { cn } from '@/shared/components/ui/cn';
+import { ColorSwatch } from '@/features/admin/components/ColorSwatch';
+
+/** Unique colours of a product, in variant order, for the dashboard swatch row. */
+function productColors(variants: { color_name: string; color_hex: string | null }[]) {
+  return Array.from(
+    new Map(variants.map((v) => [v.color_name, { name: v.color_name, hex: v.color_hex }])).values(),
+  );
+}
 
 export function ProductsPage() {
   useDocumentTitle('المنتجات - الإدارة');
@@ -186,7 +194,9 @@ export function ProductsPage() {
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <p className="truncate text-sm font-extrabold text-[#1C1C1C]">{p.title_ar}</p>
+                        <p className="truncate text-sm font-extrabold text-[#1C1C1C]">
+                          {p.title_ar}
+                        </p>
                         <button
                           type="button"
                           onClick={() => void handleToggleActive(p.id, p.is_active)}
@@ -209,6 +219,11 @@ export function ProductsPage() {
                         </span>
                         <span className="font-display font-bold tabular-nums text-[#1C1C1C]">
                           {formatEGP(p.base_price, 'ar')}
+                          {p.compare_at_price !== null && p.compare_at_price > p.base_price && (
+                            <span className="ms-1.5 text-[11px] font-medium text-slate-400 line-through">
+                              {formatEGP(p.compare_at_price, 'ar')}
+                            </span>
+                          )}
                         </span>
                         <span
                           className={cn(
@@ -223,6 +238,23 @@ export function ProductsPage() {
                           {totalStock} قطعة
                         </span>
                       </div>
+
+                      {(() => {
+                        const colors = productColors(p.product_variants);
+                        if (colors.length === 0) return null;
+                        return (
+                          <div className="mt-2 flex flex-wrap items-center gap-1">
+                            {colors.slice(0, 10).map((c) => (
+                              <ColorSwatch key={c.name} name={c.name} hex={c.hex} dotOnly />
+                            ))}
+                            {colors.length > 10 && (
+                              <span className="font-display text-[11px] font-bold text-slate-500">
+                                +{colors.length - 10}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </div>
                   </div>
 
@@ -282,6 +314,7 @@ export function ProductsPage() {
                 <tr>
                   <th className="px-4 py-3.5 text-start">المنتج</th>
                   <th className="px-4 py-3.5 text-start">القسم</th>
+                  <th className="px-4 py-3.5 text-start">الألوان</th>
                   <th className="px-4 py-3.5 text-start">السعر</th>
                   <th className="px-4 py-3.5 text-center">إجمالي المخزون</th>
                   <th className="px-4 py-3.5 text-center">الحالة</th>
@@ -327,9 +360,36 @@ export function ProductsPage() {
                         </span>
                       </td>
 
+                      {/* Colours (text-start) */}
+                      <td className="px-4 py-4 text-start">
+                        {(() => {
+                          const colors = productColors(p.product_variants);
+                          if (colors.length === 0) {
+                            return <span className="text-xs text-slate-400">—</span>;
+                          }
+                          return (
+                            <div className="flex flex-wrap items-center gap-1">
+                              {colors.slice(0, 8).map((c) => (
+                                <ColorSwatch key={c.name} name={c.name} hex={c.hex} dotOnly />
+                              ))}
+                              {colors.length > 8 && (
+                                <span className="font-display text-[11px] font-bold text-slate-500">
+                                  +{colors.length - 8}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })()}
+                      </td>
+
                       {/* Price (text-start) */}
                       <td className="px-4 py-4 text-start font-display font-bold tabular-nums whitespace-nowrap text-[#1C1C1C]">
-                        {formatEGP(p.base_price, 'ar')}
+                        <span>{formatEGP(p.base_price, 'ar')}</span>
+                        {p.compare_at_price !== null && p.compare_at_price > p.base_price && (
+                          <span className="ms-1.5 text-xs font-medium text-slate-400 line-through">
+                            {formatEGP(p.compare_at_price, 'ar')}
+                          </span>
+                        )}
                       </td>
 
                       {/* Total Stock (text-center) */}

@@ -10,8 +10,15 @@ import { slugify } from '@/lib/format';
 import { productSchema, type ProductFormValues } from '@/shared/validation/productSchema';
 import { useAdminCategories } from '@/features/admin/api/useAdminProducts';
 import { useSaveTiersForScope } from '@/features/admin/api/useAdminTiers';
-import { ImageUploader, type EditableImage, type ColorOption } from '@/features/admin/components/ImageUploader';
-import { VariantMatrixEditor, type EditableVariant } from '@/features/admin/components/VariantMatrixEditor';
+import {
+  ImageUploader,
+  type EditableImage,
+  type ColorOption,
+} from '@/features/admin/components/ImageUploader';
+import {
+  VariantMatrixEditor,
+  type EditableVariant,
+} from '@/features/admin/components/VariantMatrixEditor';
 import { TierEditor, type EditableTier } from '@/features/admin/components/TierEditor';
 import { Input } from '@/shared/components/ui/Input';
 import { Button } from '@/shared/components/ui/Button';
@@ -51,6 +58,7 @@ export function ProductFormPage() {
       description_ar: '',
       description_en: '',
       base_price: 1000,
+      compare_at_price: null,
       is_new: true,
       is_active: true,
     },
@@ -75,6 +83,7 @@ export function ProductFormPage() {
         description_ar: data.description_ar ?? '',
         description_en: data.description_en ?? '',
         base_price: data.base_price,
+        compare_at_price: data.compare_at_price ?? null,
         is_new: data.is_new,
         is_active: data.is_active,
       });
@@ -167,7 +176,10 @@ export function ProductFormPage() {
     [variants],
   );
 
-  const uniqueMinQtys = useMemo(() => new Set(tiers.map((t) => t.min_qty)).size === tiers.length, [tiers]);
+  const uniqueMinQtys = useMemo(
+    () => new Set(tiers.map((t) => t.min_qty)).size === tiers.length,
+    [tiers],
+  );
 
   const onSubmit = async (values: ProductFormValues) => {
     if (!uniqueMinQtys) {
@@ -185,6 +197,7 @@ export function ProductFormPage() {
         description_ar: values.description_ar || null,
         description_en: values.description_en || null,
         base_price: values.base_price,
+        compare_at_price: values.compare_at_price,
         is_new: values.is_new,
         is_active: values.is_active,
       };
@@ -281,10 +294,18 @@ export function ProductFormPage() {
             error={errors.slug?.message}
           />
           <Input
-            label="السعر الأساسي (ج.م صحيح)"
+            label="السعر بعد الخصم (ج.م صحيح)"
             type="number"
             {...register('base_price', { valueAsNumber: true })}
             error={errors.base_price?.message}
+          />
+          <Input
+            label="السعر قبل الخصم (مشطوب — اتركه فارغاً لإخفائه)"
+            type="number"
+            {...register('compare_at_price', {
+              setValueAs: (v) => (v === '' || v === null || v === undefined ? null : Number(v)),
+            })}
+            error={errors.compare_at_price?.message}
           />
         </div>
 
@@ -342,7 +363,11 @@ export function ProductFormPage() {
             إظهار شارة NEW (جديد)
           </label>
           <label className="flex items-center gap-2">
-            <input type="checkbox" {...register('is_active')} className="h-4 w-4 accent-[#1C1C1C]" />
+            <input
+              type="checkbox"
+              {...register('is_active')}
+              className="h-4 w-4 accent-[#1C1C1C]"
+            />
             ظاهر في المتجر
           </label>
         </div>

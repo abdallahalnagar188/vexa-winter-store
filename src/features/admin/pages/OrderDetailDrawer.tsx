@@ -9,6 +9,7 @@ import { formatDate, formatEGP } from '@/lib/format';
 import { useUpdateOrderNotes, useUpdateOrderStatus } from '@/features/admin/api/useAdminOrders';
 import { StatusBadge } from '@/features/admin/components/StatusBadge';
 import { CopyForCourierButton } from '@/features/admin/components/CopyForCourierButton';
+import { ColorSwatch } from '@/features/admin/components/ColorSwatch';
 import { Drawer } from '@/shared/components/ui/Drawer';
 import { Button } from '@/shared/components/ui/Button';
 
@@ -133,11 +134,7 @@ export function OrderDetailDrawer({
                 <span>اتصال</span>
               </Button>
             </a>
-            <a
-              href={`https://wa.me/2${order.phone}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={`https://wa.me/2${order.phone}`} target="_blank" rel="noopener noreferrer">
               <Button variant="outline" size="sm">
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span>واتساب</span>
@@ -160,9 +157,12 @@ export function OrderDetailDrawer({
         <div className="space-y-2 rounded-[12px] border border-[#1C1C1C]/10 bg-[#FFFFFF] p-4">
           <p className="font-extrabold">القطع المطلوبة</p>
           {(order.order_items ?? []).map((item) => (
-            <div key={item.id} className="flex justify-between gap-2 text-xs">
-              <span>
-                {item.quantity} × {item.product_title} ({item.size} / {item.color})
+            <div key={item.id} className="flex items-center justify-between gap-2 text-xs">
+              <span className="flex min-w-0 flex-wrap items-center gap-1.5">
+                <span className="font-display font-bold">{item.quantity} ×</span>
+                <span className="truncate">{item.product_title}</span>
+                <span className="font-display font-bold">{item.size}</span>
+                <ColorSwatch name={item.color} hex={item.color_hex} />
               </span>
               <span className="font-display font-bold">{formatEGP(item.line_total, 'ar')}</span>
             </div>

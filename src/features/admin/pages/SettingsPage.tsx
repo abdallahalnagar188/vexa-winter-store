@@ -31,7 +31,11 @@ export function SettingsPage() {
       await Promise.all([
         saveSetting.mutateAsync({ key: 'whatsapp_number', value: whatsapp.trim(), isPublic: true }),
         saveSetting.mutateAsync({ key: 'low_stock_threshold', value: lowStock, isPublic: false }),
-        saveSetting.mutateAsync({ key: 'courier_template', value: courierTemplate, isPublic: false }),
+        saveSetting.mutateAsync({
+          key: 'courier_template',
+          value: courierTemplate,
+          isPublic: false,
+        }),
       ]);
       toast.success('تم حفظ الإعدادات');
     } catch (err) {
@@ -82,6 +86,7 @@ export function SettingsPage() {
           product_title: 'هودي أوفر سايز قطن ثقيل',
           size: 'L',
           color: 'كحلي',
+          color_hex: '#1B2340',
           image_url: null,
           unit_price: 1150,
           quantity: 2,
@@ -125,7 +130,10 @@ export function SettingsPage() {
         <div className="space-y-2">
           <label className="text-sm font-extrabold">قالب رسالة المندوب (Copy for Courier)</label>
           <p className="text-[11px] text-[#1C1C1C]/75">
-            المتغيرات: {'{name} {phone} {phone2_line} {governorate} {city_area} {address} {items} {total} {ref} {notes_line}'}
+            المتغيرات:{' '}
+            {
+              '{name} {phone} {phone2_line} {governorate} {city_area} {address} {items} {total} {ref} {notes_line}'
+            }
           </p>
           <textarea
             rows={9}

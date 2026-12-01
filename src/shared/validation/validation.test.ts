@@ -70,6 +70,7 @@ describe('Egyptian phone normalization & checkout validation', () => {
           product_title: 'هودي شتوي',
           size: 'L',
           color: 'زيتوني',
+          color_hex: '#4F5240',
           image_url: null,
           unit_price: 1150,
           quantity: 2,

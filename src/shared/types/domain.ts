@@ -42,6 +42,8 @@ export interface ProductWithDetails {
   description_ar: string | null;
   description_en: string | null;
   base_price: number;
+  /** Struck-through "before discount" price. null = no strikethrough. */
+  compare_at_price: number | null;
   is_new: boolean;
   is_active: boolean;
   is_archived: boolean;
@@ -270,6 +272,7 @@ export interface OrderItem {
   product_title: string;
   size: string;
   color: string;
+  color_hex: string | null;
   image_url: string | null;
   unit_price: number;
   quantity: number;

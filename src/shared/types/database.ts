@@ -1,12 +1,7 @@
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
 export type OrderStatus =
-  | 'new'
-  | 'confirmed'
-  | 'sent_to_shipping'
-  | 'delivered'
-  | 'cancelled'
-  | 'returned';
+  'new' | 'confirmed' | 'sent_to_shipping' | 'delivered' | 'cancelled' | 'returned';
 
 export type DiscountType = 'percent' | 'fixed';
 
@@ -68,6 +63,7 @@ export interface Database {
           description_ar: string | null;
           description_en: string | null;
           base_price: number;
+          compare_at_price: number | null;
           is_new: boolean;
           is_active: boolean;
           is_archived: boolean;
@@ -83,6 +79,7 @@ export interface Database {
           description_ar?: string | null;
           description_en?: string | null;
           base_price: number;
+          compare_at_price?: number | null;
           is_new?: boolean;
           is_active?: boolean;
           is_archived?: boolean;
@@ -98,6 +95,7 @@ export interface Database {
           description_ar?: string | null;
           description_en?: string | null;
           base_price?: number;
+          compare_at_price?: number | null;
           is_new?: boolean;
           is_active?: boolean;
           is_archived?: boolean;
@@ -399,6 +397,7 @@ export interface Database {
           product_title: string;
           size: string;
           color: string;
+          color_hex: string | null;
           image_url: string | null;
           unit_price: number;
           quantity: number;
@@ -415,6 +414,7 @@ export interface Database {
           product_title: string;
           size: string;
           color: string;
+          color_hex?: string | null;
           image_url?: string | null;
           unit_price: number;
           quantity: number;
@@ -431,6 +431,7 @@ export interface Database {
           product_title?: string;
           size?: string;
           color?: string;
+          color_hex?: string | null;
           image_url?: string | null;
           unit_price?: number;
           quantity?: number;

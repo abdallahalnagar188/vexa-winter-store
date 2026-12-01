@@ -23,10 +23,9 @@ const FALLBACK: HomepageHero = {
   secondary_cta_ar: 'تتبع طلبك',
   secondary_cta_en: 'Track Order',
   secondary_cta_link: '/track',
-  // Wide flat-lay placeholder in the campaign-banner style. Replace it with the
-  // brand's own shot from the admin homepage CMS (Hero -> صورة البانر).
-  hero_image_url:
-    'https://images.unsplash.com/photo-1548768041-2fceab4c0b85?auto=format&fit=crop&w=2400&q=80',
+  // Only shown if the homepage CMS has no active hero row. Served from /public
+  // so the storefront never depends on a third-party image host.
+  hero_image_url: '/banner-fallback.jpg',
   floating_tag_title_ar: '',
   floating_tag_title_en: '',
   floating_tag_badge_ar: '',
