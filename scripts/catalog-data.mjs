@@ -36,8 +36,7 @@ export const PRODUCTS = [
     compare_at_price: 880,
     colors: ['black', 'grey', 'navy', 'brown', 'pine'],
     images: [
-      { file: '9.jpg', color: null, primary: true },
-      { file: '10.jpg', color: 'black' },
+      { file: '10.jpg', color: 'black', primary: true },
       { file: '1.jpg', color: 'grey' },
     ],
   },
@@ -46,19 +45,16 @@ export const PRODUCTS = [
     title_ar: 'هودي بوكس فيت',
     title_en: 'Box Fit Hoodie',
     description_ar:
-      'هودي بوكس فيت بسوستة كاملة وقصة واسعة من الأكتاف، بخامة قطن ثقيل وجيوب جانبية. تشكيلة ألوان كاملة وأربع مقاسات.',
+      'هودي بوكس فيت بقصة واسعة من الأكتاف وغطاء رأس مبطن وجيب كنغر أمامي، بخامة قطن ثقيل. تشكيلة ألوان كاملة وأربع مقاسات.',
     description_en:
-      'Full-zip box fit hoodie with a dropped shoulder, heavyweight cotton body and side pockets.',
+      'Box fit pullover hoodie with a dropped shoulder, lined hood and heavyweight cotton body.',
     base_price: 720,
     compare_at_price: 920,
     colors: ['black', 'grey', 'charcoal', 'navy', 'burgundy', 'beige', 'olive', 'pine', 'brown'],
     images: [
-      { file: '3.jpg', color: null, primary: true },
-      { file: '2.jpg', color: null },
-      { file: '6.jpg', color: 'grey' },
-      { file: '11.webp', color: 'burgundy' },
-      { file: '5.jpg', color: 'pine' },
-      { file: '8.jpg', color: 'brown' },
+      { file: '15.jpg', color: 'grey', primary: true },
+      { file: '13.jpg', color: 'burgundy' },
+      { file: '14.jpg', color: 'brown' },
     ],
   },
   {
@@ -72,7 +68,13 @@ export const PRODUCTS = [
     base_price: 800,
     compare_at_price: 1000,
     colors: ['black', 'grey', 'navy', 'burgundy', 'beige', 'olive', 'brown', 'pine'],
-    images: [{ file: '7.webp', color: null, primary: true }],
+    images: [
+      { file: '7.webp', color: 'black', primary: true },
+      { file: '6.jpg', color: 'grey' },
+      { file: '11.webp', color: 'burgundy' },
+      { file: '5.jpg', color: 'pine' },
+      { file: '8.jpg', color: 'brown' },
+    ],
   },
 ];
 
