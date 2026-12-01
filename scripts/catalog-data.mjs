@@ -34,7 +34,8 @@ export const PRODUCTS = [
       'Heavyweight cotton hoodie in a classic relaxed cut, with a lined hood and front kangaroo pocket.',
     base_price: 680,
     compare_at_price: 880,
-    colors: ['black', 'grey', 'navy', 'brown', 'pine'],
+    // Only colours we have photography for — see the note at the bottom.
+    colors: ['black', 'grey'],
     images: [
       { file: '10.jpg', color: 'black', primary: true },
       { file: '1.jpg', color: 'grey' },
@@ -50,7 +51,7 @@ export const PRODUCTS = [
       'Box fit pullover hoodie with a dropped shoulder, lined hood and heavyweight cotton body.',
     base_price: 720,
     compare_at_price: 920,
-    colors: ['black', 'grey', 'charcoal', 'navy', 'burgundy', 'beige', 'olive', 'pine', 'brown'],
+    colors: ['grey', 'burgundy', 'brown'],
     images: [
       { file: '15.jpg', color: 'grey', primary: true },
       { file: '13.jpg', color: 'burgundy' },
@@ -67,7 +68,7 @@ export const PRODUCTS = [
       'Box fit hoodie with a two-way double zip, oversized cut and the heaviest cotton in the range.',
     base_price: 800,
     compare_at_price: 1000,
-    colors: ['black', 'grey', 'navy', 'burgundy', 'beige', 'olive', 'brown', 'pine'],
+    colors: ['black', 'grey', 'burgundy', 'brown', 'pine'],
     images: [
       { file: '7.webp', color: 'black', primary: true },
       { file: '6.jpg', color: 'grey' },
@@ -130,3 +131,18 @@ export const CATEGORY_CARDS = [
     subtitle_en: 'FROM 800 EGP',
   },
 ];
+
+/**
+ * Every colour listed on a product must have a photograph in that product's
+ * `images`. A colour without one is removed from the catalogue rather than
+ * shown with another colour's photo — the storefront falls back to
+ * ColorOnlyPlaceholder, which is a safety net, not a substitute for a shoot.
+ *
+ * Colours dropped for lack of photography, ready to restore once shot:
+ *   classic-hoodie            navy, brown, pine
+ *   box-fit-hoodie            black, charcoal, navy, beige, olive, pine
+ *   box-fit-double-zip-hoodie navy, beige, olive
+ *
+ * Note box-fit has no black: there is no black pullover shot, only a black
+ * zip one, which belongs to the double-zip product.
+ */
