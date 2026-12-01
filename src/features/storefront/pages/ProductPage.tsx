@@ -118,6 +118,17 @@ export function ProductPage() {
     );
   }, [product, selectedColor, selectedSize]);
 
+  // Swatch for the active colour — the gallery needs it when that colour has
+  // no photograph, so it can show the colour instead of another colour's photo.
+  const selectedColorHex = useMemo(() => {
+    if (!product || !selectedColor) return null;
+    const norm = selectedColor.trim().toLowerCase();
+    return (
+      product.product_variants.find((v) => v.color_name.trim().toLowerCase() === norm)?.color_hex ??
+      null
+    );
+  }, [product, selectedColor]);
+
   const productTiers = useMemo(
     () => (product ? resolveTiers(product.id, tiersQuery.data ?? []) : []),
     [product, tiersQuery.data],
@@ -269,6 +280,7 @@ export function ProductPage() {
             images={product.product_images}
             title={title}
             selectedColor={selectedColor}
+            selectedColorHex={selectedColorHex}
           />
         </div>
 

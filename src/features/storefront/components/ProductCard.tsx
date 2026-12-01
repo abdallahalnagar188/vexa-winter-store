@@ -7,6 +7,7 @@ import { useDir } from '@/shared/hooks/useDir';
 import { formatEGP } from '@/lib/format';
 import { AnimatedProductCard } from '@/shared/components/motion/AnimatedProductCard';
 import { cn } from '@/shared/components/ui/cn';
+import { ColorOnlyPlaceholder } from './ColorOnlyPlaceholder';
 
 interface ProductCardProps {
   product: ProductWithDetails;
@@ -55,8 +56,15 @@ export function ProductCard({ product, tiers }: ProductCardProps) {
     colors[0]?.name ??
     null;
 
+  const colorImg = activeColorName ? colorImageMap.get(activeColorName) : undefined;
+
+  // A colour the shoot never covered must not borrow another colour's photo —
+  // only an untagged image is a legitimate stand-in for every colour.
+  const untaggedImg = product.product_images.find((img) => img.color_name === null)?.url;
+  const showColorPlaceholder = Boolean(activeColorName) && !colorImg && untaggedImg === undefined;
+
   const baseImg =
-    (activeColorName && colorImageMap.get(activeColorName)) ??
+    colorImg ??
     product.product_images.find((img) => img.is_primary)?.url ??
     product.product_images[0]?.url ??
     FALLBACK_IMG;
@@ -95,19 +103,27 @@ export function ProductCard({ product, tiers }: ProductCardProps) {
       <div className="group flex h-full flex-col text-[#1C1C1C]">
         <Link to={`/product/${product.slug}`} className="block">
           <div className="relative aspect-3/4 overflow-hidden rounded-[12px] bg-[#F5F5F5]">
-            <img
-              src={baseImg}
-              alt={activeColorName ? `${title} - ${activeColorName}` : title}
-              loading="lazy"
-              decoding="async"
-              onError={(e) => {
-                if (e.currentTarget.src !== FALLBACK_IMG) e.currentTarget.src = FALLBACK_IMG;
-              }}
-              className={cn(
-                'h-full w-full object-cover transition-opacity duration-500 ease-out',
-                secondaryImg && 'group-hover:opacity-0',
-              )}
-            />
+            {showColorPlaceholder ? (
+              <ColorOnlyPlaceholder
+                colorName={activeColorName ?? ''}
+                colorHex={colors.find((c) => c.name === activeColorName)?.hex}
+                variant="card"
+              />
+            ) : (
+              <img
+                src={baseImg}
+                alt={activeColorName ? `${title} - ${activeColorName}` : title}
+                loading="lazy"
+                decoding="async"
+                onError={(e) => {
+                  if (e.currentTarget.src !== FALLBACK_IMG) e.currentTarget.src = FALLBACK_IMG;
+                }}
+                className={cn(
+                  'h-full w-full object-cover transition-opacity duration-500 ease-out',
+                  secondaryImg && 'group-hover:opacity-0',
+                )}
+              />
+            )}
 
             {secondaryImg && (
               <img

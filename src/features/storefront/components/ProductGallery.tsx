@@ -2,29 +2,40 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useState } from 'react';
 import type { ProductImage } from '@/shared/types/domain';
 import { cn } from '@/shared/components/ui/cn';
+import { ColorOnlyPlaceholder } from './ColorOnlyPlaceholder';
 
 interface ProductGalleryProps {
   images: ProductImage[];
   title: string;
   /** Active color name from VariantPicker — filters images to those tagged for this color */
   selectedColor?: string | null;
+  /** Swatch for the active color, used when it has no photograph of its own. */
+  selectedColorHex?: string | null;
 }
 
-export function ProductGallery({ images, title, selectedColor }: ProductGalleryProps) {
+export function ProductGallery({
+  images,
+  title,
+  selectedColor,
+  selectedColorHex,
+}: ProductGalleryProps) {
   const [activeIdx, setActiveIdx] = useState(0);
 
-  // Filter images for the selected color:
-  // 1. Images explicitly tagged for the selected color
-  // 2. Fall back to images with no color tag (null = shown for all)
-  // 3. If nothing specific, show all
-  const filteredImages = (() => {
-    if (!selectedColor) return images;
-    const colorSpecific = images.filter((img) => img.color_name === selectedColor);
-    if (colorSpecific.length > 0) return colorSpecific;
-    const fallback = images.filter((img) => img.color_name === null);
-    if (fallback.length > 0) return fallback;
-    return images;
-  })();
+  // Images for the selected color: the ones tagged for it, else the untagged
+  // ones (null = shown for every color). A color with neither has no
+  // photography of its own — we must not fall back to another color's photo.
+  const colorSpecific = selectedColor
+    ? images.filter((img) => img.color_name === selectedColor)
+    : [];
+  const untagged = images.filter((img) => img.color_name === null);
+  const hasNoPhotoForColor =
+    Boolean(selectedColor) && colorSpecific.length === 0 && untagged.length === 0;
+
+  const filteredImages = !selectedColor
+    ? images
+    : colorSpecific.length > 0
+      ? colorSpecific
+      : untagged;
 
   // Reset active index when filtered set changes (color switch)
   const [prevColor, setPrevColor] = useState(selectedColor);
@@ -42,7 +53,22 @@ export function ProductGallery({ images, title, selectedColor }: ProductGalleryP
       {/* Main image with seamless studio surface and crossfade on color switch */}
       <div className="relative aspect-[4/5] overflow-hidden rounded-none border border-[#1C1C1C]/10 bg-[radial-gradient(circle_at_center,#FFFFFF_0%,#F3F2EE_65%,#EAE6DC_100%)] shadow-md">
         <AnimatePresence mode="wait">
-          {current ? (
+          {hasNoPhotoForColor ? (
+            <motion.div
+              key={`no-photo-${selectedColor}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: 'easeInOut' }}
+              className="absolute inset-0"
+            >
+              <ColorOnlyPlaceholder
+                colorName={selectedColor ?? ''}
+                colorHex={selectedColorHex}
+                variant="gallery"
+              />
+            </motion.div>
+          ) : current ? (
             <motion.img
               key={current}
               src={current}
