@@ -69,14 +69,26 @@ export function ProductCard({ product, tiers }: ProductCardProps) {
   const lowestTier = resolveTiers(product.id, tiers)[0];
   const title = isAr ? product.title_ar : product.title_en || product.title_ar;
 
-  const discountLabel =
-    lowestTier && !isSoldOut
+  // The bundle tier wins when one exists; otherwise the badge reflects the
+  // product's own markdown (compare_at_price -> base_price).
+  const comparePct =
+    product.compare_at_price !== null && product.compare_at_price > product.base_price
+      ? Math.round(
+          ((product.compare_at_price - product.base_price) / product.compare_at_price) * 100,
+        )
+      : null;
+
+  const discountLabel = isSoldOut
+    ? null
+    : lowestTier
       ? lowestTier.type === 'percent'
         ? `-${lowestTier.value}%`
         : isAr
           ? `-${lowestTier.value} ج.م`
           : `-${lowestTier.value} EGP`
-      : null;
+      : comparePct !== null
+        ? `-${comparePct}%`
+        : null;
 
   return (
     <AnimatedProductCard>
